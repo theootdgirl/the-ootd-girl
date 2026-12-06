@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
 import LookCard from '@/components/editorial/LookCard.astro';
 import { getCollection, listCollections } from '@/lib/catalog';
@@ -25,7 +26,7 @@ const all = listCollections();
         {all.map((c) => (
           <li class="shrink-0">
             <a
-              href={`/collections/${c.slug}`}
+              href={u(`/collections/${c.slug}`)}
               aria-current={c.slug === collection.slug ? 'page' : undefined}
               class:list={[
                 'inline-flex min-h-11 items-center border px-4 text-sm font-medium whitespace-nowrap',

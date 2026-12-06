@@ -7,6 +7,8 @@
 import { COLLECTIONS, KIND_ANCHOR, LOOKS, MERCHANTS, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
 import { validateMerchantUrl, type DataMode, type MerchantSlug } from '@/lib/affiliate/validate-url';
 import { displayablePrice } from '@/lib/money';
+import { u } from '@/lib/paths';
+import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
 
 export const DATA_MODE: DataMode = 'fixture';
 
@@ -68,7 +70,7 @@ function project(look: FixtureLook, now: Date): PublicLook {
     aiGenerated: look.aiGenerated,
     publishedAt: look.publishedAt,
     image: {
-      src: `/fixture-art/${look.slug}.svg`,
+      src: u(`/fixture-art/${look.slug}.svg`),
       width: IMAGE_WIDTH,
       height: IMAGE_HEIGHT,
       alt: `${look.title}: ${look.items.map((i) => i.label.toLowerCase()).join(', ')}. Illustrated demo image.`,
@@ -105,25 +107,12 @@ export function relatedLooks(look: PublicLook, limit = 3, now = new Date()): Pub
     .slice(0, limit);
 }
 
-export const MAX_QUERY_LENGTH = 80;
+export { MAX_QUERY_LENGTH, normalizeQuery } from '@/lib/search';
 
-/** Normalize a user query: bounded, trimmed, lowercase, collapsed whitespace. */
-export function normalizeQuery(raw: string | null | undefined): string {
-  return (raw ?? '').normalize('NFKC').slice(0, MAX_QUERY_LENGTH).trim().toLowerCase().replace(/\s+/g, ' ');
-}
-
-export function searchLooks(
-  rawQuery: string | null | undefined,
-  filters: { merchant?: string | null; collection?: string | null } = {},
-  now = new Date(),
-): PublicLook[] {
-  const q = normalizeQuery(rawQuery);
-  const terms = q ? q.split(' ') : [];
-  return listLooks(now).filter((look) => {
-    if (filters.collection && !look.collections.some((c) => c.slug === filters.collection)) return false;
-    if (filters.merchant && !look.items.some((i) => i.merchant.slug === filters.merchant && i.href)) return false;
-    if (terms.length === 0) return true;
-    const haystack = [
+/** Text, merchants and collections a look can be found by. */
+export function searchDoc(look: PublicLook): SearchDoc {
+  return {
+    haystack: [
       look.title,
       look.code,
       look.description,
@@ -131,9 +120,15 @@ export function searchLooks(
       ...look.items.flatMap((i) => [i.label, i.brand, i.kind]),
     ]
       .join(' ')
-      .toLowerCase();
-    return terms.every((t) => haystack.includes(t));
-  });
+      .toLowerCase(),
+    merchants: [...new Set(look.items.filter((i) => i.href).map((i) => i.merchant.slug))],
+    collections: look.collections.map((c) => c.slug),
+  };
+}
+
+export function searchLooks(rawQuery: string | null | undefined, filters: SearchFilters = {}, now = new Date()): PublicLook[] {
+  const q = normalizeQuery(rawQuery);
+  return listLooks(now).filter((look) => matches(searchDoc(look), q, filters));
 }
 
 /** Look up a published item by ID, for the saved list. */

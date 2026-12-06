@@ -1,5 +1,6 @@
 ---
-const path = Astro.url.pathname;
+import { stripBase, u } from '@/lib/paths';
+const path = stripBase(Astro.url.pathname);
 const items = [
   { href: '/', label: 'Looks', icon: 'M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z' },
   { href: '/shop', label: 'Shop', icon: 'M6 8h12l-1 12H7L6 8Zm3 0a3 3 0 0 1 6 0' },
@@ -18,7 +19,7 @@ const active = (i: { href: string; match?: string }) =>
     {items.map((i) => (
       <li>
         <a
-          href={i.href}
+          href={u(i.href)}
           aria-current={active(i) ? 'page' : undefined}
           class:list={[
             'flex h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-medium',

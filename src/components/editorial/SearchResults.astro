@@ -1,7 +1,13 @@
 ---
+/**
+ * Static-friendly search: every published look is rendered, and a small
+ * script filters them from the URL query. Without JS, all looks show.
+ */
 import LookCard from '@/components/editorial/LookCard.astro';
-import { listCollections, MAX_QUERY_LENGTH, normalizeQuery, searchLooks } from '@/lib/catalog';
+import { listCollections, listLooks, MAX_QUERY_LENGTH, searchDoc } from '@/lib/catalog';
 import { MERCHANTS } from '@/data/fixtures';
+import { resultLabel } from '@/lib/search';
+import { u } from '@/lib/paths';
 
 interface Props {
   action: string;
@@ -9,29 +15,20 @@ interface Props {
   intro: string;
 }
 const { action, heading, intro } = Astro.props;
-
-const params = Astro.url.searchParams;
-const q = normalizeQuery(params.get('q'));
-const merchantParam = params.get('merchant');
-const collectionParam = params.get('collection');
-const merchant = merchantParam && merchantParam in MERCHANTS ? merchantParam : null;
+const looks = listLooks();
 const collections = listCollections();
-const collection = collectionParam && collections.some((c) => c.slug === collectionParam) ? collectionParam : null;
-const results = searchLooks(q, { merchant, collection });
-const filtered = Boolean(q || merchant || collection);
 ---
 
-<div class="mx-auto max-w-7xl px-4 pt-8 md:px-8 md:pt-12">
+<div class="mx-auto max-w-7xl px-4 pt-8 md:px-8 md:pt-12" data-search-root>
   <h1 class="text-4xl md:text-6xl">{heading}</h1>
   <p class="mt-3 max-w-xl text-ink-soft">{intro}</p>
 
-  <form method="get" action={action} role="search" class="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto] md:items-end">
+  <form method="get" action={u(action)} role="search" class="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto] md:items-end">
     <label class="block">
       <span class="eyebrow">Search</span>
       <input
         type="search"
         name="q"
-        value={q}
         maxlength={MAX_QUERY_LENGTH}
         placeholder="Blazer, OOTD-0003, kurta…"
         autocomplete="off"
@@ -43,9 +40,7 @@ const filtered = Boolean(q || merchant || collection);
       <select name="merchant" class="mt-1 block min-h-12 w-full border border-ink/40 bg-white px-3 text-base">
         <option value="">All retailers</option>
         {Object.entries(MERCHANTS).map(([slug, m]) => (
-          <option value={slug} selected={merchant === slug}>
-            {m.name}
-          </option>
+          <option value={slug}>{m.name}</option>
         ))}
       </select>
     </label>
@@ -54,9 +49,7 @@ const filtered = Boolean(q || merchant || collection);
       <select name="collection" class="mt-1 block min-h-12 w-full border border-ink/40 bg-white px-3 text-base">
         <option value="">All edits</option>
         {collections.map((c) => (
-          <option value={c.slug} selected={collection === c.slug}>
-            {c.title}
-          </option>
+          <option value={c.slug}>{c.title}</option>
         ))}
       </select>
     </label>
@@ -66,28 +59,75 @@ const filtered = Boolean(q || merchant || collection);
   </form>
 
   <p class="mt-8 text-sm text-ink-soft" role="status">
-    {filtered ? `${results.length} ${results.length === 1 ? 'look' : 'looks'} found` : `${results.length} looks`}
-    {filtered && (
-      <>
-        {' '}
-        ·{' '}
-        <a href={action} class="underline underline-offset-2">
-          Clear filters
-        </a>
-      </>
-    )}
+    <span data-search-count>{resultLabel(looks.length, false)}</span>
+    <span data-search-clear hidden>
+      {' '}
+      ·{' '}
+      <a href={u(action)} class="underline underline-offset-2">
+        Clear filters
+      </a>
+    </span>
   </p>
 
-  {results.length > 0 ? (
-    <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-      {results.map((look, i) => (
-        <LookCard look={look} index={i} eager={i < 2} />
-      ))}
-    </div>
-  ) : (
-    <div class="mt-6 border border-dashed border-line px-6 py-12 text-center">
-      <p class="font-serif text-2xl">No looks match that</p>
-      <p class="mt-2 text-sm text-ink-soft">Try a garment like "dress", a look code like OOTD-0001, or clear the filters.</p>
-    </div>
-  )}
+  <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4" data-search-grid>
+    {looks.map((look, i) => {
+      const doc = searchDoc(look);
+      return (
+        <div
+          data-search-card
+          data-haystack={doc.haystack}
+          data-merchants={doc.merchants.join(' ')}
+          data-collections={doc.collections.join(' ')}
+        >
+          <LookCard look={look} index={i} eager={i < 2} />
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="mt-6 border border-dashed border-line px-6 py-12 text-center" data-search-empty hidden>
+    <p class="font-serif text-2xl">No looks match that</p>
+    <p class="mt-2 text-sm text-ink-soft">Try a garment like "dress", a look code like OOTD-0001, or clear the filters.</p>
+  </div>
 </div>
+
+<script>
+  import { matches, normalizeQuery, resultLabel } from '@/lib/search';
+
+  const root = document.querySelector<HTMLElement>('[data-search-root]');
+  if (root) {
+    const params = new URLSearchParams(window.location.search);
+    const form = root.querySelector('form')!;
+    const input = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+    const merchantSel = form.querySelector<HTMLSelectElement>('select[name="merchant"]')!;
+    const collectionSel = form.querySelector<HTMLSelectElement>('select[name="collection"]')!;
+    const allowed = (sel: HTMLSelectElement, v: string | null) => (v && [...sel.options].some((o) => o.value === v) ? v : '');
+
+    const q = normalizeQuery(params.get('q'));
+    const merchant = allowed(merchantSel, params.get('merchant'));
+    const collection = allowed(collectionSel, params.get('collection'));
+    input.value = q;
+    merchantSel.value = merchant;
+    collectionSel.value = collection;
+
+    let count = 0;
+    for (const card of root.querySelectorAll<HTMLElement>('[data-search-card]')) {
+      const ok = matches(
+        {
+          haystack: card.dataset.haystack ?? '',
+          merchants: (card.dataset.merchants ?? '').split(' ').filter(Boolean),
+          collections: (card.dataset.collections ?? '').split(' ').filter(Boolean),
+        },
+        q,
+        { merchant, collection },
+      );
+      card.hidden = !ok;
+      if (ok) count++;
+    }
+    const filtered = Boolean(q || merchant || collection);
+    root.querySelector('[data-search-count]')!.textContent = resultLabel(count, filtered);
+    root.querySelector<HTMLElement>('[data-search-clear]')!.hidden = !filtered;
+    root.querySelector<HTMLElement>('[data-search-empty]')!.hidden = count > 0;
+    root.querySelector<HTMLElement>('[data-search-grid]')!.hidden = count === 0;
+  }
+</script>

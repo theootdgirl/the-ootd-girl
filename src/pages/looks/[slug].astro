@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
 import LookCard from '@/components/editorial/LookCard.astro';
 import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
@@ -22,14 +23,14 @@ const related = relatedLooks(look);
     <nav aria-label="Breadcrumb" class="text-xs text-ink-soft">
       <ol class="flex flex-wrap gap-1">
         <li>
-          <a href="/" class="underline-offset-2 hover:underline">
+          <a href={u('/')} class="underline-offset-2 hover:underline">
             Looks
           </a>{' '}
           /
         </li>
         {look.collections[0] && (
           <li>
-            <a href={`/collections/${look.collections[0].slug}`} class="underline-offset-2 hover:underline">
+            <a href={u(`/collections/${look.collections[0].slug}`)} class="underline-offset-2 hover:underline">
               {look.collections[0].title}
             </a>{' '}
             /

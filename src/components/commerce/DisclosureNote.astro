@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 interface Props {
   ai?: boolean;
   class?: string;
@@ -16,7 +17,7 @@ const { ai = false, class: className } = Astro.props;
       these exact items.
     </>
   )}{' '}
-  <a href="/affiliate-disclosure" class="underline underline-offset-2">
+  <a href={u('/affiliate-disclosure')} class="underline underline-offset-2">
     Learn more
   </a>
 </p>

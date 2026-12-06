@@ -1,3 +1,4 @@
+import { u } from '@/lib/paths';
 import { useEffect, useState } from 'react';
 import type { PublicItem } from '@/lib/catalog';
 import { storageAvailable } from '@/lib/saved';
@@ -36,7 +37,7 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
         <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
           Tap the heart next to any piece to keep it here. Saved pieces stay on this device only.
         </p>
-        <a href="/" className="btn btn-ghost mt-6">
+        <a href={u('/')} className="btn btn-ghost mt-6">
           Browse looks
         </a>
       </div>
@@ -51,7 +52,7 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
             <p className="mt-0.5 font-medium">{item.label}</p>
             <p className="mt-1 text-xs text-ink-soft">
               From{' '}
-              <a className="underline underline-offset-2" href={`/looks/${look.slug}`}>
+              <a className="underline underline-offset-2" href={u(`/looks/${look.slug}`)}>
                 {look.title}
               </a>{' '}
               · {look.code}

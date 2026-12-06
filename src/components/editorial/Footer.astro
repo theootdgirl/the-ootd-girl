@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 import { listCollections } from '@/lib/catalog';
 const collections = listCollections();
 ---
@@ -13,7 +14,7 @@ const collections = listCollections();
       <p class="mt-6 max-w-md text-xs leading-relaxed text-ink-soft">
         Some links on this site are affiliate links: if you buy through them we may earn a commission at no extra cost to you. Retailers
         handle prices, stock, delivery and returns.{' '}
-        <a href="/affiliate-disclosure" class="underline underline-offset-2">
+        <a href={u('/affiliate-disclosure')} class="underline underline-offset-2">
           Affiliate disclosure
         </a>
         .
@@ -24,7 +25,7 @@ const collections = listCollections();
       <ul class="space-y-1 text-sm">
         {collections.map((c) => (
           <li>
-            <a class="inline-flex min-h-9 items-center hover:underline" href={`/collections/${c.slug}`}>
+            <a class="inline-flex min-h-9 items-center hover:underline" href={u(`/collections/${c.slug}`)}>
               {c.title}
             </a>
           </li>
@@ -35,27 +36,27 @@ const collections = listCollections();
       <p class="eyebrow mb-3">About</p>
       <ul class="space-y-1 text-sm">
         <li>
-          <a class="inline-flex min-h-9 items-center hover:underline" href="/about">
+          <a class="inline-flex min-h-9 items-center hover:underline" href={u('/about')}>
             About
           </a>
         </li>
         <li>
-          <a class="inline-flex min-h-9 items-center hover:underline" href="/affiliate-disclosure">
+          <a class="inline-flex min-h-9 items-center hover:underline" href={u('/affiliate-disclosure')}>
             Affiliate &amp; AI disclosure
           </a>
         </li>
         <li>
-          <a class="inline-flex min-h-9 items-center hover:underline" href="/privacy">
+          <a class="inline-flex min-h-9 items-center hover:underline" href={u('/privacy')}>
             Privacy
           </a>
         </li>
         <li>
-          <a class="inline-flex min-h-9 items-center hover:underline" href="/terms">
+          <a class="inline-flex min-h-9 items-center hover:underline" href={u('/terms')}>
             Terms
           </a>
         </li>
         <li>
-          <a class="inline-flex min-h-9 items-center hover:underline" href="/contact">
+          <a class="inline-flex min-h-9 items-center hover:underline" href={u('/contact')}>
             Contact &amp; corrections
           </a>
         </li>

@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 import Legal from '@/layouts/Legal.astro';
 export const prerender = true;
 ---
@@ -11,6 +12,6 @@ export const prerender = true;
   </p>
   <p>
     We label every piece as the exact item or a similar style, and we label AI styling visualisations clearly. Some links earn us a
-    commission, which keeps the edits coming. Read our <a href="/affiliate-disclosure">affiliate disclosure</a> to see how that works.
+    commission, which keeps the edits coming. Read our <a href={u('/affiliate-disclosure')}>affiliate disclosure</a> to see how that works.
   </p>
 </Legal>

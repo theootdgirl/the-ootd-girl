@@ -1,4 +1,5 @@
 ---
+import { u } from '@/lib/paths';
 import Legal from '@/layouts/Legal.astro';
 export const prerender = true;
 ---
@@ -13,7 +14,7 @@ export const prerender = true;
   <h2>Accuracy</h2>
   <p>
     We try to keep products, matches and links accurate, but retailers can change or remove items at any time. If you spot a mistake, please
-    tell us through the <a href="/contact">contact page</a>.
+    tell us through the <a href={u('/contact')}>contact page</a>.
   </p>
 
   <h2>Content</h2>
