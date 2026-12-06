@@ -32,8 +32,15 @@ describe('public catalog projection', () => {
 
   it('only shows a price for a link that is shown and fresh', () => {
     const items = listLooks(now).flatMap((l) => l.items);
-    expect(items.find((i) => i.id === 'fx-0001-3')?.pricePaise).toBe(189900);
-    expect(items.find((i) => i.id === 'fx-0001-4')?.pricePaise).toBeNull(); // expired
+    expect(items.find((i) => i.id === 'fx-0001-2')?.pricePaise).toBe(189900);
+    expect(items.find((i) => i.id === 'fx-0001-3')?.pricePaise).toBeNull(); // expired
+  });
+
+  it('serves photos only from the Unsplash CDN, with a credit', () => {
+    for (const look of listLooks(now)) {
+      expect(look.image.src.startsWith('https://images.unsplash.com/photo-')).toBe(true);
+      expect(look.credit.url.startsWith('https://unsplash.com/@')).toBe(true);
+    }
   });
 
   it('keeps hotspots inside the image', () => {
@@ -51,6 +58,8 @@ describe('public catalog projection', () => {
       'aiGenerated',
       'code',
       'collections',
+      'credit',
+      'dek',
       'description',
       'image',
       'items',
@@ -81,8 +90,8 @@ describe('search', () => {
   });
   it('finds by look code, garment and filter', () => {
     expect(searchLooks('ootd-0003', {}, now).map((l) => l.code)).toEqual(['OOTD-0003']);
-    expect(searchLooks('blazer', {}, now).map((l) => l.code)).toEqual(['OOTD-0001']);
-    expect(searchLooks('', { collection: 'beachwear' }, now).map((l) => l.code)).toEqual(['OOTD-0004']);
+    expect(searchLooks('blazer', {}, now).map((l) => l.code)).toEqual(['OOTD-0001', 'OOTD-0003']);
+    expect(searchLooks('', { collection: 'beachwear' }, now).map((l) => l.code)).toEqual(['OOTD-0006', 'OOTD-0008']);
     expect(searchLooks('<script>', {}, now)).toHaveLength(0);
   });
 });

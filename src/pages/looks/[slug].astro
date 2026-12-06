@@ -16,21 +16,25 @@ export function getStaticPaths() {
 const look = getLook(Astro.params.slug ?? '');
 if (!look) return new Response(null, { status: 404 });
 const related = relatedLooks(look);
+const all = listLooks();
+const idx = all.findIndex((l) => l.slug === look.slug);
+const next = all[(idx + 1) % all.length]!;
+const n = look.code.replace('OOTD-', '');
 ---
 
 <Base title={`${look.title} (${look.code})`} description={look.description} image={look.image.src}>
-  <div class="mx-auto max-w-7xl px-4 pt-6 md:px-8 md:pt-10">
-    <nav aria-label="Breadcrumb" class="text-xs text-ink-soft">
-      <ol class="flex flex-wrap gap-1">
+  <header class="mx-auto max-w-[1600px] px-4 pt-6 md:px-8 md:pt-10">
+    <nav aria-label="Breadcrumb" class="kicker text-stone">
+      <ol class="flex flex-wrap gap-2">
         <li>
-          <a href={u('/')} class="underline-offset-2 hover:underline">
+          <a href={u('/')} class="ink-link">
             Looks
           </a>{' '}
           /
         </li>
         {look.collections[0] && (
           <li>
-            <a href={u(`/collections/${look.collections[0].slug}`)} class="underline-offset-2 hover:underline">
+            <a href={u(`/collections/${look.collections[0].slug}`)} class="ink-link">
               {look.collections[0].title}
             </a>{' '}
             /
@@ -40,30 +44,62 @@ const related = relatedLooks(look);
       </ol>
     </nav>
 
-    <header class="mt-4 mb-6 md:mb-10 md:max-w-3xl">
-      <p class="eyebrow">
-        {look.code} · {formatIstDate(look.publishedAt)}
+    <div class="mt-6 grid gap-6 border-t border-ink pt-6 md:grid-cols-12 md:gap-10 md:pt-8">
+      <p
+        class="rise font-display leading-[0.8] text-sindoor italic md:col-span-3"
+        style="font-size: clamp(4rem, 11vw, 10rem)"
+        aria-hidden="true"
+      >
+        {n.replace(/^0+/, '').padStart(2, '0')}
       </p>
-      <h1 class="mt-2 text-4xl leading-tight md:text-6xl">{look.title}</h1>
-      <p class="mt-3 text-base leading-relaxed text-ink-soft md:text-lg">{look.description}</p>
-      <div class="mt-4 flex flex-wrap items-center gap-2">
-        {look.aiGenerated && <span class="bg-ink px-2 py-1 text-xs font-semibold text-paper">AI styling visualisation</span>}
-        <ShareButton client:visible title={`${look.title} (${look.code})`} />
+      <div class="md:col-span-9">
+        <p class="kicker text-stone">
+          {look.code} · {formatIstDate(look.publishedAt)} · {look.collections.map((c) => c.title).join(' / ')}
+        </p>
+        <h1 class="rise mt-3 leading-[0.92]" style="--d:1; font-size: clamp(3rem, 8vw, 7.5rem)">
+          {look.title}
+        </h1>
+        <p class="rise display-italic mt-3 text-2xl text-ink-soft md:text-3xl" style="--d:2">
+          {look.dek}
+        </p>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <p class="leading-relaxed text-ink-soft">{look.description}</p>
+          <div class="flex flex-col items-start gap-4">
+            <DisclosureNote ai={look.aiGenerated} />
+            <ShareButton client:visible title={`${look.title} (${look.code})`} />
+          </div>
+        </div>
       </div>
-      <DisclosureNote ai={look.aiGenerated} class="mt-5" />
-    </header>
+    </div>
+  </header>
 
+  <div class="mx-auto mt-10 max-w-[1600px] border-y border-ink md:mt-14">
     <ShopTheLook client:load look={look} />
   </div>
 
+  <a
+    href={u(`/looks/${next.slug}`)}
+    class="group mx-auto mt-16 flex max-w-[1600px] items-end justify-between gap-6 border-b border-ink px-4 pb-6 md:mt-24 md:px-8"
+  >
+    <span>
+      <span class="kicker text-stone">Next look · {next.code}</span>
+      <span class="mt-2 block font-display leading-none group-hover:italic" style="font-size: clamp(2.6rem, 7vw, 6.5rem)">
+        {next.title}
+      </span>
+    </span>
+    <span class="font-display text-5xl transition-transform duration-500 group-hover:translate-x-2 md:text-7xl" aria-hidden="true">
+      →
+    </span>
+  </a>
+
   {related.length > 0 && (
-    <section class="mx-auto mt-20 max-w-7xl px-4 md:px-8" aria-labelledby="related">
-      <h2 id="related" class="text-2xl md:text-3xl">
-        More like this
+    <section class="mx-auto mt-16 max-w-[1600px] px-4 md:px-8" aria-labelledby="related">
+      <h2 id="related" class="kicker border-b border-ink pb-3 text-stone">
+        More in {look.collections[0]?.title ?? 'the archive'}
       </h2>
-      <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6">
+      <div class="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-8">
         {related.map((l, i) => (
-          <LookCard look={l} index={i} />
+          <LookCard look={l} index={i} sizes="(min-width: 768px) 33vw, 50vw" />
         ))}
       </div>
     </section>

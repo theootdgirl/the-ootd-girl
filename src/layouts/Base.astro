@@ -11,10 +11,12 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** Header sits over a full-bleed image (home cover). */
+  overlay?: boolean;
 }
 
-const { title, description = 'Find the look you saw. Shop the pieces you love.', image, noindex = false } = Astro.props;
-const fullTitle = title === 'The OOTD Girl' ? title : `${title} · The OOTD Girl`;
+const { title, description = 'Find the look you saw. Shop the pieces you love.', image, noindex = false, overlay = false } = Astro.props;
+const fullTitle = title === 'The OOTD Girl' ? 'The OOTD Girl — Your daily dose of style' : `${title} — The OOTD Girl`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -26,25 +28,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#FAF7F2" />
+    <meta name="theme-color" content="#F3EEE6" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     {(noindex || DATA_MODE === 'fixture') && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
   </head>
-  <body class="flex min-h-dvh flex-col pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
-    <a href="#main" class="sr-only z-50 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+  <body class="flex min-h-dvh flex-col pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
+    <a href="#main" class="kicker sr-only z-50 bg-ink px-4 py-3 text-bone focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
       Skip to content
     </a>
     {DATA_MODE === 'fixture' && (
-      <div class="bg-espresso px-4 py-1.5 text-center text-[0.72rem] font-medium tracking-wide text-paper" role="note">
-        Demo catalogue: every product, brand, price and link here is fictional.
-      </div>
+      <p class="kicker border-b border-ink/15 bg-ink px-4 py-2 text-center !text-[0.62rem] !tracking-[0.2em] text-bone" role="note">
+        Demo edition · products, brands, prices and links are fictional
+      </p>
     )}
-    <Header />
+    <Header overlay={overlay} />
     <main id="main" class="flex-1">
       <slot />
     </main>

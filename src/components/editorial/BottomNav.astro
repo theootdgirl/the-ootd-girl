@@ -2,44 +2,28 @@
 import { stripBase, u } from '@/lib/paths';
 const path = stripBase(Astro.url.pathname);
 const items = [
-  { href: '/', label: 'Looks', icon: 'M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z' },
-  { href: '/shop', label: 'Shop', icon: 'M6 8h12l-1 12H7L6 8Zm3 0a3 3 0 0 1 6 0' },
-  { href: '/collections/workwear', label: 'Edits', match: '/collections', icon: 'M5 4h14v16l-7-4-7 4z' },
-  { href: '/saved', label: 'Saved', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z' },
+  { href: '/', label: 'Looks', n: '01' },
+  { href: '/shop', label: 'Shop', n: '02' },
+  { href: '/collections/workwear', label: 'Edits', match: '/collections', n: '03' },
+  { href: '/saved', label: 'Saved', n: '04' },
 ];
 const active = (i: { href: string; match?: string }) =>
   i.href === '/' ? path === '/' || path.startsWith('/looks') : path.startsWith(i.match ?? i.href);
 ---
 
-<nav
-  aria-label="Quick"
-  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
->
-  <ul class="mx-auto grid max-w-md grid-cols-4">
+<nav aria-label="Quick" class="fixed inset-x-0 bottom-0 z-30 border-t border-ink bg-bone pb-[env(safe-area-inset-bottom)] md:hidden">
+  <ul class="grid grid-cols-4 divide-x divide-ink/15">
     {items.map((i) => (
       <li>
         <a
           href={u(i.href)}
           aria-current={active(i) ? 'page' : undefined}
-          class:list={[
-            'flex h-16 flex-col items-center justify-center gap-1 text-[0.7rem] font-medium',
-            active(i) ? 'text-ink' : 'text-ink-soft',
-          ]}
+          class:list={['flex h-14 flex-col items-center justify-center gap-0.5', active(i) ? 'bg-ink text-bone' : 'text-ink']}
         >
-          <svg
-            aria-hidden="true"
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill={active(i) ? 'currentColor' : 'none'}
-            fill-opacity="0.12"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          >
-            <path d={i.icon} />
-          </svg>
-          {i.label}
+          <span class="font-display text-[0.75rem] italic" aria-hidden="true">
+            {i.n}
+          </span>
+          <span class="kicker !text-[0.68rem]">{i.label}</span>
         </a>
       </li>
     ))}

@@ -7,7 +7,7 @@ import { defineMiddleware } from 'astro:middleware';
  */
 const CSP = [
   "default-src 'self'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://images.unsplash.com",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self'",

@@ -1,28 +1,37 @@
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+@import '@fontsource-variable/archivo/wdth.css';
 @import 'tailwindcss';
 
+/*
+ * The OOTD Girl — "daily issue" identity.
+ * Bone paper, near-black ink, one sindoor-red accent. Bodoni for display,
+ * Archivo (condensed via font-stretch) for labels and body. Square corners,
+ * hairline rules, no shadows.
+ */
 @theme {
-  --color-paper: #faf7f2;
-  --color-paper-deep: #f2ece3;
-  --color-ink: #24201f;
-  --color-ink-soft: #5a514d; /* 7.2:1 on paper, body-safe */
-  --color-rose: #c99194; /* accent only, not for text */
-  --color-rose-deep: #8e4f55; /* 5.8:1 on paper, text-safe */
-  --color-espresso: #49352f;
-  --color-champagne: #d8be9b;
-  --color-line: #e4dcd1;
+  --color-bone: #f3eee6;
+  --color-bone-deep: #e9e2d6;
+  --color-ink: #141110;
+  --color-ink-soft: #4f4943; /* 7.7:1 on bone */
+  --color-stone: #6a625a; /* 5.2:1 on bone, 4.7:1 on bone-deep; meta text */
+  --color-sindoor: #b8321f; /* 5.2:1 on bone, 4.6:1 on bone-deep; accent, also text-safe */
+  --color-rule: #cfc6b8;
 
-  --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
 
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-bone);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   body {
@@ -31,89 +40,127 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 3px solid var(--color-espresso);
+    outline: 2px solid var(--color-sindoor);
     outline-offset: 3px;
-    border-radius: 2px;
   }
   ::selection {
-    background: var(--color-champagne);
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+  img {
+    background: var(--color-bone-deep);
   }
 }
 
 @layer components {
-  .eyebrow {
+  /* Condensed uppercase label: the magazine "kicker". */
+  .kicker {
+    font-family: var(--font-sans);
+    font-stretch: 72%;
+    font-weight: 600;
     font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-weight: 600;
-    color: var(--color-ink-soft);
   }
-  .btn {
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+  /* Underline link that draws in from the left. */
+  .ink-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 300ms var(--ease-out-quint);
+  }
+  .ink-link:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+  .cta {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 48px;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.65rem 1.25rem;
-    font-size: 0.9rem;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-stretch: 80%;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    transition:
-      background-color 160ms var(--ease-editorial),
-      color 160ms var(--ease-editorial),
-      transform 160ms var(--ease-editorial);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 200ms var(--ease-out-quint);
   }
-  .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-paper);
+  .cta:hover {
+    background: var(--color-sindoor);
   }
-  .btn-primary:hover {
-    background: var(--color-espresso);
+  .cta-arrow {
+    transition: transform 250ms var(--ease-out-quint);
   }
-  .btn-ghost {
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-  }
-  .btn-ghost:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
+  .cta:hover .cta-arrow {
+    transform: translateX(4px);
   }
   .prose-legal h2 {
-    font-size: 1.35rem;
-    margin-top: 2rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
   }
   .prose-legal p,
   .prose-legal li {
     color: var(--color-ink-soft);
-    line-height: 1.7;
-    margin-bottom: 0.75rem;
+    line-height: 1.75;
+    margin-bottom: 0.85rem;
   }
   .prose-legal ul {
-    list-style: disc;
-    padding-left: 1.25rem;
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-legal li {
+    border-top: 1px solid var(--color-rule);
+    padding-top: 0.75rem;
   }
   .prose-legal a {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
 }
 
-/* Entrance reveal: content is visible without JS; the animation only adds polish. */
+/* Motion: content is always visible without JS; these only add polish. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: reveal 520ms var(--ease-editorial) both;
-    animation-delay: calc(var(--i, 0) * 60ms);
+  .rise {
+    animation: rise 900ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--d, 0) * 90ms);
   }
-  @keyframes reveal {
+  .unveil {
+    animation: unveil 1200ms var(--ease-out-quint) both;
+  }
+  @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(24px);
     }
+  }
+  @keyframes unveil {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  .zoom-on-hover img {
+    transition: transform 900ms var(--ease-out-quint);
+  }
+  .zoom-on-hover:hover img {
+    transform: scale(1.035);
   }
 }

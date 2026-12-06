@@ -13,7 +13,7 @@ const sizes = [
 ];
 const pages = [
   ['home', '/'],
-  ['look', '/looks/office-edit-001'],
+  ['look', '/looks/the-power-suit-001'],
   ['collection', '/collections/workwear'],
   ['search', '/search?q=dress'],
   ['saved', '/saved'],
@@ -33,6 +33,15 @@ for (const [w, h] of sizes) {
   const page = await context.newPage();
   for (const [name, path] of pages) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
+    // Scroll through so lazy images load before the full-page capture.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 400) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForLoadState('networkidle');
     await page.screenshot({ path: `${out}/${name}-${w}x${h}.png`, fullPage: true });
   }
   await context.close();

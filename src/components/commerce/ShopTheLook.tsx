@@ -4,10 +4,12 @@ import { formatPaise } from '@/lib/money';
 import { SaveButton } from './SaveButton';
 
 const MATCH_LABEL: Record<PublicItem['match'], { text: string; className: string }> = {
-  exact: { text: 'Exact item', className: 'bg-ink text-paper' },
-  similar: { text: 'Similar style', className: 'border border-ink text-ink' },
-  unverified: { text: 'Not yet verified', className: 'border border-dashed border-ink-soft text-ink-soft' },
+  exact: { text: 'Exact item', className: 'text-sindoor' },
+  similar: { text: 'Similar style', className: 'text-ink' },
+  unverified: { text: 'Not yet verified', className: 'text-stone' },
 };
+
+const pad = (n: number) => String(n).padStart(2, '0');
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,39 +30,59 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-      <figure className="md:col-span-7 md:self-start lg:col-span-6 md:sticky md:top-24">
-        <div className="relative w-full bg-paper-deep" style={{ aspectRatio: `${look.image.width} / ${look.image.height}` }}>
+    <div className="grid md:grid-cols-12">
+      <figure className="md:sticky md:top-16 md:col-span-7 md:self-start md:border-r md:border-ink lg:col-span-6">
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${look.image.width} / ${look.image.height}` }}>
           <img
             src={look.image.src}
+            srcSet={look.image.srcset}
+            sizes="(min-width: 1024px) 50vw, (min-width: 768px) 58vw, 100vw"
             width={look.image.width}
             height={look.image.height}
             alt={look.image.alt}
             fetchPriority="high"
-            className="absolute inset-0 size-full object-contain"
+            className="unveil absolute inset-0 size-full object-cover"
           />
           {showDots &&
-            look.items.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => select(item.id)}
-                aria-label={`Item ${item.number}: ${item.label}. Show in product list`}
-                aria-controls={`item-${item.id}`}
-                className={`absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-sm font-semibold shadow-[0_2px_10px_rgba(36,32,31,0.25)] ring-2 transition-[transform,background-color] duration-200 hover:scale-110 motion-reduce:transition-none ${
-                  active === item.id ? 'bg-ink text-paper ring-paper' : 'bg-paper/95 text-ink ring-ink/10'
-                }`}
-                style={{ left: `${item.hotspot.x * 100}%`, top: `${item.hotspot.y * 100}%` }}
-              >
-                {item.number}
-              </button>
-            ))}
+            look.items.map((item) => {
+              const on = active === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => select(item.id)}
+                  aria-label={`Item ${item.number}: ${item.label}. Show in product list`}
+                  aria-controls={`item-${item.id}`}
+                  className="group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  style={{ left: `${item.hotspot.x * 100}%`, top: `${item.hotspot.y * 100}%` }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute size-8 rounded-full border border-bone/90 transition-transform duration-500 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite] ${on ? 'opacity-0' : 'opacity-60'}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`relative flex size-7 items-center justify-center rounded-full font-display text-[0.8rem] italic transition-[background-color,color,transform] duration-300 group-hover:scale-110 ${
+                      on ? 'scale-110 bg-sindoor text-bone' : 'bg-bone text-ink'
+                    }`}
+                  >
+                    {item.number}
+                  </span>
+                </button>
+              );
+            })}
         </div>
-        <figcaption className="mt-3 flex items-center justify-between gap-4 text-xs text-ink-soft">
-          <span>Tap a number to find that piece below.</span>
+        <figcaption className="flex items-center justify-between gap-4 border-t border-ink px-4 py-2 md:px-0 md:pr-4 md:pl-4">
+          <span className="kicker text-stone">
+            Photo{' '}
+            <a href={look.credit.url} className="ink-link" rel="noopener" target="_blank">
+              {look.credit.name}
+            </a>{' '}
+            / Unsplash
+          </span>
           <button
             type="button"
-            className="inline-flex min-h-11 items-center underline underline-offset-2"
+            className="kicker inline-flex min-h-11 items-center ink-link"
             aria-pressed={!showDots}
             onClick={() => setShowDots((v) => !v)}
           >
@@ -69,13 +91,17 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
         </figcaption>
       </figure>
 
-      <section aria-labelledby="pieces-heading" className="md:col-span-5 lg:col-span-6">
-        <h2 id="pieces-heading" className="eyebrow mb-4">
-          Shop the pieces · {look.items.length}
-        </h2>
-        <ol className="divide-y divide-line border-y border-line">
+      <section aria-labelledby="pieces-heading" className="px-4 pt-10 md:col-span-5 md:px-10 md:pt-0 lg:col-span-6">
+        <div className="flex items-baseline justify-between border-b border-ink pb-3">
+          <h2 id="pieces-heading" className="text-4xl md:text-5xl">
+            The <span className="italic">credits</span>
+          </h2>
+          <span className="kicker text-stone">{pad(look.items.length)} pieces</span>
+        </div>
+        <ol>
           {look.items.map((item) => {
             const match = MATCH_LABEL[item.match];
+            const on = active === item.id;
             return (
               <li
                 key={item.id}
@@ -85,44 +111,38 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
                   if (el) rows.current.set(item.id, el);
                   else rows.current.delete(item.id);
                 }}
-                className={`flex gap-4 py-5 outline-none transition-colors duration-300 focus-visible:bg-paper-deep ${active === item.id ? 'bg-paper-deep' : ''}`}
+                className={`relative grid grid-cols-[3rem_1fr] gap-x-3 border-b border-rule py-6 outline-none transition-colors duration-500 focus-visible:bg-bone-deep md:grid-cols-[4rem_1fr] ${
+                  on ? 'bg-bone-deep' : ''
+                }`}
               >
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-ink text-sm font-semibold"
+                  className={`font-display text-4xl leading-none italic md:text-5xl ${on ? 'text-sindoor' : 'text-ink'}`}
                 >
-                  {item.number}
+                  {pad(item.number)}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-ink-soft uppercase">{item.brand}</p>
-                      <h3 className="mt-0.5 font-sans text-base font-medium leading-snug">{item.label}</h3>
+                      <p className="kicker text-stone">{item.brand}</p>
+                      <h3 className="mt-1 text-2xl leading-tight md:text-3xl">{item.label}</h3>
                     </div>
                     <SaveButton id={item.id} label={item.label} />
                   </div>
-                  <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                    <span className={`px-2 py-0.5 font-semibold ${match.className}`}>{match.text}</span>
-                    <span className="text-ink-soft">at {item.merchant.name}</span>
+                  <p className="kicker mt-3 flex flex-wrap gap-x-3">
+                    <span className={match.className}>{match.text}</span>
+                    <span className="text-stone">at {item.merchant.name}</span>
                   </p>
                   {item.href ? (
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <a href={item.href} target="_blank" rel="sponsored noopener" className="btn btn-primary">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                      <a href={item.href} target="_blank" rel="sponsored noopener" className="cta min-w-[14rem]">
                         View on {item.merchant.name}
-                        <svg
-                          aria-hidden="true"
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <path d="M7 17 17 7M9 7h8v8" />
-                        </svg>
+                        <span className="cta-arrow" aria-hidden="true">
+                          →
+                        </span>
                         <span className="sr-only">(opens retailer site in a new tab)</span>
                       </a>
-                      <span className="text-sm text-ink-soft">
+                      <span className="display-italic text-lg text-ink-soft">
                         {item.pricePaise !== null ? (
                           <>Demo price {formatPaise(item.pricePaise)}</>
                         ) : (
@@ -131,7 +151,7 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
                       </span>
                     </div>
                   ) : (
-                    <p className="mt-3 text-sm text-ink-soft">Link not available right now.</p>
+                    <p className="display-italic mt-4 text-lg text-stone">Link not available right now.</p>
                   )}
                 </div>
               </li>

@@ -14,14 +14,17 @@ test.beforeEach(async ({ context, page }) => {
 
 test('Instagram landing → look → hotspot → retailer link', async ({ page }) => {
   await page.goto('/?utm_source=instagram');
-  await page.getByRole('link', { name: 'Shop this look' }).click();
-  await expect(page).toHaveURL(/\/looks\/office-edit-001$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'The Office Edit' })).toBeVisible();
-  await expect(page.getByText('Affiliate disclosure:').first()).toBeVisible();
-  await expect(page.getByText('AI styling visualisation').first()).toBeVisible();
+  await page
+    .getByRole('link', { name: /Shop the look/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/looks\/the-power-suit-001$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'The Power Suit' })).toBeVisible();
+  await expect(page.getByText('Affiliate disclosure').first()).toBeVisible();
+  await expect(page.getByText('Photo Nassim Boughazi')).toBeVisible();
   await hydrated(page);
 
-  await page.getByRole('button', { name: /Item 1: Camel single-breasted blazer/ }).click();
+  await page.getByRole('button', { name: /Item 1: Double-breasted black blazer/ }).click();
   const row = page.locator('#item-fx-0001-1');
   await expect(row).toBeFocused();
 
@@ -31,37 +34,37 @@ test('Instagram landing → look → hotspot → retailer link', async ({ page }
 });
 
 test('every hotspot has a matching list entry', async ({ page }) => {
-  await page.goto('/looks/festive-kurta-003');
+  await page.goto('/looks/mulmul-morning-005');
   const dots = page.getByRole('button', { name: /^Item \d+:/ });
   const rows = page.locator('section[aria-labelledby="pieces-heading"] li');
   await expect(dots).toHaveCount(await rows.count());
   // Disabled link shows no CTA.
-  await expect(page.locator('#item-fx-0003-4').getByRole('link')).toHaveCount(0);
-  await expect(page.locator('#item-fx-0003-4')).toContainText('Link not available');
+  await expect(page.locator('#item-fx-0005-3').getByRole('link')).toHaveCount(0);
+  await expect(page.locator('#item-fx-0005-3')).toContainText('Link not available');
 });
 
 test('expired price falls back to "Check price"', async ({ page }) => {
-  await page.goto('/looks/office-edit-001');
-  await expect(page.locator('#item-fx-0001-3')).toContainText('Demo price ₹1,899');
-  await expect(page.locator('#item-fx-0001-4')).toContainText('Check price on Amazon');
+  await page.goto('/looks/the-power-suit-001');
+  await expect(page.locator('#item-fx-0001-2')).toContainText('Demo price ₹1,899');
+  await expect(page.locator('#item-fx-0001-3')).toContainText('Check price on Amazon');
 });
 
 test('save a piece and see it on the saved page', async ({ page }) => {
-  await page.goto('/looks/sunday-brunch-002');
+  await page.goto('/looks/navy-off-duty-003');
   await hydrated(page);
-  await page.getByRole('button', { name: 'Save Rose tiered midi dress' }).click();
-  await expect(page.getByRole('button', { name: 'Remove Rose tiered midi dress from saved' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Save Black satin slip mini dress' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Black satin slip mini dress from saved' })).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/saved');
   await hydrated(page);
-  await expect(page.getByText('Rose tiered midi dress')).toBeVisible();
-  await page.getByRole('button', { name: 'Remove Rose tiered midi dress from saved' }).click();
-  await expect(page.getByText('Nothing saved yet')).toBeVisible();
+  await expect(page.getByText('Black satin slip mini dress')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove Black satin slip mini dress from saved' }).click();
+  await expect(page.getByText('Nothing yet.')).toBeVisible();
 });
 
 test('search by look code and filter', async ({ page }) => {
-  await page.goto('/search?q=OOTD-0004');
+  await page.goto('/search?q=OOTD-0003');
   await expect(page.getByRole('status')).toHaveText(/1 look found/);
-  await expect(page.getByRole('heading', { name: 'Linen Getaway' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Navy, Off Duty' })).toBeVisible();
   await page.goto('/shop?merchant=amazon-in&collection=occasion');
   await expect(page.getByRole('status')).toContainText('found');
   await page.goto('/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E');
@@ -69,14 +72,22 @@ test('search by look code and filter', async ({ page }) => {
 });
 
 test('drafts are not public and unknown pages 404', async ({ page }) => {
-  const draft = await page.goto('/looks/draft-not-public-007');
+  const draft = await page.goto('/looks/draft-not-public-009');
   expect(draft?.status()).toBe(404);
   const missing = await page.goto('/nope');
   expect(missing?.status()).toBe(404);
-  await expect(page.getByRole('heading', { name: 'This look has left the building' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /This look has left the building/ })).toBeVisible();
 });
 
-for (const path of ['/', '/looks/office-edit-001', '/collections/workwear', '/search?q=dress', '/saved', '/affiliate-disclosure']) {
+for (const path of [
+  '/',
+  '/looks/the-power-suit-001',
+  '/collections/workwear',
+  '/shop',
+  '/search?q=dress',
+  '/saved',
+  '/affiliate-disclosure',
+]) {
   test(`no serious accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

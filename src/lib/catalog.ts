@@ -4,10 +4,10 @@
  * Milestone 1 reads fixtures. Phase 3 swaps the source for a Supabase
  * public projection without changing these types.
  */
-import { COLLECTIONS, KIND_ANCHOR, LOOKS, MERCHANTS, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
+import { COLLECTIONS, LOOKS, MERCHANTS, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
 import { validateMerchantUrl, type DataMode, type MerchantSlug } from '@/lib/affiliate/validate-url';
 import { displayablePrice } from '@/lib/money';
-import { u } from '@/lib/paths';
+import { photoSrc, photoSrcSet } from '@/lib/images';
 import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
 
 export const DATA_MODE: DataMode = 'fixture';
@@ -30,11 +30,13 @@ export interface PublicLook {
   code: string;
   slug: string;
   title: string;
+  dek: string;
   description: string;
   collections: { slug: string; title: string }[];
   aiGenerated: boolean;
   publishedAt: string;
-  image: { src: string; width: number; height: number; alt: string };
+  image: { src: string; srcset: string; width: number; height: number; alt: string };
+  credit: { name: string; url: string };
   items: PublicItem[];
 }
 
@@ -55,13 +57,14 @@ function project(look: FixtureLook, now: Date): PublicLook {
       merchant: { slug: item.merchant, name: MERCHANTS[item.merchant].name },
       href,
       pricePaise: href ? displayablePrice(item.offer, now) : null,
-      hotspot: item.hotspot ?? KIND_ANCHOR[item.kind],
+      hotspot: item.hotspot,
     };
   });
   return {
     code: look.code,
     slug: look.slug,
     title: look.title,
+    dek: look.dek,
     description: look.description,
     collections: look.collections
       .map((slug) => COLLECTIONS.find((c) => c.slug === slug))
@@ -70,10 +73,15 @@ function project(look: FixtureLook, now: Date): PublicLook {
     aiGenerated: look.aiGenerated,
     publishedAt: look.publishedAt,
     image: {
-      src: u(`/fixture-art/${look.slug}.svg`),
+      src: photoSrc(look.photo.path, 1080),
+      srcset: photoSrcSet(look.photo.path),
       width: IMAGE_WIDTH,
       height: IMAGE_HEIGHT,
-      alt: `${look.title}: ${look.items.map((i) => i.label.toLowerCase()).join(', ')}. Illustrated demo image.`,
+      alt: `${look.title}: ${look.dek} Demo photograph; linked pieces are similar styles, not the exact items shown.`,
+    },
+    credit: {
+      name: look.photo.photographer,
+      url: `https://unsplash.com/@${look.photo.profile}?utm_source=the_ootd_girl&utm_medium=referral`,
     },
     items,
   };
