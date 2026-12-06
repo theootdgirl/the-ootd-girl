@@ -26,6 +26,10 @@ Last updated 2026-12-07.
 | E2E + axe + overflow | `npm run test:e2e`                    | 36/36 passed (Pixel 7 emulation + 1440×900, Microsoft Edge)             |
 | Screenshots          | `node scripts/checks/screenshots.mjs` | 20 images: home, look, collection, search, saved at 360, 390, 768, 1440 |
 
+## Demo preview
+
+Public demo (fixtures only) on GitHub Pages: https://theootdgirl.github.io/the-ootd-girl/. Deployed by `.github/workflows/pages.yml` on push to `main`. Verified live on 2026-12-07: search filter, hotspot-to-list focus, images and fixture links all work. Repo made public at the owner's request (ADR 0003).
+
 ## Known gaps / blocked
 
 - workerd is blocked by Windows Application Control, so `astro preview` and `wrangler dev` cannot run locally (ADR 0002).
