@@ -1,0 +1,68 @@
+---
+import { listCollections } from '@/lib/catalog';
+const collections = listCollections();
+---
+
+<footer class="mt-20 border-t border-line bg-paper-deep">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4 md:px-8">
+    <div class="md:col-span-2">
+      <p class="font-serif text-2xl">
+        The <span class="italic">OOTD</span> Girl
+      </p>
+      <p class="mt-2 max-w-sm text-sm text-ink-soft">Your daily dose of style. Find the look you saw, shop the pieces you love.</p>
+      <p class="mt-6 max-w-md text-xs leading-relaxed text-ink-soft">
+        Some links on this site are affiliate links: if you buy through them we may earn a commission at no extra cost to you. Retailers
+        handle prices, stock, delivery and returns.{' '}
+        <a href="/affiliate-disclosure" class="underline underline-offset-2">
+          Affiliate disclosure
+        </a>
+        .
+      </p>
+    </div>
+    <nav aria-label="Collections">
+      <p class="eyebrow mb-3">Collections</p>
+      <ul class="space-y-1 text-sm">
+        {collections.map((c) => (
+          <li>
+            <a class="inline-flex min-h-9 items-center hover:underline" href={`/collections/${c.slug}`}>
+              {c.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav aria-label="About and legal">
+      <p class="eyebrow mb-3">About</p>
+      <ul class="space-y-1 text-sm">
+        <li>
+          <a class="inline-flex min-h-9 items-center hover:underline" href="/about">
+            About
+          </a>
+        </li>
+        <li>
+          <a class="inline-flex min-h-9 items-center hover:underline" href="/affiliate-disclosure">
+            Affiliate &amp; AI disclosure
+          </a>
+        </li>
+        <li>
+          <a class="inline-flex min-h-9 items-center hover:underline" href="/privacy">
+            Privacy
+          </a>
+        </li>
+        <li>
+          <a class="inline-flex min-h-9 items-center hover:underline" href="/terms">
+            Terms
+          </a>
+        </li>
+        <li>
+          <a class="inline-flex min-h-9 items-center hover:underline" href="/contact">
+            Contact &amp; corrections
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <p class="border-t border-line px-4 py-5 text-center text-xs text-ink-soft">
+    © {new Date().getUTCFullYear()} The OOTD Girl. Not affiliated with or endorsed by any retailer.
+  </p>
+</footer>

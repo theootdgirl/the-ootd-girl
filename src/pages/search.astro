@@ -1,0 +1,12 @@
+---
+import Base from '@/layouts/Base.astro';
+import SearchResults from '@/components/editorial/SearchResults.astro';
+---
+
+<Base title="Search looks" description="Search looks by garment, colour, edit or look code.">
+  <SearchResults
+    action="/search"
+    heading="Search looks"
+    intro="Saw a look on Instagram? Type its code, like OOTD-0001, or describe a piece."
+  />
+</Base>

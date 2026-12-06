@@ -1,0 +1,12 @@
+---
+import Base from '@/layouts/Base.astro';
+import SearchResults from '@/components/editorial/SearchResults.astro';
+import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
+---
+
+<Base title="Shop" description="Browse every look by retailer and edit.">
+  <SearchResults action="/shop" heading="Shop the looks" intro="Filter every look by retailer or edit, then tap through to the pieces." />
+  <div class="mx-auto max-w-7xl px-4 md:px-8">
+    <DisclosureNote class="mt-10 max-w-xl" />
+  </div>
+</Base>

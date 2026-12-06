@@ -1,0 +1,22 @@
+---
+interface Props {
+  ai?: boolean;
+  class?: string;
+}
+const { ai = false, class: className } = Astro.props;
+---
+
+<p class:list={['border-l-2 border-rose bg-paper-deep px-3 py-2 text-xs leading-relaxed text-ink-soft', className]} role="note">
+  <strong class="font-semibold text-ink">Affiliate disclosure:</strong> we may earn a commission from qualifying purchases made through
+  retailer links.
+  {ai && (
+    <>
+      {' '}
+      <strong class="font-semibold text-ink">AI styling visualisation:</strong> the image is generated, not a photo of a real person wearing
+      these exact items.
+    </>
+  )}{' '}
+  <a href="/affiliate-disclosure" class="underline underline-offset-2">
+    Learn more
+  </a>
+</p>

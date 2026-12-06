@@ -1,0 +1,43 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Looks' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/collections/workwear', label: 'Collections', match: '/collections' },
+  { href: '/search', label: 'Search' },
+  { href: '/saved', label: 'Saved' },
+];
+const isActive = (l: { href: string; match?: string }) => (l.href === '/' ? path === '/' : path.startsWith(l.match ?? l.href));
+---
+
+<header class="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-16 md:px-8">
+    <a href="/" class="font-serif text-xl tracking-tight md:text-2xl" aria-label="The OOTD Girl, home">
+      The <span class="italic">OOTD</span> Girl
+    </a>
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-7 text-sm font-medium">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={isActive(l) ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-11 items-center border-b-2 transition-colors',
+                isActive(l) ? 'border-ink' : 'border-transparent text-ink-soft hover:text-ink',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href="/search" class="inline-flex size-11 items-center justify-center md:hidden" aria-label="Search looks">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+    </a>
+  </div>
+</header>

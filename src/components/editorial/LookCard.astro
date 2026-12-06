@@ -1,0 +1,33 @@
+---
+import type { PublicLook } from '@/lib/catalog';
+interface Props {
+  look: PublicLook;
+  index?: number;
+  eager?: boolean;
+}
+const { look, index = 0, eager = false } = Astro.props;
+---
+
+<article class="reveal group" style={`--i:${Math.min(index, 8)}`}>
+  <a href={`/looks/${look.slug}`} class="block">
+    <div class="relative overflow-hidden bg-paper-deep">
+      <img
+        src={look.image.src}
+        width={look.image.width}
+        height={look.image.height}
+        alt={look.image.alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        class="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+      />
+      <span class="absolute top-2 left-2 bg-paper/90 px-2 py-1 text-[0.65rem] font-semibold tracking-[0.14em]">{look.code}</span>
+      {look.aiGenerated && (
+        <span class="absolute top-2 right-2 bg-ink/85 px-2 py-1 text-[0.65rem] font-semibold tracking-wide text-paper">AI visual</span>
+      )}
+    </div>
+    <h3 class="mt-3 font-serif text-lg leading-snug md:text-xl">{look.title}</h3>
+    <p class="mt-0.5 text-xs text-ink-soft">
+      {look.items.length} pieces · {look.collections.map((c) => c.title).join(', ')}
+    </p>
+  </a>
+</article>

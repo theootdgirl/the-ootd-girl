@@ -1,0 +1,93 @@
+---
+import LookCard from '@/components/editorial/LookCard.astro';
+import { listCollections, MAX_QUERY_LENGTH, normalizeQuery, searchLooks } from '@/lib/catalog';
+import { MERCHANTS } from '@/data/fixtures';
+
+interface Props {
+  action: string;
+  heading: string;
+  intro: string;
+}
+const { action, heading, intro } = Astro.props;
+
+const params = Astro.url.searchParams;
+const q = normalizeQuery(params.get('q'));
+const merchantParam = params.get('merchant');
+const collectionParam = params.get('collection');
+const merchant = merchantParam && merchantParam in MERCHANTS ? merchantParam : null;
+const collections = listCollections();
+const collection = collectionParam && collections.some((c) => c.slug === collectionParam) ? collectionParam : null;
+const results = searchLooks(q, { merchant, collection });
+const filtered = Boolean(q || merchant || collection);
+---
+
+<div class="mx-auto max-w-7xl px-4 pt-8 md:px-8 md:pt-12">
+  <h1 class="text-4xl md:text-6xl">{heading}</h1>
+  <p class="mt-3 max-w-xl text-ink-soft">{intro}</p>
+
+  <form method="get" action={action} role="search" class="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto] md:items-end">
+    <label class="block">
+      <span class="eyebrow">Search</span>
+      <input
+        type="search"
+        name="q"
+        value={q}
+        maxlength={MAX_QUERY_LENGTH}
+        placeholder="Blazer, OOTD-0003, kurta…"
+        autocomplete="off"
+        class="mt-1 block min-h-12 w-full border border-ink/40 bg-white px-4 text-base placeholder:text-ink-soft/70 focus:border-ink"
+      />
+    </label>
+    <label class="block">
+      <span class="eyebrow">Retailer</span>
+      <select name="merchant" class="mt-1 block min-h-12 w-full border border-ink/40 bg-white px-3 text-base">
+        <option value="">All retailers</option>
+        {Object.entries(MERCHANTS).map(([slug, m]) => (
+          <option value={slug} selected={merchant === slug}>
+            {m.name}
+          </option>
+        ))}
+      </select>
+    </label>
+    <label class="block">
+      <span class="eyebrow">Edit</span>
+      <select name="collection" class="mt-1 block min-h-12 w-full border border-ink/40 bg-white px-3 text-base">
+        <option value="">All edits</option>
+        {collections.map((c) => (
+          <option value={c.slug} selected={collection === c.slug}>
+            {c.title}
+          </option>
+        ))}
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary min-h-12">
+      Search
+    </button>
+  </form>
+
+  <p class="mt-8 text-sm text-ink-soft" role="status">
+    {filtered ? `${results.length} ${results.length === 1 ? 'look' : 'looks'} found` : `${results.length} looks`}
+    {filtered && (
+      <>
+        {' '}
+        ·{' '}
+        <a href={action} class="underline underline-offset-2">
+          Clear filters
+        </a>
+      </>
+    )}
+  </p>
+
+  {results.length > 0 ? (
+    <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+      {results.map((look, i) => (
+        <LookCard look={look} index={i} eager={i < 2} />
+      ))}
+    </div>
+  ) : (
+    <div class="mt-6 border border-dashed border-line px-6 py-12 text-center">
+      <p class="font-serif text-2xl">No looks match that</p>
+      <p class="mt-2 text-sm text-ink-soft">Try a garment like "dress", a look code like OOTD-0001, or clear the filters.</p>
+    </div>
+  )}
+</div>

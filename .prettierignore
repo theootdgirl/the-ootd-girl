@@ -1,0 +1,6 @@
+docs/MASTER_BLUEPRINT.md
+docs/evidence/
+package-lock.json
+dist/
+.astro/
+.cache/
