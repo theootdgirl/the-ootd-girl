@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#F3EEE6" />
+    <meta name="theme-color" content="#FBF6F0" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -37,13 +37,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {(noindex || DATA_MODE === 'fixture') && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   </head>
   <body class="flex min-h-dvh flex-col pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
-    <a href="#main" class="kicker sr-only z-50 bg-ink px-4 py-3 text-bone focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+    <a href="#main" class="kicker sr-only z-50 bg-berry px-4 py-3 text-cream focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
       Skip to content
     </a>
     {DATA_MODE === 'fixture' && (
-      <p class="kicker border-b border-ink/15 bg-ink px-4 py-2 text-center !text-[0.62rem] !tracking-[0.2em] text-bone" role="note">
+      <p class="kicker bg-berry px-4 py-2 text-center !text-[0.62rem] !tracking-[0.2em] text-cream" role="note">
         Demo edition · products, brands, prices and links are fictional
       </p>
     )}

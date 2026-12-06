@@ -1,5 +1,6 @@
 ---
 import { stripBase, u } from '@/lib/paths';
+import Logo from './Logo.astro';
 
 interface Props {
   overlay?: boolean;
@@ -19,7 +20,12 @@ const isActive = (l: { href: string; match?: string }) =>
   l.href === '/' ? path === '/' || path.startsWith('/looks') : path.startsWith(l.match ?? l.href);
 ---
 
-<header class:list={['z-30 w-full', overlay ? 'absolute inset-x-0 text-bone' : 'sticky top-0 border-b border-ink bg-bone text-ink']}>
+<header
+  class:list={[
+    'z-30 w-full',
+    overlay ? 'absolute inset-x-0 text-cream' : 'sticky top-0 border-b border-line bg-cream/95 text-ink backdrop-blur-sm',
+  ]}
+>
   <div class="mx-auto grid h-14 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 md:h-16 md:px-8">
     <nav aria-label="Sections" class="hidden md:block">
       <ul class="kicker flex gap-7">
@@ -36,12 +42,9 @@ const isActive = (l: { href: string; match?: string }) =>
         ))}
       </ul>
     </nav>
-    <a
-      href={u('/')}
-      class="col-start-2 text-center font-display text-[1.45rem] leading-none tracking-[-0.03em] md:text-[1.9rem]"
-      aria-label="The OOTD Girl, home"
-    >
-      The <span class="italic">OOTD</span> Girl
+    <a href={u('/')} class="col-start-2 flex items-center gap-2.5 md:gap-3" aria-label="The OOTD Girl, home">
+      <img src={u('/brand/badge-96.webp')} alt="" width="40" height="40" class="size-9 rounded-full bg-transparent md:size-10" />
+      <Logo decorative class="text-[0.95rem] md:text-[1.15rem]" />
     </a>
     <nav aria-label="Tools" class="col-start-3 justify-self-end">
       <ul class="kicker flex gap-5 md:gap-7">

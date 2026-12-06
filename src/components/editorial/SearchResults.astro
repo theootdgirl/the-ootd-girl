@@ -18,11 +18,11 @@ const { action, heading, intro } = Astro.props;
 const looks = listLooks();
 const collections = listCollections();
 const [first, ...rest] = heading.split(' ');
-const field = 'mt-1 block min-h-12 w-full border-0 border-b border-ink bg-transparent px-0 text-lg focus:border-sindoor focus:outline-none';
+const field = 'mt-1 block min-h-12 w-full border-0 border-b border-line bg-transparent px-0 text-lg focus:border-berry focus:outline-none';
 ---
 
 <div class="mx-auto max-w-[1600px] px-4 pt-8 md:px-8 md:pt-12" data-search-root>
-  <header class="grid gap-4 border-b border-ink pb-8 md:grid-cols-12 md:pb-10">
+  <header class="grid gap-4 border-b border-line pb-8 md:grid-cols-12 md:pb-10">
     <h1 class="rise leading-[0.85] tracking-[-0.03em] md:col-span-8" style="font-size: clamp(3.4rem, 10vw, 9rem)">
       {first} <span class="italic">{rest.join(' ')}</span>
     </h1>
@@ -97,7 +97,7 @@ const field = 'mt-1 block min-h-12 w-full border-0 border-b border-ink bg-transp
     })}
   </div>
 
-  <div class="mt-6 border-t border-ink pt-10" data-search-empty hidden>
+  <div class="mt-6 border-t border-line pt-10" data-search-empty hidden>
     <p class="text-5xl leading-none md:text-7xl">
       No looks <span class="italic">match that.</span>
     </p>

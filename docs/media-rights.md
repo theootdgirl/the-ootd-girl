@@ -15,4 +15,6 @@ Every image shown on the site is listed here with its source and licence. The de
 | OOTD-0007 | 77iyep3uIjg       | Knight Duong     | https://unsplash.com/@knightduong     | Unsplash (free) | Look image, hotlinked |
 | OOTD-0008 | s8hBnMCyogs       | amir maleky      | https://unsplash.com/@amirmaleky      | Unsplash (free) | Look image, hotlinked |
 
-Fonts: Bodoni Moda and Archivo, SIL Open Font License 1.1, self-hosted via Fontsource (see `docs/dependency-register.md`).
+Brand badge: `public/brand/badge-*.webp` and `public/apple-touch-icon.png` are made from the owner's own Instagram logo (supplied by Robin on 2026-12-07) with `scripts/brand/make-badge.cjs`.
+
+Fonts: Bodoni Moda, Archivo and Great Vibes, SIL Open Font License 1.1, self-hosted via Fontsource (see `docs/dependency-register.md`).

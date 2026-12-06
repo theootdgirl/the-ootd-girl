@@ -1,32 +1,42 @@
 @import '@fontsource-variable/bodoni-moda/opsz.css';
 @import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 @import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/great-vibes/latin-400.css';
 @import 'tailwindcss';
 
 /*
- * The OOTD Girl — "daily issue" identity.
- * Bone paper, near-black ink, one sindoor-red accent. Bodoni for display,
- * Archivo (condensed via font-stretch) for labels and body. Square corners,
- * hairline rules, no shadows.
+ * The OOTD Girl: pastel edition, drawn from the Instagram badge.
+ * Cream paper, soft pastel bands, deep plum ink, burgundy ("berry") accent
+ * and gold for decoration only. Bodoni for display, Archivo for labels and
+ * body, Great Vibes for the script in the logo. Square corners, hairline
+ * rules, no shadows. Contrast ratios are listed in docs/design-system.md.
  */
 @theme {
-  --color-bone: #f3eee6;
-  --color-bone-deep: #e9e2d6;
-  --color-ink: #141110;
-  --color-ink-soft: #4f4943; /* 7.7:1 on bone */
-  --color-stone: #6a625a; /* 5.2:1 on bone, 4.7:1 on bone-deep; meta text */
-  --color-sindoor: #b8321f; /* 5.2:1 on bone, 4.6:1 on bone-deep; accent, also text-safe */
-  --color-rule: #cfc6b8;
+  --color-cream: #fbf6f0;
+  --color-petal: #f5e7e3;
+  --color-blush: #f3d9d7;
+  --color-sage: #dfe8da;
+  --color-butter: #f7edd0;
+  --color-lilac: #e8e0f1;
+  --color-sky: #dceaf1;
+  --color-peach: #f8e1d2;
+  --color-ink: #2d1b22;
+  --color-ink-soft: #5a4650;
+  --color-stone: #6b5961;
+  --color-berry: #8c1d3b;
+  --color-gold: #b68b3f; /* decoration only, never text */
+  --color-rule: #ecdcd8; /* faint row dividers */
+  --color-line: #d6b9b6; /* structural hairlines */
 
   --font-display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, 'Times New Roman', serif;
   --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 @layer base {
   html {
-    background: var(--color-bone);
+    background: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -46,15 +56,15 @@
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 2px solid var(--color-sindoor);
+    outline: 2px solid var(--color-berry);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-bone);
+    background: var(--color-blush);
+    color: var(--color-ink);
   }
   img {
-    background: var(--color-bone-deep);
+    background: var(--color-petal);
   }
 }
 
@@ -90,8 +100,8 @@
     justify-content: space-between;
     gap: 1.25rem;
     padding: 0 1.25rem;
-    background: var(--color-ink);
-    color: var(--color-bone);
+    background: var(--color-berry);
+    color: var(--color-cream);
     font-stretch: 80%;
     font-weight: 600;
     font-size: 0.8rem;
@@ -100,13 +110,91 @@
     transition: background-color 200ms var(--ease-out-quint);
   }
   .cta:hover {
-    background: var(--color-sindoor);
+    background: var(--color-ink);
   }
   .cta-arrow {
     transition: transform 250ms var(--ease-out-quint);
   }
   .cta:hover .cta-arrow {
     transform: translateX(4px);
+  }
+  /* Logo lockup (see Logo.astro). Sized by font-size on the wrapper. */
+  .logo {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    line-height: 1;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .logo-the,
+  .logo-girl {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: 1.45em;
+    letter-spacing: 0;
+  }
+  .logo-ootd {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--color-berry);
+    letter-spacing: 0.01em;
+  }
+  .logo-heart {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-left: 0.08em;
+    color: var(--color-berry);
+  }
+  .logo--stacked {
+    display: inline-grid;
+    justify-items: center;
+    gap: 0;
+  }
+  .logo--stacked .logo-hanger {
+    width: 1.5em;
+    height: 0.75em;
+    color: var(--color-gold);
+  }
+  .logo--stacked .logo-the {
+    font-size: 1.15em;
+    justify-self: start;
+    margin: 0 0 -0.42em 0.1em;
+    position: relative;
+    z-index: 1;
+  }
+  .logo--stacked .logo-ootd {
+    font-size: 2em;
+    line-height: 0.95;
+  }
+  .logo--stacked .logo-girl {
+    font-size: 1.3em;
+    justify-self: end;
+    margin: -0.36em -0.2em 0 0;
+  }
+  .logo--stacked .logo-swash {
+    width: 2.6em;
+    height: 0.3em;
+    justify-self: end;
+    margin-top: -0.05em;
+    color: var(--color-gold);
+  }
+  .logo-brush {
+    position: absolute;
+    z-index: -1;
+    right: -18%;
+    top: 22%;
+    width: 85%;
+    height: 70%;
+    color: #ebbfc2;
+  }
+  .logo--reverse,
+  .logo--reverse .logo-ootd,
+  .logo--reverse .logo-heart {
+    color: var(--color-cream);
   }
   .prose-legal h2 {
     font-size: 1.6rem;

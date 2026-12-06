@@ -6,6 +6,7 @@ import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
 import ShopTheLook from '@/components/commerce/ShopTheLook';
 import ShareButton from '@/components/commerce/ShareButton';
 import { formatIstDate, getLook, listLooks, relatedLooks } from '@/lib/catalog';
+import { tint } from '@/lib/tints';
 
 export const prerender = true;
 
@@ -44,9 +45,14 @@ const n = look.code.replace('OOTD-', '');
       </ol>
     </nav>
 
-    <div class="mt-6 grid gap-6 border-t border-ink pt-6 md:grid-cols-12 md:gap-10 md:pt-8">
+    <div
+      class:list={[
+        '-mx-4 mt-6 grid gap-6 px-4 py-8 md:mx-0 md:grid-cols-12 md:gap-10 md:px-10 md:py-12',
+        tint(look.collections[0]?.slug).bg,
+      ]}
+    >
       <p
-        class="rise font-display leading-[0.8] text-sindoor italic md:col-span-3"
+        class="rise font-display leading-[0.8] text-berry italic md:col-span-3"
         style="font-size: clamp(4rem, 11vw, 10rem)"
         aria-hidden="true"
       >
@@ -73,13 +79,13 @@ const n = look.code.replace('OOTD-', '');
     </div>
   </header>
 
-  <div class="mx-auto mt-10 max-w-[1600px] border-y border-ink md:mt-14">
+  <div class="mx-auto mt-10 max-w-[1600px] border-y border-line md:mt-14">
     <ShopTheLook client:load look={look} />
   </div>
 
   <a
     href={u(`/looks/${next.slug}`)}
-    class="group mx-auto mt-16 flex max-w-[1600px] items-end justify-between gap-6 border-b border-ink px-4 pb-6 md:mt-24 md:px-8"
+    class="group mx-auto mt-16 flex max-w-[1600px] items-end justify-between gap-6 border-b border-line px-4 pb-6 md:mt-24 md:px-8"
   >
     <span>
       <span class="kicker text-stone">Next look · {next.code}</span>
@@ -94,7 +100,7 @@ const n = look.code.replace('OOTD-', '');
 
   {related.length > 0 && (
     <section class="mx-auto mt-16 max-w-[1600px] px-4 md:px-8" aria-labelledby="related">
-      <h2 id="related" class="kicker border-b border-ink pb-3 text-stone">
+      <h2 id="related" class="kicker border-b border-line pb-3 text-stone">
         More in {look.collections[0]?.title ?? 'the archive'}
       </h2>
       <div class="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-8">

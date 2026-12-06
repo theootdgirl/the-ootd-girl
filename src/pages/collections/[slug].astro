@@ -3,6 +3,7 @@ import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
 import LookCard from '@/components/editorial/LookCard.astro';
 import { getCollection, listCollections } from '@/lib/catalog';
+import { tint } from '@/lib/tints';
 
 export const prerender = true;
 
@@ -17,7 +18,7 @@ const all = listCollections();
 
 <Base title={collection.title} description={collection.description}>
   <header class="mx-auto max-w-[1600px] px-4 pt-8 md:px-8 md:pt-12">
-    <nav aria-label="Edits" class="-mx-4 overflow-x-auto border-b border-ink px-4 md:mx-0 md:px-0">
+    <nav aria-label="Edits" class="-mx-4 overflow-x-auto border-b border-line px-4 md:mx-0 md:px-0">
       <ul class="kicker flex gap-6">
         {all.map((c) => (
           <li class="shrink-0">
@@ -26,7 +27,7 @@ const all = listCollections();
               aria-current={c.slug === collection.slug ? 'page' : undefined}
               class:list={[
                 'inline-flex min-h-11 items-center whitespace-nowrap',
-                c.slug === collection.slug ? 'text-sindoor' : 'text-stone hover:text-ink',
+                c.slug === collection.slug ? 'text-berry' : 'text-stone hover:text-ink',
               ]}
             >
               {c.title}
@@ -35,7 +36,7 @@ const all = listCollections();
         ))}
       </ul>
     </nav>
-    <div class="grid gap-4 pt-8 md:grid-cols-12 md:pt-12">
+    <div class:list={['-mx-4 mt-8 grid gap-4 px-4 py-10 md:mx-0 md:mt-10 md:grid-cols-12 md:px-10 md:py-14', tint(collection.slug).bg]}>
       <p class="kicker text-stone md:col-span-3">The edit · {String(collection.looks.length).padStart(2, '0')} looks</p>
       <div class="md:col-span-9">
         <h1 class="rise leading-[0.85] tracking-[-0.03em]" style="font-size: clamp(3.6rem, 12vw, 11rem)">
@@ -48,7 +49,10 @@ const all = listCollections();
     </div>
   </header>
 
-  <section class="mx-auto mt-12 max-w-[1600px] border-t border-ink px-4 pt-10 md:mt-16 md:px-8" aria-label={`Looks in ${collection.title}`}>
+  <section
+    class="mx-auto mt-12 max-w-[1600px] border-t border-line px-4 pt-10 md:mt-16 md:px-8"
+    aria-label={`Looks in ${collection.title}`}
+  >
     {collection.looks.length > 0 ? (
       <div class="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-20">
         {collection.looks.map((look, i) => (

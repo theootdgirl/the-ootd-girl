@@ -34,7 +34,7 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
 
   if (saved.length === 0)
     return (
-      <div className="border-t border-ink pt-10">
+      <div className="border-t border-line pt-10">
         <p className="text-5xl leading-none md:text-7xl">
           Nothing <span className="italic">yet.</span>
         </p>
@@ -51,13 +51,13 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
     );
 
   return (
-    <ol className="border-t border-ink" aria-live="polite">
+    <ol className="border-t border-line" aria-live="polite">
       {saved.map(({ item, look }, i) => (
         <li
           key={item.id}
           className="grid grid-cols-[3rem_1fr_auto] items-start gap-x-3 border-b border-rule py-6 md:grid-cols-[4rem_1fr_auto]"
         >
-          <span aria-hidden="true" className="font-display text-4xl leading-none text-sindoor italic">
+          <span aria-hidden="true" className="font-display text-4xl leading-none text-berry italic">
             {pad(i + 1)}
           </span>
           <div className="min-w-0">

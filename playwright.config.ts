@@ -5,6 +5,8 @@ const PORT = 4321;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  // One worker keeps CPU load low on the owner's PC.
+  workers: 1,
   retries: 0,
   reporter: [['list']],
   use: {

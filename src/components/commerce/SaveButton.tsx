@@ -13,7 +13,7 @@ export function SaveButton({ id, label }: { id: string; label: string }) {
       title={failed ? 'Saving is unavailable in this browser' : undefined}
       onClick={() => setFailed(!toggle(id).ok)}
       className={`kicker inline-flex min-h-11 shrink-0 items-center gap-1.5 border px-3 transition-colors ${
-        saved ? 'border-ink bg-ink text-bone' : 'border-ink/30 text-ink hover:border-ink'
+        saved ? 'border-berry bg-berry text-cream' : 'border-line text-ink hover:border-berry hover:text-berry'
       }`}
     >
       <span aria-hidden="true" className="font-display text-base leading-none not-italic">

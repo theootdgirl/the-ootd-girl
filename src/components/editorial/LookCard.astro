@@ -1,6 +1,7 @@
 ---
 import { u } from '@/lib/paths';
 import type { PublicLook } from '@/lib/catalog';
+import { tint } from '@/lib/tints';
 
 interface Props {
   look: PublicLook;
@@ -12,6 +13,7 @@ interface Props {
 }
 const { look, index = 0, eager = false, sizes = '(min-width: 1024px) 25vw, 50vw', feature = false } = Astro.props;
 const n = look.code.replace('OOTD-', '');
+const tag = tint(look.collections[0]?.slug).bg;
 ---
 
 <article class="rise group" style={`--d:${Math.min(index, 6)}`}>
@@ -28,9 +30,9 @@ const n = look.code.replace('OOTD-', '');
         decoding="async"
         class="aspect-[4/5] w-full object-cover"
       />
-      <span class="absolute bottom-0 left-0 bg-bone px-2 pt-1.5 pb-1 font-display text-sm leading-none italic">N°{n}</span>
+      <span class:list={['absolute bottom-0 left-0 px-2 pt-1.5 pb-1 font-display text-sm leading-none italic', tag]}>N°{n}</span>
     </div>
-    <div class="mt-3 flex items-baseline justify-between gap-3 border-t border-ink pt-2">
+    <div class="mt-3 flex items-baseline justify-between gap-3 border-t border-line pt-2">
       <p class="kicker text-stone">{look.collections.map((c) => c.title).join(' / ')}</p>
       <p class="kicker text-stone">{look.items.length} pieces</p>
     </div>

@@ -8,6 +8,7 @@ All versions exact-pinned in `package.json`; lockfile committed. Installed 2026-
 | @astrojs/cloudflare              | 14.4.10       | MIT               | Workers adapter       | Pulls workerd/miniflare; workerd blocked locally (ADR 0002) |
 | @fontsource-variable/bodoni-moda | 5.3.1         | OFL-1.1           | Display typeface      | Self-hosted font files (ADR 0004)                           |
 | @fontsource-variable/archivo     | 5.3.1         | OFL-1.1           | UI and body typeface  | Self-hosted font files (ADR 0004)                           |
+| @fontsource/great-vibes          | 5.3.1         | OFL-1.1           | Logo script typeface  | Self-hosted font files (ADR 0005)                           |
 | @astrojs/react                   | 7.1.9         | MIT               | React islands         |                                                             |
 | react, react-dom                 | 19.3.1        | MIT               | Interactive islands   |                                                             |
 | tailwindcss, @tailwindcss/vite   | 4.3.5         | MIT               | Styling               |                                                             |

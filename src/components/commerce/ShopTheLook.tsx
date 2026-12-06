@@ -4,7 +4,7 @@ import { formatPaise } from '@/lib/money';
 import { SaveButton } from './SaveButton';
 
 const MATCH_LABEL: Record<PublicItem['match'], { text: string; className: string }> = {
-  exact: { text: 'Exact item', className: 'text-sindoor' },
+  exact: { text: 'Exact item', className: 'text-berry' },
   similar: { text: 'Similar style', className: 'text-ink' },
   unverified: { text: 'Not yet verified', className: 'text-stone' },
 };
@@ -31,7 +31,7 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
 
   return (
     <div className="grid md:grid-cols-12">
-      <figure className="md:sticky md:top-16 md:col-span-7 md:self-start md:border-r md:border-ink lg:col-span-6">
+      <figure className="md:sticky md:top-16 md:col-span-7 md:self-start md:border-r md:border-line lg:col-span-6">
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${look.image.width} / ${look.image.height}` }}>
           <img
             src={look.image.src}
@@ -58,12 +58,12 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute size-8 rounded-full border border-bone/90 transition-transform duration-500 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite] ${on ? 'opacity-0' : 'opacity-60'}`}
+                    className={`absolute size-8 rounded-full border border-cream/90 transition-transform duration-500 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite] ${on ? 'opacity-0' : 'opacity-60'}`}
                   />
                   <span
                     aria-hidden="true"
                     className={`relative flex size-7 items-center justify-center rounded-full font-display text-[0.8rem] italic transition-[background-color,color,transform] duration-300 group-hover:scale-110 ${
-                      on ? 'scale-110 bg-sindoor text-bone' : 'bg-bone text-ink'
+                      on ? 'scale-110 bg-berry text-cream' : 'bg-cream text-ink'
                     }`}
                   >
                     {item.number}
@@ -72,7 +72,7 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
               );
             })}
         </div>
-        <figcaption className="flex items-center justify-between gap-4 border-t border-ink px-4 py-2 md:px-0 md:pr-4 md:pl-4">
+        <figcaption className="flex items-center justify-between gap-4 border-t border-line px-4 py-2 md:px-0 md:pr-4 md:pl-4">
           <span className="kicker text-stone">
             Photo{' '}
             <a href={look.credit.url} className="ink-link" rel="noopener" target="_blank">
@@ -91,8 +91,8 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
         </figcaption>
       </figure>
 
-      <section aria-labelledby="pieces-heading" className="px-4 pt-10 md:col-span-5 md:px-10 md:pt-0 lg:col-span-6">
-        <div className="flex items-baseline justify-between border-b border-ink pb-3">
+      <section aria-labelledby="pieces-heading" className="px-4 pt-10 md:col-span-5 md:px-10 md:pt-8 lg:col-span-6">
+        <div className="flex items-baseline justify-between border-b border-line pb-3">
           <h2 id="pieces-heading" className="text-4xl md:text-5xl">
             The <span className="italic">credits</span>
           </h2>
@@ -111,13 +111,13 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
                   if (el) rows.current.set(item.id, el);
                   else rows.current.delete(item.id);
                 }}
-                className={`relative grid grid-cols-[3rem_1fr] gap-x-3 border-b border-rule py-6 outline-none transition-colors duration-500 focus-visible:bg-bone-deep md:grid-cols-[4rem_1fr] ${
-                  on ? 'bg-bone-deep' : ''
+                className={`relative grid grid-cols-[3rem_1fr] gap-x-3 border-b border-rule py-6 outline-none transition-colors duration-500 focus-visible:bg-petal md:grid-cols-[4rem_1fr] ${
+                  on ? 'bg-petal' : ''
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`font-display text-4xl leading-none italic md:text-5xl ${on ? 'text-sindoor' : 'text-ink'}`}
+                  className={`font-display text-4xl leading-none italic md:text-5xl ${on ? 'text-berry' : 'text-ink'}`}
                 >
                   {pad(item.number)}
                 </span>
