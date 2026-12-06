@@ -1,0 +1,73 @@
+---
+/** One shoppable piece in the boutique grid. Data attributes drive the shop filters. */
+import { u } from '@/lib/paths';
+import type { PublicItem, PublicLook } from '@/lib/catalog';
+import { formatPaise } from '@/lib/money';
+import { budgetOf } from '@/lib/shop';
+import { SaveButton } from './SaveButton';
+
+interface Props {
+  item: PublicItem;
+  look: PublicLook;
+  order?: number;
+  eager?: boolean;
+}
+const { item, look, order = 0, eager = false } = Astro.props;
+const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: 'Not yet verified' }[item.match];
+---
+
+<article
+  class="flex flex-col"
+  data-piece
+  data-occasion={look.collections.map((c) => c.slug).join(' ')}
+  data-budget={budgetOf(item.pricePaise)}
+  data-colour={item.colour}
+  data-merchant={item.href ? item.merchant.slug : ''}
+  data-price={item.pricePaise ?? ''}
+  data-order={order}
+>
+  <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-petal">
+    <img
+      src={look.image.src}
+      srcset={look.image.srcset}
+      sizes="(min-width: 1024px) 40vw, 90vw"
+      width={look.image.width}
+      height={look.image.height}
+      alt={`${item.label}, as seen in ${look.title}`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class="absolute h-auto max-w-none transition-transform duration-700 group-hover:scale-[1.04]"
+      style={item.crop}
+    />
+    <span class="absolute bottom-2 left-2 rounded-full bg-cream/90 px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
+      Seen in N°{look.code.replace('OOTD-', '')}
+    </span>
+  </a>
+  <div class="mt-3 flex items-start justify-between gap-2">
+    <div class="min-w-0">
+      <p class="text-xs text-stone">
+        {item.brand} · {item.merchant.name}
+      </p>
+      <h3 class="mt-0.5 font-sans text-[0.95rem] leading-snug font-medium tracking-normal">{item.label}</h3>
+    </div>
+    <SaveButton client:visible id={item.id} label={item.label} compact />
+  </div>
+  <p class="mt-1 text-sm">
+    {item.href ? (
+      item.pricePaise !== null ? (
+        <span class="font-semibold text-berry">{formatPaise(item.pricePaise)}</span>
+      ) : (
+        <span class="text-ink-soft">Check price on {item.merchant.name}</span>
+      )
+    ) : (
+      <span class="text-stone">Link not available right now</span>
+    )}
+    <span class="text-stone"> · {matchText}</span>
+  </p>
+  {item.href && (
+    <a href={item.href} target="_blank" rel="sponsored noopener" class="cta cta-soft mt-3 min-h-10 text-sm">
+      View on {item.merchant.name}
+      <span class="sr-only">(opens retailer site in a new tab)</span>
+    </a>
+  )}
+</article>

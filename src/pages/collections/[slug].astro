@@ -1,7 +1,8 @@
 ---
 import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
-import LookCard from '@/components/editorial/LookCard.astro';
+import FeedTile from '@/components/editorial/FeedTile.astro';
+import ProductCard from '@/components/commerce/ProductCard.astro';
 import { getCollection, listCollections } from '@/lib/catalog';
 import { tint } from '@/lib/tints';
 
@@ -14,55 +15,59 @@ export function getStaticPaths() {
 const collection = getCollection(Astro.params.slug ?? '');
 if (!collection) return new Response(null, { status: 404 });
 const all = listCollections();
+const pieces = collection.looks.flatMap((look) => look.items.map((item) => ({ item, look })));
 ---
 
 <Base title={collection.title} description={collection.description}>
-  <header class="mx-auto max-w-[1600px] px-4 pt-8 md:px-8 md:pt-12">
-    <nav aria-label="Edits" class="-mx-4 overflow-x-auto border-b border-line px-4 md:mx-0 md:px-0">
-      <ul class="kicker flex gap-6">
-        {all.map((c) => (
-          <li class="shrink-0">
-            <a
-              href={u(`/collections/${c.slug}`)}
-              aria-current={c.slug === collection.slug ? 'page' : undefined}
-              class:list={[
-                'inline-flex min-h-11 items-center whitespace-nowrap',
-                c.slug === collection.slug ? 'text-berry' : 'text-stone hover:text-ink',
-              ]}
-            >
-              {c.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <div class:list={['-mx-4 mt-8 grid gap-4 px-4 py-10 md:mx-0 md:mt-10 md:grid-cols-12 md:px-10 md:py-14', tint(collection.slug).bg]}>
-      <p class="kicker text-stone md:col-span-3">The edit · {String(collection.looks.length).padStart(2, '0')} looks</p>
-      <div class="md:col-span-9">
-        <h1 class="rise leading-[0.85] tracking-[-0.03em]" style="font-size: clamp(3.6rem, 12vw, 11rem)">
-          {collection.title}
-        </h1>
-        <p class="rise display-italic mt-4 max-w-2xl text-2xl text-ink-soft md:text-3xl" style="--d:1">
-          {collection.description}
-        </p>
-      </div>
+  <section class:list={['px-4 md:px-8', tint(collection.slug).bg]}>
+    <div class="mx-auto max-w-[1280px] py-8 md:py-12">
+      <p class="text-sm font-medium text-berry">Occasion edit</p>
+      <h1 class="mt-1 text-4xl md:text-6xl">{collection.title}</h1>
+      <p class="mt-2 max-w-xl text-lg text-ink-soft">{collection.description}</p>
+      <nav aria-label="Edits" class="mt-5">
+        <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+          {all.map((c) => (
+            <li class="shrink-0">
+              <a href={u(`/collections/${c.slug}`)} aria-current={c.slug === collection.slug ? 'page' : undefined} class="chip">
+                {c.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
-  </header>
+  </section>
 
-  <section
-    class="mx-auto mt-12 max-w-[1600px] border-t border-line px-4 pt-10 md:mt-16 md:px-8"
-    aria-label={`Looks in ${collection.title}`}
-  >
+  <section class="mx-auto mt-10 max-w-[1280px] px-1 md:px-8" aria-labelledby="looks">
+    <h2 id="looks" class="px-3 text-3xl md:px-0">
+      {collection.looks.length} {collection.looks.length === 1 ? 'look' : 'looks'}
+    </h2>
     {collection.looks.length > 0 ? (
-      <div class="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-20">
+      <div class="mt-4 grid grid-cols-3 gap-1 md:gap-3">
         {collection.looks.map((look, i) => (
-          <div class:list={[i % 3 === 1 && 'md:mt-24']}>
-            <LookCard look={look} index={i} eager={i < 2} sizes="(min-width: 768px) 33vw, 50vw" />
-          </div>
+          <FeedTile look={look} eager={i < 3} />
         ))}
       </div>
     ) : (
-      <p class="display-italic text-2xl text-ink-soft">No looks in this edit yet. Check back soon.</p>
+      <p class="mt-4 px-3 text-ink-soft">No looks in this edit yet. Check back soon.</p>
     )}
   </section>
+
+  {pieces.length > 0 && (
+    <section class="mx-auto mt-16 max-w-[1280px] px-4 md:px-8" aria-labelledby="edit-pieces">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 id="edit-pieces" class="text-3xl">
+          Shop the pieces
+        </h2>
+        <a href={u(`/shop?occasion=${collection.slug}`)} class="text-sm font-medium text-berry hover:underline">
+          Filter by budget and colour →
+        </a>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
+        {pieces.map(({ item, look }) => (
+          <ProductCard item={item} look={look} />
+        ))}
+      </div>
+    </section>
+  )}
 </Base>

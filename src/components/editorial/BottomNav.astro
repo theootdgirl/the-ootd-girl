@@ -2,28 +2,45 @@
 import { stripBase, u } from '@/lib/paths';
 const path = stripBase(Astro.url.pathname);
 const items = [
-  { href: '/', label: 'Looks', n: '01' },
-  { href: '/shop', label: 'Shop', n: '02' },
-  { href: '/collections/workwear', label: 'Edits', match: '/collections', n: '03' },
-  { href: '/saved', label: 'Saved', n: '04' },
+  { href: '/', label: 'Looks', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+  { href: '/shop', label: 'Shop', d: 'M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2' },
+  {
+    href: '/collections/workwear',
+    label: 'Occasions',
+    match: '/collections',
+    d: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+  },
+  {
+    href: '/saved',
+    label: 'Saved',
+    d: 'M12 20s-7-4.4-9-9.2C1.6 7.3 4 4 7.2 4c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3C20 4 22.4 7.3 21 10.8 19 15.6 12 20 12 20z',
+  },
 ];
 const active = (i: { href: string; match?: string }) =>
   i.href === '/' ? path === '/' || path.startsWith('/looks') : path.startsWith(i.match ?? i.href);
 ---
 
-<nav aria-label="Quick" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-cream pb-[env(safe-area-inset-bottom)] md:hidden">
-  <ul class="grid grid-cols-4 divide-x divide-line">
+<nav
+  aria-label="Quick"
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-rule bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
+>
+  <ul class="grid grid-cols-4">
     {items.map((i) => (
       <li>
         <a
           href={u(i.href)}
           aria-current={active(i) ? 'page' : undefined}
-          class:list={['flex h-14 flex-col items-center justify-center gap-0.5', active(i) ? 'bg-berry text-cream' : 'text-ink']}
+          class:list={[
+            'flex h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-medium',
+            active(i) ? 'text-berry' : 'text-ink-soft',
+          ]}
         >
-          <span class="font-display text-[0.75rem] italic" aria-hidden="true">
-            {i.n}
+          <span class:list={['flex h-7 w-12 items-center justify-center rounded-full', active(i) && 'bg-blush']} aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d={i.d} />
+            </svg>
           </span>
-          <span class="kicker !text-[0.68rem]">{i.label}</span>
+          {i.label}
         </a>
       </li>
     ))}

@@ -1,170 +1,143 @@
 ---
 import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
-import LookCard from '@/components/editorial/LookCard.astro';
-import Logo from '@/components/editorial/Logo.astro';
+import FeedTile from '@/components/editorial/FeedTile.astro';
+import ProductCard from '@/components/commerce/ProductCard.astro';
+import { listCollections, listLooks, listPieces, MAX_QUERY_LENGTH } from '@/lib/catalog';
+import { BUDGETS } from '@/lib/shop';
 import { tint } from '@/lib/tints';
-import { listCollections, listLooks } from '@/lib/catalog';
 
 export const prerender = true;
 
 const looks = listLooks();
-const lead = looks[0]!;
-const coverLines = looks.slice(1, 4);
-const gallery = looks.slice(1);
 const collections = listCollections();
-const issueDate = new Intl.DateTimeFormat('en-IN', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'Asia/Kolkata',
-}).format(new Date(lead.publishedAt));
-const n = (code: string) => code.replace('OOTD-', '');
-// Gallery rhythm: wide / narrow pairs with offsets, like a magazine spread.
-const spans = [
-  'md:col-span-5',
-  'md:col-span-4 md:col-start-8 md:mt-40',
-  'md:col-span-4 md:col-start-2',
-  'md:col-span-6 md:col-start-7 md:-mt-24',
-];
+// A taste of the shop: one priced, linked piece from each look first.
+const pieces = listPieces().filter((p) => p.item.href && p.item.pricePaise !== null);
+const seen = new Set<string>();
+const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.look.slug)), ...pieces].filter(
+  (p, i, all) => all.findIndex((q) => q.item.id === p.item.id) === i,
+);
 ---
 
 <Base title="The OOTD Girl">
-  <!-- Masthead -->
-  <section class="border-b border-line bg-petal px-4 md:px-8" aria-labelledby="masthead">
-    <div class="mx-auto grid max-w-[1600px] items-center gap-4 py-6 md:grid-cols-[1fr_auto_1fr] md:py-10">
-      <div class="kicker hidden text-stone md:block">
-        <p>Issue N°{n(lead.code)}</p>
-        <p class="mt-1 text-berry">Your daily dose of style</p>
-      </div>
-      <h1 id="masthead" class="rise justify-self-center">
-        <span class="sr-only">The OOTD Girl</span>
-        <Logo variant="stacked" decorative class="text-[1.7rem] md:text-[2.4rem]" />
-      </h1>
-      <div class="kicker flex justify-between text-stone md:block md:text-right">
-        <p class="md:hidden">Issue N°{n(lead.code)}</p>
-        <p>{issueDate}</p>
-        <p class="mt-1 hidden md:block">India · Fashion · Daily</p>
-      </div>
-    </div>
-  </section>
-  <!-- Cover -->
-  <section class="mx-auto grid max-w-[1600px] md:grid-cols-12" aria-labelledby="cover-title">
-    <a href={u(`/looks/${lead.slug}`)} class="unveil relative block md:col-span-7 md:border-r md:border-line">
+  <!-- Intro -->
+  <section class="bg-petal" aria-labelledby="intro">
+    <div class="mx-auto grid max-w-[1280px] gap-6 px-4 py-8 md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:px-8 md:py-12">
       <img
-        src={lead.image.src}
-        srcset={lead.image.srcset}
-        sizes="(min-width: 768px) 58vw, 100vw"
-        width={lead.image.width}
-        height={lead.image.height}
-        alt={lead.image.alt}
-        fetchpriority="high"
-        class="aspect-[4/5] w-full object-cover md:aspect-auto md:h-[min(88vh,1000px)]"
+        src={u('/brand/badge-384.webp')}
+        alt="The OOTD Girl badge"
+        width="160"
+        height="160"
+        class="hidden size-40 rounded-full bg-transparent md:block"
       />
-      <span class="kicker absolute top-4 left-4 bg-berry px-2 py-1 text-cream">Today's look</span>
-    </a>
-    <div class="flex flex-col px-4 pt-8 md:col-span-5 md:px-10 md:pt-12">
-      <p class="kicker text-berry">
-        N°{n(lead.code)} — {lead.collections.map((c) => c.title).join(' / ')}
-      </p>
-      <h2 id="cover-title" class="rise mt-4 text-[3.4rem] leading-[0.9] md:text-[5.6rem] lg:text-[6.6rem]" style="--d:1">
-        {lead.title.split(' ').slice(0, -1).join(' ')} <span class="italic">{lead.title.split(' ').at(-1)}</span>
-      </h2>
-      <p class="rise display-italic mt-5 text-2xl text-ink-soft" style="--d:2">
-        {lead.dek}
-      </p>
-      <p class="rise mt-4 max-w-md leading-relaxed text-ink-soft" style="--d:3">
-        {lead.description}
-      </p>
-      <a href={u(`/looks/${lead.slug}`)} class="rise cta mt-8 w-full md:w-auto md:self-start" style="--d:4">
-        Shop the look · {lead.items.length} pieces{' '}
-        <span class="cta-arrow" aria-hidden="true">
-          →
-        </span>
-      </a>
-
-      <div class="mt-12 border-t border-line pt-4 md:mt-auto md:mb-10">
-        <p class="kicker mb-2 text-stone">Also in this issue</p>
-        <ol>
-          {coverLines.map((l) => (
-            <li class="border-b border-rule last:border-b-0">
-              <a href={u(`/looks/${l.slug}`)} class="group flex min-h-14 items-baseline gap-4 py-3">
-                <span class="font-display text-sm italic text-berry">N°{n(l.code)}</span>
-                <span class="font-display text-2xl leading-tight group-hover:italic">{l.title}</span>
-                <span class="ml-auto hidden text-sm text-stone lg:inline">{l.dek}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
+      <div class="min-w-0">
+        <h1 id="intro" class="text-3xl leading-tight md:text-5xl">
+          Saw a look on Instagram? <span class="text-berry italic">Shop every piece here.</span>
+        </h1>
+        <form method="get" action={u('/search')} role="search" class="mt-5 flex max-w-xl gap-2">
+          <label class="sr-only" for="home-q">
+            Search looks
+          </label>
+          <input
+            id="home-q"
+            type="search"
+            name="q"
+            maxlength={MAX_QUERY_LENGTH}
+            placeholder="Look code like OOTD-0001, or blazer, kurta…"
+            autocomplete="off"
+            class="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-cream px-5 text-base placeholder:text-stone"
+          />
+          <button type="submit" class="cta">
+            Search
+          </button>
+        </form>
+        <nav aria-label="Shop by occasion" class="mt-5">
+          <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+            {collections.map((c) => (
+              <li class="shrink-0">
+                <a href={u(`/collections/${c.slug}`)} class:list={['chip border-transparent', tint(c.slug).bg]}>
+                  {c.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   </section>
 
-  <!-- Edits -->
-  <section class="mt-20 border-y border-line px-4 py-10 md:mt-28 md:px-8 md:py-14" aria-labelledby="edits">
-    <div class="mx-auto max-w-[1600px]">
-      <h2 id="edits" class="kicker mb-6 text-stone">
-        Shop by edit
+  <!-- Feed -->
+  <section class="mx-auto mt-10 max-w-[1280px] px-1 md:mt-14 md:px-8" aria-labelledby="feed">
+    <div class="flex items-baseline justify-between gap-4 px-3 md:px-0">
+      <h2 id="feed" class="text-3xl md:text-4xl">
+        Latest looks
       </h2>
-      <ul class="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display leading-[1.05]" style="font-size: clamp(2.2rem, 6vw, 5.5rem)">
-        {collections.map((c, i) => (
-          <li class="flex items-baseline gap-3">
-            <a
-              href={u(`/collections/${c.slug}`)}
-              class="px-1 tracking-[-0.03em] transition-colors hover:text-berry hover:italic"
-              style={`background: linear-gradient(transparent 58%, ${tint(c.slug).css} 58%)`}
-            >
-              {c.title}
-            </a>
-            {i < collections.length - 1 && (
-              <span class="text-rule" aria-hidden="true">
-                /
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <p class="text-sm text-stone">Tap a look to shop it</p>
     </div>
-  </section>
-
-  <!-- Gallery -->
-  <section class="mx-auto mt-20 max-w-[1600px] px-4 md:mt-32 md:px-8" aria-labelledby="latest">
-    <div class="flex items-end justify-between gap-6 border-b border-line pb-4">
-      <h2 id="latest" class="text-5xl leading-none md:text-8xl">
-        The <span class="italic">archive</span>
-      </h2>
-      <p class="kicker max-w-[16rem] text-right text-stone">Every look from our Instagram, shoppable piece by piece</p>
-    </div>
-    <div class="mt-10 grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-12 md:gap-x-8 md:gap-y-24">
-      {gallery.map((look, i) => (
-        <div class:list={[spans[i % spans.length], (i % 4 === 0 || i % 4 === 3) && 'col-span-2']}>
-          <LookCard
-            look={look}
-            index={i}
-            feature={i % 4 === 0 || i % 4 === 3}
-            sizes={i % 4 === 0 ? '(min-width: 768px) 42vw, 100vw' : '(min-width: 768px) 33vw, 50vw'}
-          />
-        </div>
+    <div class="mt-4 grid grid-cols-3 gap-1 md:gap-3">
+      {looks.map((look, i) => (
+        <FeedTile look={look} eager={i < 3} />
       ))}
     </div>
   </section>
 
+  <!-- Shop preview -->
+  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="pieces">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="pieces" class="text-3xl md:text-4xl">
+        Shop the pieces
+      </h2>
+      <a href={u('/shop')} class="text-sm font-medium text-berry hover:underline">
+        Shop all →
+      </a>
+    </div>
+    <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
+      {featured.slice(0, 8).map(({ item, look }) => (
+        <ProductCard item={item} look={look} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Budget -->
+  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="budget">
+    <h2 id="budget" class="text-3xl md:text-4xl">
+      Shop by budget
+    </h2>
+    <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {BUDGETS.map((b, i) => (
+        <li>
+          <a
+            href={u(`/shop?budget=${b.slug}`)}
+            class:list={[
+              'flex min-h-24 flex-col justify-between rounded-2xl p-4 transition-transform hover:-translate-y-0.5 md:min-h-32 md:p-5',
+              ['bg-sage', 'bg-butter', 'bg-lilac', 'bg-blush'][i],
+            ]}
+          >
+            <span class="font-display text-xl md:text-3xl">{b.label}</span>
+            <span class="text-sm font-medium text-berry">Shop now →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <!-- How it works -->
-  <section class="mx-auto mt-24 max-w-[1600px] px-4 md:mt-36 md:px-8" aria-labelledby="how">
-    <h2 id="how" class="kicker text-stone">
+  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="how">
+    <h2 id="how" class="text-3xl md:text-4xl">
       How it works
     </h2>
-    <ol class="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
+    <ol class="mt-5 grid gap-3 md:grid-cols-3">
       {[
         ['Spot it', 'Find a look on our Instagram and note its number, like N°0001.'],
-        ['Find it', 'Open the look here, tap a marker on the photo or scroll the list of pieces.'],
+        ['Find it', 'Search the number here, or tap the look in the feed.'],
         ['Shop it', 'Each piece is labelled exact or similar. The retailer handles price, stock, delivery and returns.'],
       ].map(([t, d], i) => (
-        <li class:list={['px-6 py-8 md:px-8 md:py-10', ['bg-blush', 'bg-butter', 'bg-sage'][i]]}>
-          <p class="font-display text-7xl leading-none text-berry italic">{i + 1}</p>
-          <h3 class="mt-4 text-3xl">{t}</h3>
-          <p class="mt-2 max-w-xs text-ink-soft">{d}</p>
+        <li class="flex gap-4 rounded-2xl border border-rule p-5">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-berry font-semibold text-cream">{i + 1}</span>
+          <div>
+            <h3 class="font-sans text-lg font-semibold tracking-normal">{t}</h3>
+            <p class="mt-1 text-sm text-ink-soft">{d}</p>
+          </div>
         </li>
       ))}
     </ol>

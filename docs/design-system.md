@@ -1,6 +1,6 @@
 # Design system
 
-Magazine identity (ADR 0004) in the pastel palette with the logo from the Instagram badge (ADR 0005). Tokens live in `src/styles/global.css` (`@theme`).
+Shoppable feed and boutique layout (ADR 0006) in the pastel palette with the logo from the Instagram badge (ADR 0005). Tokens live in `src/styles/global.css` (`@theme`).
 
 ## Colour
 

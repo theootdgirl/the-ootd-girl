@@ -1,21 +1,20 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import type { PublicItem, PublicLook } from '@/lib/catalog';
 import { formatPaise } from '@/lib/money';
 import { SaveButton } from './SaveButton';
 
-const MATCH_LABEL: Record<PublicItem['match'], { text: string; className: string }> = {
-  exact: { text: 'Exact item', className: 'text-berry' },
-  similar: { text: 'Similar style', className: 'text-ink' },
-  unverified: { text: 'Not yet verified', className: 'text-stone' },
+const MATCH_LABEL: Record<PublicItem['match'], string> = {
+  exact: 'Exact item',
+  similar: 'Similar style',
+  unverified: 'Not yet verified',
 };
-
-const pad = (n: number) => String(n).padStart(2, '0');
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export default function ShopTheLook({ look }: { look: PublicLook }) {
+/** Photo with numbered markers on one side, the shoppable pieces on the other. */
+export default function ShopTheLook({ look, children }: { look: PublicLook; children?: ReactNode }) {
   const [active, setActive] = useState<string | null>(null);
   const [showDots, setShowDots] = useState(true);
   const rows = useRef(new Map<string, HTMLLIElement>());
@@ -30,18 +29,21 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
   };
 
   return (
-    <div className="grid md:grid-cols-12">
-      <figure className="md:sticky md:top-16 md:col-span-7 md:self-start md:border-r md:border-line lg:col-span-6">
-        <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${look.image.width} / ${look.image.height}` }}>
+    <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+      <figure className="md:sticky md:top-24 md:col-span-6 md:self-start lg:col-span-5">
+        <div
+          className="relative w-full overflow-hidden rounded-2xl bg-petal"
+          style={{ aspectRatio: `${look.image.width} / ${look.image.height}` }}
+        >
           <img
             src={look.image.src}
             srcSet={look.image.srcset}
-            sizes="(min-width: 1024px) 50vw, (min-width: 768px) 58vw, 100vw"
+            sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw"
             width={look.image.width}
             height={look.image.height}
             alt={look.image.alt}
             fetchPriority="high"
-            className="unveil absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-cover"
           />
           {showDots &&
             look.items.map((item) => {
@@ -58,12 +60,12 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute size-8 rounded-full border border-cream/90 transition-transform duration-500 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite] ${on ? 'opacity-0' : 'opacity-60'}`}
+                    className={`absolute size-8 rounded-full border-2 border-cream/90 motion-safe:animate-[ping_2.4s_cubic-bezier(0,0,0.2,1)_infinite] ${on ? 'opacity-0' : 'opacity-70'}`}
                   />
                   <span
                     aria-hidden="true"
-                    className={`relative flex size-7 items-center justify-center rounded-full font-display text-[0.8rem] italic transition-[background-color,color,transform] duration-300 group-hover:scale-110 ${
-                      on ? 'scale-110 bg-berry text-cream' : 'bg-cream text-ink'
+                    className={`relative flex size-7 items-center justify-center rounded-full text-xs font-bold shadow-sm transition-[background-color,color,transform] duration-300 group-hover:scale-110 ${
+                      on ? 'scale-110 bg-berry text-cream' : 'bg-cream text-berry'
                     }`}
                   >
                     {item.number}
@@ -72,17 +74,17 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
               );
             })}
         </div>
-        <figcaption className="flex items-center justify-between gap-4 border-t border-line px-4 py-2 md:px-0 md:pr-4 md:pl-4">
-          <span className="kicker text-stone">
-            Photo{' '}
-            <a href={look.credit.url} className="ink-link" rel="noopener" target="_blank">
+        <figcaption className="mt-2 flex items-center justify-between gap-4 text-xs text-stone">
+          <span>
+            Photo:{' '}
+            <a href={look.credit.url} className="underline underline-offset-2" rel="noopener" target="_blank">
               {look.credit.name}
             </a>{' '}
-            / Unsplash
+            on Unsplash
           </span>
           <button
             type="button"
-            className="kicker inline-flex min-h-11 items-center ink-link"
+            className="inline-flex min-h-11 items-center font-medium text-berry underline-offset-2 hover:underline"
             aria-pressed={!showDots}
             onClick={() => setShowDots((v) => !v)}
           >
@@ -91,74 +93,85 @@ export default function ShopTheLook({ look }: { look: PublicLook }) {
         </figcaption>
       </figure>
 
-      <section aria-labelledby="pieces-heading" className="px-4 pt-10 md:col-span-5 md:px-10 md:pt-8 lg:col-span-6">
-        <div className="flex items-baseline justify-between border-b border-line pb-3">
-          <h2 id="pieces-heading" className="text-4xl md:text-5xl">
-            The <span className="italic">credits</span>
-          </h2>
-          <span className="kicker text-stone">{pad(look.items.length)} pieces</span>
-        </div>
-        <ol>
-          {look.items.map((item) => {
-            const match = MATCH_LABEL[item.match];
-            const on = active === item.id;
-            return (
-              <li
-                key={item.id}
-                id={`item-${item.id}`}
-                tabIndex={-1}
-                ref={(el) => {
-                  if (el) rows.current.set(item.id, el);
-                  else rows.current.delete(item.id);
-                }}
-                className={`relative grid grid-cols-[3rem_1fr] gap-x-3 border-b border-rule py-6 outline-none transition-colors duration-500 focus-visible:bg-petal md:grid-cols-[4rem_1fr] ${
-                  on ? 'bg-petal' : ''
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`font-display text-4xl leading-none italic md:text-5xl ${on ? 'text-berry' : 'text-ink'}`}
+      <div className="md:col-span-6 lg:col-span-7">
+        {children}
+        <section aria-labelledby="pieces-heading" className="mt-8">
+          <div className="flex items-baseline justify-between">
+            <h2 id="pieces-heading" className="text-3xl">
+              Shop this look
+            </h2>
+            <span className="text-sm text-stone">{look.items.length} pieces</span>
+          </div>
+          <p className="mt-1 text-sm text-ink-soft">Tap a number on the photo to jump to that piece.</p>
+          <ol className="mt-5 space-y-3">
+            {look.items.map((item) => {
+              const on = active === item.id;
+              return (
+                <li
+                  key={item.id}
+                  id={`item-${item.id}`}
+                  tabIndex={-1}
+                  ref={(el) => {
+                    if (el) rows.current.set(item.id, el);
+                    else rows.current.delete(item.id);
+                  }}
+                  className={`grid grid-cols-[88px_1fr] gap-4 rounded-2xl border p-3 outline-none transition-colors duration-500 focus-visible:border-berry sm:grid-cols-[112px_1fr] ${
+                    on ? 'border-berry bg-petal' : 'border-rule bg-cream'
+                  }`}
                 >
-                  {pad(item.number)}
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="kicker text-stone">{item.brand}</p>
-                      <h3 className="mt-1 text-2xl leading-tight md:text-3xl">{item.label}</h3>
-                    </div>
-                    <SaveButton id={item.id} label={item.label} />
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-petal">
+                    <img
+                      src={look.image.src}
+                      srcSet={look.image.srcset}
+                      sizes="240px"
+                      alt=""
+                      loading="lazy"
+                      className="absolute h-auto max-w-none"
+                      style={item.crop}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 left-1.5 flex size-6 items-center justify-center rounded-full bg-cream text-xs font-bold text-berry"
+                    >
+                      {item.number}
+                    </span>
                   </div>
-                  <p className="kicker mt-3 flex flex-wrap gap-x-3">
-                    <span className={match.className}>{match.text}</span>
-                    <span className="text-stone">at {item.merchant.name}</span>
-                  </p>
-                  {item.href ? (
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-                      <a href={item.href} target="_blank" rel="sponsored noopener" className="cta min-w-[14rem]">
+                  <div className="flex min-w-0 flex-col">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-xs text-stone">
+                          {item.brand} · {item.merchant.name}
+                        </p>
+                        <h3 className="mt-0.5 font-sans text-base leading-snug font-medium tracking-normal">{item.label}</h3>
+                      </div>
+                      <SaveButton id={item.id} label={item.label} compact />
+                    </div>
+                    <p className="mt-1 text-sm">
+                      {item.href ? (
+                        item.pricePaise !== null ? (
+                          <span className="font-semibold text-berry">Demo price {formatPaise(item.pricePaise)}</span>
+                        ) : (
+                          <span className="text-ink-soft">Check price on {item.merchant.name}</span>
+                        )
+                      ) : (
+                        <span className="text-stone">Link not available right now.</span>
+                      )}
+                      <span className="text-stone"> · {MATCH_LABEL[item.match]}</span>
+                    </p>
+                    {item.href && (
+                      <a href={item.href} target="_blank" rel="sponsored noopener" className="cta mt-3 self-start text-sm">
                         View on {item.merchant.name}
-                        <span className="cta-arrow" aria-hidden="true">
-                          →
-                        </span>
+                        <span aria-hidden="true">→</span>
                         <span className="sr-only">(opens retailer site in a new tab)</span>
                       </a>
-                      <span className="display-italic text-lg text-ink-soft">
-                        {item.pricePaise !== null ? (
-                          <>Demo price {formatPaise(item.pricePaise)}</>
-                        ) : (
-                          <>Check price on {item.merchant.name}</>
-                        )}
-                      </span>
-                    </div>
-                  ) : (
-                    <p className="display-italic mt-4 text-lg text-stone">Link not available right now.</p>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      </div>
     </div>
   );
 }

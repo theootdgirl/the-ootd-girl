@@ -1,0 +1,202 @@
+---
+/**
+ * The shop: every piece from every look, filterable by occasion, budget,
+ * colour and retailer. Static-friendly: all pieces render, a small script
+ * filters and sorts them from the URL. Without JS the form still submits
+ * and every piece shows.
+ */
+import ProductCard from '@/components/commerce/ProductCard.astro';
+import { listCollections, listPieces } from '@/lib/catalog';
+import { MERCHANTS } from '@/data/fixtures';
+import { BUDGETS, COLOURS } from '@/lib/shop';
+import { u } from '@/lib/paths';
+
+interface Props {
+  /** Pre-select an occasion (used on edit pages). */
+  occasion?: string;
+  heading?: string;
+  intro?: string;
+  action?: string;
+}
+const { occasion = '', heading = 'Shop the pieces', intro = 'Every piece from every look, in one place.', action = '/shop' } = Astro.props;
+const pieces = listPieces();
+const collections = listCollections();
+const colours = COLOURS.filter((c) => pieces.some((p) => p.item.colour === c.slug));
+---
+
+<div data-shop-root data-default-occasion={occasion}>
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-4xl md:text-5xl">{heading}</h1>
+      <p class="mt-2 text-ink-soft">{intro}</p>
+    </div>
+  </div>
+
+  <form method="get" action={u(action)} class="mt-6 space-y-4 rounded-2xl bg-petal p-4 md:p-5" data-shop-form>
+    <fieldset class="min-w-0">
+      <legend class="mb-2 text-sm font-semibold">Occasion</legend>
+      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        <label class="relative shrink-0">
+          <input type="radio" name="occasion" value="" class="sr-only" checked={!occasion} />
+          <span class="chip">All</span>
+        </label>
+        {collections.map((c) => (
+          <label class="relative shrink-0">
+            <input type="radio" name="occasion" value={c.slug} class="sr-only" checked={occasion === c.slug} />
+            <span class="chip">{c.title}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="min-w-0">
+      <legend class="mb-2 text-sm font-semibold">Budget</legend>
+      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        <label class="relative shrink-0">
+          <input type="radio" name="budget" value="" class="sr-only" checked />
+          <span class="chip">Any price</span>
+        </label>
+        {BUDGETS.map((b) => (
+          <label class="relative shrink-0">
+            <input type="radio" name="budget" value={b.slug} class="sr-only" />
+            <span class="chip">{b.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset class="min-w-0">
+      <legend class="mb-2 text-sm font-semibold">Colour</legend>
+      <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        <label class="relative shrink-0">
+          <input type="radio" name="colour" value="" class="sr-only" checked />
+          <span class="chip">All colours</span>
+        </label>
+        {colours.map((c) => (
+          <label class="relative shrink-0">
+            <input type="radio" name="colour" value={c.slug} class="sr-only" />
+            <span class="chip">
+              <span class="swatch" style={`background:${c.swatch}`} aria-hidden="true" />
+              {c.label}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="block">
+        <span class="mb-1 block text-sm font-semibold">Retailer</span>
+        <select name="merchant" class="min-h-10 rounded-full border border-line bg-cream px-4 text-sm">
+          <option value="">All retailers</option>
+          {Object.entries(MERCHANTS).map(([slug, m]) => (
+            <option value={slug}>{m.name}</option>
+          ))}
+        </select>
+      </label>
+      <label class="block">
+        <span class="mb-1 block text-sm font-semibold">Sort by</span>
+        <select name="sort" class="min-h-10 rounded-full border border-line bg-cream px-4 text-sm">
+          <option value="">Newest looks</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </label>
+      <button type="submit" class="cta" data-shop-submit>
+        Apply filters
+      </button>
+    </div>
+  </form>
+
+  <p class="mt-6 text-sm text-ink-soft" role="status">
+    <span data-shop-count>{pieces.length} pieces</span>
+    <span data-shop-clear hidden>
+      {' '}
+      ·{' '}
+      <a href={u(action)} class="font-medium text-berry underline underline-offset-2">
+        Clear filters
+      </a>
+    </span>
+  </p>
+
+  <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4" data-shop-grid>
+    {pieces.map(({ item, look }, i) => (
+      <ProductCard item={item} look={look} order={i} eager={i < 4} />
+    ))}
+  </div>
+
+  <div class="mt-6 rounded-2xl bg-blush px-6 py-12 text-center" data-shop-empty hidden>
+    <p class="font-display text-3xl">Nothing matches those filters</p>
+    <p class="mt-2 text-ink-soft">Try another budget or colour, or clear the filters.</p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-shop-root]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-shop-form]')!;
+    const grid = root.querySelector<HTMLElement>('[data-shop-grid]')!;
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-piece]')];
+    const action = form.getAttribute('action') ?? '';
+    root.querySelector<HTMLElement>('[data-shop-submit]')!.hidden = true;
+
+    const radio = (name: string, value: string) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+      (input ?? form.querySelector<HTMLInputElement>(`input[name="${name}"][value=""]`))!.checked = true;
+    };
+    const select = (name: string, value: string) => {
+      const el = form.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!;
+      el.value = [...el.options].some((o) => o.value === value) ? value : '';
+    };
+
+    // Seed the form from the URL (`collection` is accepted as an alias of `occasion`).
+    const params = new URLSearchParams(location.search);
+    radio('occasion', params.get('occasion') ?? params.get('collection') ?? root.dataset.defaultOccasion ?? '');
+    radio('budget', params.get('budget') ?? '');
+    radio('colour', params.get('colour') ?? '');
+    select('merchant', params.get('merchant') ?? '');
+    select('sort', params.get('sort') ?? '');
+
+    const apply = () => {
+      const data = new FormData(form);
+      const f = Object.fromEntries([...data.entries()].map(([k, v]) => [k, String(v)]));
+      let count = 0;
+      for (const card of cards) {
+        const d = card.dataset;
+        const ok =
+          (!f.occasion || (d.occasion ?? '').split(' ').includes(f.occasion)) &&
+          (!f.budget || d.budget === f.budget) &&
+          (!f.colour || d.colour === f.colour) &&
+          (!f.merchant || d.merchant === f.merchant);
+        card.hidden = !ok;
+        if (ok) count++;
+      }
+      const price = (c: HTMLElement) => (c.dataset.price ? Number(c.dataset.price) : null);
+      const sorted = [...cards].sort((a, b) => {
+        if (f.sort === 'price-asc' || f.sort === 'price-desc') {
+          const pa = price(a);
+          const pb = price(b);
+          if (pa === null || pb === null) return pa === pb ? 0 : pa === null ? 1 : -1;
+          return f.sort === 'price-asc' ? pa - pb : pb - pa;
+        }
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      });
+      grid.append(...sorted);
+
+      const active = ['occasion', 'budget', 'colour', 'merchant', 'sort'].filter((k) => f[k]);
+      root.querySelector('[data-shop-count]')!.textContent = `${count} ${count === 1 ? 'piece' : 'pieces'}${active.length ? ' found' : ''}`;
+      root.querySelector<HTMLElement>('[data-shop-clear]')!.hidden = active.length === 0;
+      root.querySelector<HTMLElement>('[data-shop-empty]')!.hidden = count > 0;
+      grid.hidden = count === 0;
+
+      const next = new URLSearchParams();
+      for (const k of active) next.set(k, f[k]!);
+      const qs = next.toString();
+      history.replaceState(null, '', qs ? `${action}?${qs}` : action);
+    };
+
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      apply();
+    });
+    apply();
+  }
+</script>

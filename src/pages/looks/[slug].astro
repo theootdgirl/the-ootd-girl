@@ -1,11 +1,11 @@
 ---
 import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
-import LookCard from '@/components/editorial/LookCard.astro';
+import FeedTile from '@/components/editorial/FeedTile.astro';
 import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
 import ShopTheLook from '@/components/commerce/ShopTheLook';
 import ShareButton from '@/components/commerce/ShareButton';
-import { formatIstDate, getLook, listLooks, relatedLooks } from '@/lib/catalog';
+import { formatIstDate, getLook, listLooks } from '@/lib/catalog';
 import { tint } from '@/lib/tints';
 
 export const prerender = true;
@@ -16,98 +16,71 @@ export function getStaticPaths() {
 
 const look = getLook(Astro.params.slug ?? '');
 if (!look) return new Response(null, { status: 404 });
-const related = relatedLooks(look);
-const all = listLooks();
-const idx = all.findIndex((l) => l.slug === look.slug);
-const next = all[(idx + 1) % all.length]!;
-const n = look.code.replace('OOTD-', '');
+const more = listLooks().filter((l) => l.slug !== look.slug);
 ---
 
 <Base title={`${look.title} (${look.code})`} description={look.description} image={look.image.src}>
-  <header class="mx-auto max-w-[1600px] px-4 pt-6 md:px-8 md:pt-10">
-    <nav aria-label="Breadcrumb" class="kicker text-stone">
-      <ol class="flex flex-wrap gap-2">
+  <div class="mx-auto max-w-[1280px] px-4 pt-5 md:px-8 md:pt-8">
+    <nav aria-label="Breadcrumb" class="text-sm text-stone">
+      <ol class="flex flex-wrap gap-1.5">
         <li>
-          <a href={u('/')} class="ink-link">
+          <a href={u('/')} class="hover:text-berry">
             Looks
           </a>{' '}
           /
         </li>
         {look.collections[0] && (
           <li>
-            <a href={u(`/collections/${look.collections[0].slug}`)} class="ink-link">
+            <a href={u(`/collections/${look.collections[0].slug}`)} class="hover:text-berry">
               {look.collections[0].title}
             </a>{' '}
             /
           </li>
         )}
-        <li aria-current="page">{look.code}</li>
+        <li aria-current="page" class="text-ink">
+          {look.code}
+        </li>
       </ol>
     </nav>
 
-    <div
-      class:list={[
-        '-mx-4 mt-6 grid gap-6 px-4 py-8 md:mx-0 md:grid-cols-12 md:gap-10 md:px-10 md:py-12',
-        tint(look.collections[0]?.slug).bg,
-      ]}
-    >
-      <p
-        class="rise font-display leading-[0.8] text-berry italic md:col-span-3"
-        style="font-size: clamp(4rem, 11vw, 10rem)"
-        aria-hidden="true"
-      >
-        {n.replace(/^0+/, '').padStart(2, '0')}
-      </p>
-      <div class="md:col-span-9">
-        <p class="kicker text-stone">
-          {look.code} · {formatIstDate(look.publishedAt)} · {look.collections.map((c) => c.title).join(' / ')}
-        </p>
-        <h1 class="rise mt-3 leading-[0.92]" style="--d:1; font-size: clamp(3rem, 8vw, 7.5rem)">
-          {look.title}
-        </h1>
-        <p class="rise display-italic mt-3 text-2xl text-ink-soft md:text-3xl" style="--d:2">
-          {look.dek}
-        </p>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
-          <p class="leading-relaxed text-ink-soft">{look.description}</p>
-          <div class="flex flex-col items-start gap-4">
-            <DisclosureNote ai={look.aiGenerated} />
+    <div class="mt-5">
+      <ShopTheLook client:load look={look}>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class:list={['rounded-full px-3 py-1 text-xs font-semibold', tint(look.collections[0]?.slug).bg]}>{look.code}</span>
+            {look.collections.map((c) => (
+              <a href={u(`/collections/${c.slug}`)} class="chip min-h-8 px-3 text-xs">
+                {c.title}
+              </a>
+            ))}
+            <span class="text-xs text-stone">{formatIstDate(look.publishedAt)}</span>
+          </div>
+          <h1 class="mt-3 text-4xl leading-tight md:text-5xl">{look.title}</h1>
+          <p class="mt-2 text-lg text-ink-soft">
+            {look.dek} {look.description}
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <DisclosureNote ai={look.aiGenerated} class="max-w-md" />
             <ShareButton client:visible title={`${look.title} (${look.code})`} />
           </div>
         </div>
-      </div>
+      </ShopTheLook>
     </div>
-  </header>
-
-  <div class="mx-auto mt-10 max-w-[1600px] border-y border-line md:mt-14">
-    <ShopTheLook client:load look={look} />
   </div>
 
-  <a
-    href={u(`/looks/${next.slug}`)}
-    class="group mx-auto mt-16 flex max-w-[1600px] items-end justify-between gap-6 border-b border-line px-4 pb-6 md:mt-24 md:px-8"
-  >
-    <span>
-      <span class="kicker text-stone">Next look · {next.code}</span>
-      <span class="mt-2 block font-display leading-none group-hover:italic" style="font-size: clamp(2.6rem, 7vw, 6.5rem)">
-        {next.title}
-      </span>
-    </span>
-    <span class="font-display text-5xl transition-transform duration-500 group-hover:translate-x-2 md:text-7xl" aria-hidden="true">
-      →
-    </span>
-  </a>
-
-  {related.length > 0 && (
-    <section class="mx-auto mt-16 max-w-[1600px] px-4 md:px-8" aria-labelledby="related">
-      <h2 id="related" class="kicker border-b border-line pb-3 text-stone">
-        More in {look.collections[0]?.title ?? 'the archive'}
+  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="more">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="more" class="text-3xl">
+        More looks
       </h2>
-      <div class="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-8">
-        {related.map((l, i) => (
-          <LookCard look={l} index={i} sizes="(min-width: 768px) 33vw, 50vw" />
-        ))}
-      </div>
-    </section>
-  )}
+      <a href={u('/')} class="text-sm font-medium text-berry hover:underline">
+        See all
+      </a>
+    </div>
+    <div class="mt-5 grid grid-cols-3 gap-1 md:gap-3">
+      {more.slice(0, 6).map((l) => (
+        <FeedTile look={l} />
+      ))}
+    </div>
+  </section>
 </Base>

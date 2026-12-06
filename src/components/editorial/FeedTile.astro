@@ -1,0 +1,56 @@
+---
+/** One look in the Instagram-style feed grid. */
+import { u } from '@/lib/paths';
+import type { PublicLook } from '@/lib/catalog';
+import { tint } from '@/lib/tints';
+
+interface Props {
+  look: PublicLook;
+  eager?: boolean;
+  sizes?: string;
+}
+const { look, eager = false, sizes = '(min-width: 1024px) 400px, 33vw' } = Astro.props;
+const n = look.code.replace('OOTD-', '');
+---
+
+<a
+  href={u(`/looks/${look.slug}`)}
+  class="group relative block aspect-[4/5] overflow-hidden bg-petal"
+  aria-label={`${look.title}, look ${look.code}, ${look.items.length} pieces`}
+>
+  <img
+    src={look.image.src}
+    srcset={look.image.srcset}
+    sizes={sizes}
+    width={look.image.width}
+    height={look.image.height}
+    alt=""
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+  />
+  <span
+    class:list={[
+      'absolute top-2 left-2 rounded-full px-2 py-0.5 text-[0.7rem] font-semibold text-ink md:top-3 md:left-3 md:text-xs',
+      tint(look.collections[0]?.slug).bg,
+    ]}
+  >
+    N°{n}
+  </span>
+  <span
+    class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-cream/90 px-2 py-0.5 text-[0.7rem] font-semibold text-berry md:right-3 md:bottom-3 md:text-xs"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"></path>
+    </svg>
+    {look.items.length}
+  </span>
+  <span
+    class="pointer-events-none absolute inset-0 hidden flex-col justify-end bg-gradient-to-t from-ink/70 via-ink/10 to-transparent p-4 text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex"
+    aria-hidden="true"
+  >
+    <span class="font-display text-2xl leading-tight">{look.title}</span>
+    <span class="mt-1 text-sm">Shop {look.items.length} pieces →</span>
+  </span>
+</a>

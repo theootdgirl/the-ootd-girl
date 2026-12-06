@@ -1,13 +1,13 @@
 ---
 import Base from '@/layouts/Base.astro';
-import SearchResults from '@/components/editorial/SearchResults.astro';
+import Boutique from '@/components/commerce/Boutique.astro';
 import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
 export const prerender = true;
 ---
 
-<Base title="Shop" description="Browse every look by retailer and edit.">
-  <SearchResults action="/shop" heading="Shop the looks" intro="Filter every look by retailer or edit, then tap through to the pieces." />
-  <div class="mx-auto max-w-[1600px] px-4 md:px-8">
-    <DisclosureNote class="mt-10 max-w-xl" />
+<Base title="Shop" description="Shop every piece from every look by occasion, budget and colour.">
+  <div class="mx-auto max-w-[1280px] px-4 pt-6 md:px-8 md:pt-10">
+    <Boutique heading="Shop the pieces" intro="Every piece from every look. Filter by occasion, budget and colour." />
+    <DisclosureNote class="mt-12 max-w-xl" />
   </div>
 </Base>

@@ -2,39 +2,34 @@
 import { stripBase, u } from '@/lib/paths';
 import Logo from './Logo.astro';
 
-interface Props {
-  overlay?: boolean;
-}
-const { overlay = false } = Astro.props;
 const path = stripBase(Astro.url.pathname);
-const left = [
+const links = [
   { href: '/', label: 'Looks' },
   { href: '/shop', label: 'Shop' },
-  { href: '/collections/workwear', label: 'Edits', match: '/collections' },
-];
-const right = [
-  { href: '/search', label: 'Search' },
-  { href: '/saved', label: 'Saved' },
+  { href: '/collections/workwear', label: 'Occasions', match: '/collections' },
 ];
 const isActive = (l: { href: string; match?: string }) =>
   l.href === '/' ? path === '/' || path.startsWith('/looks') : path.startsWith(l.match ?? l.href);
+const icon = 'size-5';
 ---
 
-<header
-  class:list={[
-    'z-30 w-full',
-    overlay ? 'absolute inset-x-0 text-cream' : 'sticky top-0 border-b border-line bg-cream/95 text-ink backdrop-blur-sm',
-  ]}
->
-  <div class="mx-auto grid h-14 max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 md:h-16 md:px-8">
-    <nav aria-label="Sections" class="hidden md:block">
-      <ul class="kicker flex gap-7">
-        {left.map((l) => (
+<header class="sticky top-0 z-30 w-full border-b border-rule bg-cream/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-14 max-w-[1280px] items-center gap-6 px-4 md:h-16 md:px-8">
+    <a href={u('/')} class="flex items-center gap-2.5" aria-label="The OOTD Girl, home">
+      <img src={u('/brand/badge-96.webp')} alt="" width="40" height="40" class="size-9 rounded-full bg-transparent md:size-10" />
+      <Logo decorative class="text-[0.95rem] md:text-[1.1rem]" />
+    </a>
+    <nav aria-label="Sections" class="ml-4 hidden md:block">
+      <ul class="flex gap-1">
+        {links.map((l) => (
           <li>
             <a
               href={u(l.href)}
               aria-current={isActive(l) ? 'page' : undefined}
-              class:list={['inline-flex min-h-11 items-center', isActive(l) ? 'ink-link' : 'opacity-80 hover:opacity-100']}
+              class:list={[
+                'inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium transition-colors',
+                isActive(l) ? 'bg-blush text-berry' : 'text-ink-soft hover:text-berry',
+              ]}
             >
               {l.label}
             </a>
@@ -42,23 +37,33 @@ const isActive = (l: { href: string; match?: string }) =>
         ))}
       </ul>
     </nav>
-    <a href={u('/')} class="col-start-2 flex items-center gap-2.5 md:gap-3" aria-label="The OOTD Girl, home">
-      <img src={u('/brand/badge-96.webp')} alt="" width="40" height="40" class="size-9 rounded-full bg-transparent md:size-10" />
-      <Logo decorative class="text-[0.95rem] md:text-[1.15rem]" />
-    </a>
-    <nav aria-label="Tools" class="col-start-3 justify-self-end">
-      <ul class="kicker flex gap-5 md:gap-7">
-        {right.map((l) => (
-          <li class:list={[l.label === 'Saved' && 'hidden md:block']}>
-            <a
-              href={u(l.href)}
-              aria-current={isActive(l) ? 'page' : undefined}
-              class:list={['inline-flex min-h-11 items-center', isActive(l) ? 'ink-link' : 'opacity-80 hover:opacity-100']}
-            >
-              {l.label}
-            </a>
-          </li>
-        ))}
+    <nav aria-label="Tools" class="ml-auto">
+      <ul class="flex items-center gap-1">
+        <li>
+          <a
+            href={u('/search')}
+            aria-current={path.startsWith('/search') ? 'page' : undefined}
+            class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink-soft hover:text-berry"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class={icon} fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <span>Search</span>
+          </a>
+        </li>
+        <li class="hidden md:block">
+          <a
+            href={u('/saved')}
+            aria-current={path.startsWith('/saved') ? 'page' : undefined}
+            class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink-soft hover:text-berry"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class={icon} fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 20s-7-4.4-9-9.2C1.6 7.3 4 4 7.2 4c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3C20 4 22.4 7.3 21 10.8 19 15.6 12 20 12 20z"></path>
+            </svg>
+            <span>Saved</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

@@ -4,7 +4,8 @@
  * Milestone 1 reads fixtures. Phase 3 swaps the source for a Supabase
  * public projection without changing these types.
  */
-import { COLLECTIONS, LOOKS, MERCHANTS, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
+import { COLLECTIONS, LOOKS, MERCHANTS, type Colour, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
+import { cropStyle } from '@/lib/shop';
 import { validateMerchantUrl, type DataMode, type MerchantSlug } from '@/lib/affiliate/validate-url';
 import { displayablePrice } from '@/lib/money';
 import { photoSrc, photoSrcSet } from '@/lib/images';
@@ -18,12 +19,15 @@ export interface PublicItem {
   label: string;
   brand: string;
   kind: GarmentKind;
+  colour: Colour;
   match: MatchKind;
   merchant: { slug: MerchantSlug; name: string };
   /** null when the link is not approved or fails validation: render no CTA. */
   href: string | null;
   pricePaise: number | null;
   hotspot: { x: number; y: number };
+  /** Inline style that crops the look photo to this piece. */
+  crop: { width: string; left: string; top: string };
 }
 
 export interface PublicLook {
@@ -53,11 +57,13 @@ function project(look: FixtureLook, now: Date): PublicLook {
       label: item.label,
       brand: item.brand,
       kind: item.kind,
+      colour: item.colour,
       match: item.match,
       merchant: { slug: item.merchant, name: MERCHANTS[item.merchant].name },
       href,
       pricePaise: href ? displayablePrice(item.offer, now) : null,
       hotspot: item.hotspot,
+      crop: cropStyle(item.hotspot, item.kind),
     };
   });
   return {
@@ -143,8 +149,18 @@ export function searchLooks(rawQuery: string | null | undefined, filters: Search
 export function findItems(ids: readonly string[], now = new Date()) {
   const wanted = new Set(ids);
   return listLooks(now).flatMap((look) =>
-    look.items.filter((i) => wanted.has(i.id)).map((item) => ({ item, look: { slug: look.slug, title: look.title, code: look.code } })),
+    look.items
+      .filter((i) => wanted.has(i.id))
+      .map((item) => ({
+        item,
+        look: { slug: look.slug, title: look.title, code: look.code, image: look.image.src, srcset: look.image.srcset },
+      })),
   );
+}
+
+/** Every published piece with its look, newest look first: the shop catalogue. */
+export function listPieces(now = new Date()) {
+  return listLooks(now).flatMap((look) => look.items.map((item) => ({ item, look })));
 }
 
 export function formatIstDate(iso: string): string {

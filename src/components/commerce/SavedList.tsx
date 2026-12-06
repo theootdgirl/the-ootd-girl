@@ -1,16 +1,15 @@
 import { u } from '@/lib/paths';
 import { useEffect, useState } from 'react';
 import type { PublicItem } from '@/lib/catalog';
+import { formatPaise } from '@/lib/money';
 import { storageAvailable } from '@/lib/saved';
 import { SaveButton } from './SaveButton';
 import { useSaved } from './useSaved';
 
 interface Entry {
   item: PublicItem;
-  look: { slug: string; title: string; code: string };
+  look: { slug: string; title: string; code: string; image: string; srcset: string };
 }
-
-const pad = (n: number) => String(n).padStart(2, '0');
 
 export default function SavedList({ entries }: { entries: Entry[] }) {
   const { ids } = useSaved();
@@ -21,10 +20,10 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
     setReady(true);
   }, []);
 
-  if (!ready) return <p className="kicker text-stone">Loading your saved pieces…</p>;
+  if (!ready) return <p className="text-sm text-stone">Loading your saved pieces…</p>;
   if (!available)
     return (
-      <p className="display-italic text-xl text-ink-soft">
+      <p className="rounded-2xl bg-petal p-6 text-ink-soft">
         Saving isn't available in this browser (private mode or storage is blocked). Your looks are still a tap away on the home page.
       </p>
     );
@@ -34,57 +33,52 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
 
   if (saved.length === 0)
     return (
-      <div className="border-t border-line pt-10">
-        <p className="text-5xl leading-none md:text-7xl">
-          Nothing <span className="italic">yet.</span>
+      <div className="rounded-2xl bg-blush px-6 py-14 text-center">
+        <p className="font-display text-3xl">Nothing saved yet</p>
+        <p className="mx-auto mt-2 max-w-sm text-ink-soft">
+          Tap the heart on any piece to keep it here. Saved pieces stay on this device only.
         </p>
-        <p className="mt-4 max-w-md text-ink-soft">
-          Tap “+ Save” next to any piece to keep it here. Saved pieces stay on this device only.
-        </p>
-        <a href={u('/')} className="cta mt-8">
-          Browse the looks{' '}
-          <span className="cta-arrow" aria-hidden="true">
-            →
-          </span>
+        <a href={u('/shop')} className="cta mt-6">
+          Start shopping <span aria-hidden="true">→</span>
         </a>
       </div>
     );
 
   return (
-    <ol className="border-t border-line" aria-live="polite">
-      {saved.map(({ item, look }, i) => (
-        <li
-          key={item.id}
-          className="grid grid-cols-[3rem_1fr_auto] items-start gap-x-3 border-b border-rule py-6 md:grid-cols-[4rem_1fr_auto]"
-        >
-          <span aria-hidden="true" className="font-display text-4xl leading-none text-berry italic">
-            {pad(i + 1)}
-          </span>
-          <div className="min-w-0">
-            <p className="kicker text-stone">{item.brand}</p>
-            <p className="mt-1 font-display text-2xl leading-tight md:text-3xl">{item.label}</p>
-            <p className="kicker mt-2 text-stone">
-              From{' '}
-              <a className="ink-link text-ink" href={u(`/looks/${look.slug}`)}>
-                {look.title}
-              </a>{' '}
-              · {look.code}
-            </p>
-            {item.href ? (
-              <a href={item.href} target="_blank" rel="sponsored noopener" className="cta mt-4">
-                View on {item.merchant.name}
-                <span className="cta-arrow" aria-hidden="true">
-                  →
-                </span>
-                <span className="sr-only">(opens retailer site in a new tab)</span>
-              </a>
-            ) : (
-              <p className="display-italic mt-4 text-lg text-stone">Link not available right now.</p>
-            )}
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6" aria-live="polite">
+      {saved.map(({ item, look }) => (
+        <li key={item.id} className="flex flex-col">
+          <a href={u(`/looks/${look.slug}#item-${item.id}`)} className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-petal">
+            <img
+              src={look.image}
+              srcSet={look.srcset}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              alt=""
+              loading="lazy"
+              className="absolute h-auto max-w-none"
+              style={item.crop}
+            />
+          </a>
+          <div className="mt-3 flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs text-stone">
+                {item.brand} · from {look.title}
+              </p>
+              <p className="mt-0.5 text-[0.95rem] leading-snug font-medium">{item.label}</p>
+            </div>
+            <SaveButton id={item.id} label={item.label} compact />
           </div>
-          <SaveButton id={item.id} label={item.label} />
+          {item.pricePaise !== null && <p className="mt-1 text-sm font-semibold text-berry">{formatPaise(item.pricePaise)}</p>}
+          {item.href ? (
+            <a href={item.href} target="_blank" rel="sponsored noopener" className="cta cta-soft mt-3 min-h-10 text-sm">
+              View on {item.merchant.name}
+              <span className="sr-only">(opens retailer site in a new tab)</span>
+            </a>
+          ) : (
+            <p className="mt-2 text-sm text-stone">Link not available right now.</p>
+          )}
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }

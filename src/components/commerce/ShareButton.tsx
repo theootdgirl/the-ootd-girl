@@ -19,8 +19,8 @@ export default function ShareButton({ title }: { title: string }) {
   };
 
   return (
-    <button type="button" onClick={share} className="kicker ink-link inline-flex min-h-11 items-center gap-2 text-ink">
-      <span aria-hidden="true" className="font-display text-base leading-none">
+    <button type="button" onClick={share} className="chip text-berry">
+      <span aria-hidden="true" className="text-base leading-none">
         ↗
       </span>
       <span aria-live="polite">{status === 'copied' ? 'Link copied' : status === 'failed' ? 'Copy failed' : 'Share look'}</span>

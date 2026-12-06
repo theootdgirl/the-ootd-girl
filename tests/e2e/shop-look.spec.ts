@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-/** Wait until React islands have hydrated (Astro removes the ssr attribute). */
+/** Wait until eager (client:load) islands have hydrated; client:visible ones wait for scroll. */
 async function hydrated(page: import('@playwright/test').Page) {
-  await page.waitForFunction(() => document.querySelectorAll('astro-island[ssr]').length === 0);
+  await page.waitForFunction(() => document.querySelectorAll('astro-island[client="load"][ssr]').length === 0);
 }
 
 // Never let a test navigate to a retailer or fixture destination.
@@ -14,14 +14,11 @@ test.beforeEach(async ({ context, page }) => {
 
 test('Instagram landing → look → hotspot → retailer link', async ({ page }) => {
   await page.goto('/?utm_source=instagram');
-  await page
-    .getByRole('link', { name: /Shop the look/ })
-    .first()
-    .click();
+  await page.getByRole('link', { name: /The Power Suit, look OOTD-0001/ }).click();
   await expect(page).toHaveURL(/\/looks\/the-power-suit-001$/);
   await expect(page.getByRole('heading', { level: 1, name: 'The Power Suit' })).toBeVisible();
   await expect(page.getByText('Affiliate disclosure').first()).toBeVisible();
-  await expect(page.getByText('Photo Nassim Boughazi')).toBeVisible();
+  await expect(page.getByText(/Photo: Nassim Boughazi/)).toBeVisible();
   await hydrated(page);
 
   await page.getByRole('button', { name: /Item 1: Double-breasted black blazer/ }).click();
@@ -58,15 +55,21 @@ test('save a piece and see it on the saved page', async ({ page }) => {
   await hydrated(page);
   await expect(page.getByText('Black satin slip mini dress')).toBeVisible();
   await page.getByRole('button', { name: 'Remove Black satin slip mini dress from saved' }).click();
-  await expect(page.getByText('Nothing yet.')).toBeVisible();
+  await expect(page.getByText('Nothing saved yet')).toBeVisible();
 });
 
 test('search by look code and filter', async ({ page }) => {
   await page.goto('/search?q=OOTD-0003');
   await expect(page.getByRole('status')).toHaveText(/1 look found/);
-  await expect(page.getByRole('heading', { name: 'Navy, Off Duty' })).toBeVisible();
+  await expect(page.locator('[data-search-card]:visible')).toHaveCount(1);
+  await expect(page.locator('[data-search-card]:visible')).toContainText('Navy, Off Duty');
   await page.goto('/shop?merchant=amazon-in&collection=occasion');
   await expect(page.getByRole('status')).toContainText('found');
+  // Budget and colour filters: ₹1,000–1,999 in black is the trousers and the slip dress.
+  await page.goto('/shop?budget=1000-2000&colour=black');
+  await expect(page.locator('[data-piece]:visible')).toHaveCount(2);
+  await page.goto('/shop?colour=black&sort=price-asc');
+  await expect(page.locator('[data-piece]:visible').first()).toContainText('Black cat-eye sunglasses');
   await page.goto('/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E');
   await expect(page.getByText('No looks match that')).toBeVisible();
 });

@@ -69,6 +69,8 @@ describe('public catalog projection', () => {
     ]);
     expect(Object.keys(look.items[0]!).sort()).toEqual([
       'brand',
+      'colour',
+      'crop',
       'hotspot',
       'href',
       'id',

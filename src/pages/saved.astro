@@ -8,16 +8,9 @@ const entries = findItems(listLooks().flatMap((l) => l.items.map((i) => i.id)));
 ---
 
 <Base title="Saved" description="Pieces you've saved on this device." noindex>
-  <div class="mx-auto grid max-w-[1600px] gap-10 px-4 pt-8 md:grid-cols-12 md:px-8 md:pt-14">
-    <header class="md:col-span-4">
-      <p class="kicker text-stone">Your wardrobe edit</p>
-      <h1 class="mt-3 leading-[0.9]" style="font-size: clamp(3.2rem, 7vw, 6.5rem)">
-        Saved <span class="italic">pieces</span>
-      </h1>
-      <p class="mt-4 max-w-xs text-ink-soft">Kept on this device only. No account needed, and nothing is sent to us.</p>
-    </header>
-    <div class="md:col-span-8">
-      <SavedList client:load entries={entries} />
-    </div>
+  <div class="mx-auto max-w-[1280px] px-4 pt-6 md:px-8 md:pt-10">
+    <h1 class="text-4xl md:text-5xl">Saved pieces</h1>
+    <p class="mt-2 mb-6 text-ink-soft">Kept on this device only. No account needed, and nothing is sent to us.</p>
+    <SavedList client:load entries={entries} />
   </div>
 </Base>

@@ -72,11 +72,11 @@
   /* Condensed uppercase label: the magazine "kicker". */
   .kicker {
     font-family: var(--font-sans);
-    font-stretch: 72%;
+    font-stretch: 90%;
     font-weight: 600;
     font-size: 0.72rem;
     line-height: 1.2;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .display-italic {
@@ -95,22 +95,67 @@
   }
   .cta {
     display: inline-flex;
-    min-height: 48px;
+    min-height: 44px;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.25rem;
+    justify-content: center;
+    gap: 0.6rem;
     padding: 0 1.25rem;
+    border-radius: 999px;
     background: var(--color-berry);
     color: var(--color-cream);
-    font-stretch: 80%;
     font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
     transition: background-color 200ms var(--ease-out-quint);
   }
   .cta:hover {
     background: var(--color-ink);
+  }
+  .cta-soft {
+    background: var(--color-blush);
+    color: var(--color-berry);
+  }
+  .cta-soft:hover {
+    background: var(--color-berry);
+    color: var(--color-cream);
+  }
+  /* Filter and edit chips. */
+  .chip {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-cream);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .chip:hover {
+    border-color: var(--color-berry);
+  }
+  .chip[aria-current='page'],
+  .chip[aria-pressed='true'],
+  input:checked + .chip {
+    background: var(--color-berry);
+    border-color: var(--color-berry);
+    color: var(--color-cream);
+  }
+  input:focus-visible + .chip {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 2px;
+  }
+  .swatch {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    border: 1px solid rgb(45 27 34 / 0.2);
   }
   .cta-arrow {
     transition: transform 250ms var(--ease-out-quint);
