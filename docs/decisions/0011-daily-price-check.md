@@ -13,3 +13,7 @@
 
 - If Myntra starts blocking requests from GitHub's servers, prices go stale and quietly switch to "Check price on Myntra". The fallback is the Myntra affiliate feed once the programme is joined.
 - The repo gets one small bot commit a day when prices change.
+
+## Amendment 2026-12-10: run from the owner's PC
+
+Myntra returned no product data to GitHub's servers on the first run (all 14 pages), so the check moved off GitHub at the owner's request ("let's do the price check thru my pc", nightly at 2:30 AM). A Windows scheduled task, `OOTD nightly price check`, runs `scripts/prices/nightly.ps1` at 02:30 IST, or as soon as the PC is next on if it was off. The script works in a separate worktree (`local-private/prices-worktree`), runs the check at idle priority, commits only `src/data/prices.json` and pushes to `main`, which deploys the site. The GitHub workflow no longer runs the check. Log: `local-private/prices-nightly.log`. Long-term fix: an affiliate network product feed.
