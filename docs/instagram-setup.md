@@ -1,14 +1,23 @@
 # Instagram feed setup (owner steps)
 
-The site shows the latest posts from @the.ootd.girl once a token is saved (ADR 0007). You only do this once.
+The site shows the latest posts from @the.ootd.girl once a feed source is configured (ADR 0007). You only do this once.
 
-1. **Make the account Professional.** In the Instagram app: Settings → Account type and tools → Switch to professional account → choose Creator (or Business).
-2. **Create a Meta app.** Go to https://developers.facebook.com/apps, sign in, choose **Create app**, pick the **Instagram** use case ("Manage messaging & content on Instagram"), and name it "The OOTD Girl site".
-3. **Add your account.** In the app, open **Instagram → API setup with Instagram business login**, then under **Generate access tokens** choose **Add account** and log in as @the.ootd.girl. Allow the basic profile and media permissions.
-4. **Generate the token.** Click **Generate token** next to the account and copy it. It is a long-lived token (60 days); the site refreshes it every day after that.
-5. **Save it in GitHub, not in chat.** Open https://github.com/theootdgirl/the-ootd-girl/settings/secrets/actions → **New repository secret** → Name `INSTAGRAM_TOKEN` → paste the token → **Add secret**.
-6. **Run it.** Open https://github.com/theootdgirl/the-ootd-girl/actions/workflows/pages.yml → **Run workflow**. A few minutes later the posts appear on the home page.
+## Option A (recommended): Behold, Instagram login only
 
-Tip: put the look code (like `OOTD-0001`) in a caption and that post links straight to its shoppable look on the site.
+Meta's own developer site needs a Facebook login. Behold (https://behold.so) connects with your Instagram login instead and gives the site a read-only feed link.
 
-Never paste the token into chat, email or any file. If it leaks, go back to step 4, generate a new one and replace the secret.
+1. **Make the account Professional.** In the Instagram app: Settings → Account type and tools → Switch to professional account → choose **Creator**. Behold cannot connect personal accounts.
+2. **Sign up at https://behold.so** (free plan: up to 6 posts, updated daily). Use your email or Google; no Facebook needed.
+3. **Connect Instagram.** In the Behold dashboard choose **Connect**, log in to Instagram as @the.ootd.girl and allow all the permissions it asks for.
+4. **Create a JSON feed** (not a widget) for that account and copy its **feed URL**. It looks like `https://feeds.behold.so/AbC123xyz`.
+5. **Send the feed URL to Claude.** It is read-only and contains no password or token, so it is fine to paste in chat. Claude saves it as the repository variable `BEHOLD_FEED_URL` and runs the update.
+
+If you change your Instagram password later, reconnect the account in Behold.
+
+## Option B: Meta app (needs a Facebook account)
+
+Create a Meta app at https://developers.facebook.com/apps with the Instagram use case, add @the.ootd.girl under **API setup with Instagram business login**, generate a token and save it at https://github.com/theootdgirl/the-ootd-girl/settings/secrets/actions as the secret `INSTAGRAM_TOKEN`. Never paste that token in chat. Option A is used first if both are set.
+
+## Tip
+
+Put the look code (like `OOTD-0001`) in a caption and that post links straight to its shoppable look on the site.

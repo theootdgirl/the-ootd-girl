@@ -15,3 +15,7 @@
 
 - Robin must keep the account Professional and the Meta app active. If the daily refresh stops for 60 days, the token expires and a new one must be generated and saved as the secret.
 - Setup steps for the owner are in `docs/instagram-setup.md`.
+
+## Addendum 2026-12-10: Behold as the default source
+
+The owner has no Facebook account, and Meta's developer site requires one. The fetch script now prefers a **Behold.so JSON feed** (`BEHOLD_FEED_URL`, a GitHub repository variable): Behold connects with Instagram login only (Creator or Business account) and serves a read-only JSON feed with no token in it. The free plan returns up to 6 posts, refreshed daily; the site reads it once per build, so it stays far under the free view limit. Images come from `behold.pictures` and are still copied into the build. Behold is a third-party processor of the owner's public Instagram posts only; no visitor data goes to it. The Meta token path remains as a fallback.

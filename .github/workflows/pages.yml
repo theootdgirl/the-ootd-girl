@@ -33,6 +33,7 @@ jobs:
       - name: Fetch latest Instagram posts
         run: node scripts/instagram/fetch.mjs
         env:
+          BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
       - name: Build static demo
         run: npx astro build --outDir dist-pages
