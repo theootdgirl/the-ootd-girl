@@ -48,7 +48,7 @@ test('every hotspot has a matching list entry', async ({ page }) => {
   const rows = page.locator('section[aria-labelledby="pieces-heading"] > ol > li');
   await expect(rows).toHaveCount(5);
   await expect(dots).toHaveCount(5);
-  await expect(page.locator('#item-my-33829037')).toContainText('₹359 on Myntra');
+  await expect(page.locator('#item-my-33829037')).toContainText(/₹[\d,]+ on Myntra/);
 });
 
 test('save a piece and see it on the saved page', async ({ page }) => {

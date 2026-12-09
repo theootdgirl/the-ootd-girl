@@ -73,12 +73,14 @@ describe('public catalog projection', () => {
       'href',
       'id',
       'images',
+      'inStock',
       'kind',
       'label',
       'match',
       'merchant',
       'number',
       'pricePaise',
+      'wasPaise',
     ]);
   });
 });

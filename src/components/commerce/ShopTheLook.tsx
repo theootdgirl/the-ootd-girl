@@ -166,9 +166,28 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
                     <p className="mt-1 text-sm">
                       {item.href ? (
                         item.pricePaise !== null ? (
-                          <span className="font-semibold text-berry">
-                            {formatPaise(item.pricePaise)} on {item.merchant.name}
-                          </span>
+                          <>
+                            <span className="font-semibold text-berry">
+                              {formatPaise(item.pricePaise)} on {item.merchant.name}
+                            </span>
+                            {item.wasPaise !== null && (
+                              <>
+                                {' '}
+                                <s className="font-normal text-stone">
+                                  <span className="sr-only">was </span>
+                                  {formatPaise(item.wasPaise)}
+                                </s>{' '}
+                                <span className="rounded-full bg-berry px-2 py-0.5 text-[0.7rem] font-semibold text-cream">
+                                  Price dropped
+                                </span>
+                              </>
+                            )}
+                            {item.inStock === false && (
+                              <span className="ml-1 rounded-full bg-ink/80 px-2 py-0.5 text-[0.7rem] font-semibold text-cream">
+                                Out of stock
+                              </span>
+                            )}
+                          </>
                         ) : (
                           <span className="text-ink-soft">Check price on {item.merchant.name}</span>
                         )

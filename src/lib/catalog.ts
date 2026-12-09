@@ -6,7 +6,8 @@
  */
 import { COLLECTIONS, LOOKS, MERCHANTS, type Colour, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
 import { validateMerchantUrl, type DataMode, type MerchantSlug } from '@/lib/affiliate/validate-url';
-import { displayablePrice } from '@/lib/money';
+import { displayablePrice, type Offer } from '@/lib/money';
+import PRICES from '@/data/prices.json';
 import { lookSrc, lookSrcSet, productSrc, productSrcSet } from '@/lib/images';
 import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
 
@@ -24,6 +25,10 @@ export interface PublicItem {
   /** null when the link is not approved or fails validation: render no CTA. */
   href: string | null;
   pricePaise: number | null;
+  /** Earlier price when the latest daily check found it lower; null otherwise. */
+  wasPaise: number | null;
+  /** From the daily check; null when unknown or stale. */
+  inStock: boolean | null;
   hotspot: { x: number; y: number };
   /** Product photos from the retailer, first one is the card image. */
   images: { src: string; srcset: string }[];
@@ -47,10 +52,41 @@ export interface PublicLook {
 export const IMAGE_WIDTH = 1080;
 export const IMAGE_HEIGHT = 1440;
 
+interface PriceCheck {
+  price: number;
+  mrp: number;
+  inStock: boolean;
+  checkedAt: string;
+  droppedFrom: number | null;
+  droppedAt: string | null;
+}
+const CHECKS = PRICES as Record<string, PriceCheck>;
+/** A daily check is trusted for 3 days; a "price dropped" tag lasts 7. */
+const CHECK_TTL_MS = 3 * 86400000;
+const DROP_TTL_MS = 7 * 86400000;
+
+function latestCheck(item: FixtureLook['items'][number], now: Date) {
+  const c = item.merchant === 'myntra' ? CHECKS[item.externalId] : undefined;
+  if (!c) return undefined;
+  const checked = Date.parse(c.checkedAt);
+  if (Number.isNaN(checked) || now.getTime() - checked > CHECK_TTL_MS) return undefined;
+  const offer: Offer = {
+    pricePaise: c.price * 100,
+    displayAllowed: true,
+    observedAt: c.checkedAt,
+    expiresAt: new Date(checked + CHECK_TTL_MS).toISOString(),
+  };
+  const dropped =
+    c.droppedFrom !== null && c.droppedAt !== null && c.droppedFrom > c.price && now.getTime() - Date.parse(c.droppedAt) < DROP_TTL_MS;
+  return { offer, inStock: c.inStock, wasPaise: dropped ? c.droppedFrom! * 100 : null };
+}
+
 function project(look: FixtureLook, now: Date): PublicLook {
   const items = look.items.map((item, i): PublicItem => {
     const validated = validateMerchantUrl(item.url, item.merchant, DATA_MODE);
     const href = item.linkState === 'approved' && validated.ok ? validated.url : null;
+    const check = latestCheck(item, now);
+    const pricePaise = href ? displayablePrice(check?.offer ?? item.offer, now) : null;
     return {
       id: item.id,
       number: i + 1,
@@ -61,7 +97,9 @@ function project(look: FixtureLook, now: Date): PublicLook {
       match: item.match,
       merchant: { slug: item.merchant, name: MERCHANTS[item.merchant].name },
       href,
-      pricePaise: href ? displayablePrice(item.offer, now) : null,
+      pricePaise,
+      wasPaise: pricePaise !== null ? (check?.wasPaise ?? null) : null,
+      inStock: href ? (check?.inStock ?? null) : null,
       hotspot: item.hotspot,
       images: item.images.map((p) => ({ src: productSrc(p), srcset: productSrcSet(p) })),
     };

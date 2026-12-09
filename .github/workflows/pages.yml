@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild to pick up new Instagram posts (08:00 IST).
+  # Daily rebuild: price and stock check, new Instagram posts (08:00 IST).
   schedule:
     - cron: '30 2 * * *'
 
@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the daily price check back to the repo
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,6 +32,19 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run test:unit
+      - name: Check prices and stock on Myntra
+        run: node scripts/prices/check.mjs
+      - name: Save the price check
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- src/data/prices.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/prices.json
+          git commit -m 'Daily price and stock check'
+          git pull --rebase "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main || { git rebase --abort; exit 0; }
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main || echo '::warning::Could not save the price check'
       - name: Fetch latest Instagram posts
         run: node scripts/instagram/fetch.mjs
         env:

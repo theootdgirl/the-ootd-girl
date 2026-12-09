@@ -24,6 +24,7 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
   data-colour={item.colour}
   data-merchant={item.href ? item.merchant.slug : ''}
   data-price={item.pricePaise ?? ''}
+  data-dropped={item.wasPaise !== null ? '' : undefined}
   data-order={order}
 >
   <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal">
@@ -54,6 +55,12 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
     <span class="absolute bottom-2 left-2 rounded-full bg-cream/90 px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
       Seen in N°{look.code.replace('OOTD-', '')}
     </span>
+    {item.wasPaise !== null && (
+      <span class="absolute top-2 left-2 rounded-full bg-berry px-2 py-0.5 text-[0.7rem] font-semibold text-cream">Price dropped</span>
+    )}
+    {item.inStock === false && (
+      <span class="absolute top-2 right-2 rounded-full bg-ink/80 px-2 py-0.5 text-[0.7rem] font-semibold text-cream">Out of stock</span>
+    )}
   </a>
   <div class="mt-3 flex items-start justify-between gap-2">
     <div class="min-w-0">
@@ -67,7 +74,15 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
   <p class="mt-1 text-sm">
     {item.href ? (
       item.pricePaise !== null ? (
-        <span class="font-semibold text-berry">{formatPaise(item.pricePaise)}</span>
+        <Fragment>
+          <span class="font-semibold text-berry">{formatPaise(item.pricePaise)}</span>
+          {item.wasPaise !== null && (
+            <s class="ml-1 text-stone">
+              <span class="sr-only">was </span>
+              {formatPaise(item.wasPaise)}
+            </s>
+          )}
+        </Fragment>
       ) : (
         <span class="text-ink-soft">Check price on {item.merchant.name}</span>
       )
