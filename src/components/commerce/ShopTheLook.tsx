@@ -120,7 +120,7 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
                 >
                   <div className="relative">
                     <ul
-                      className="flex snap-x snap-mandatory gap-1 overflow-x-auto rounded-xl"
+                      className="flex snap-x snap-mandatory gap-1 overflow-x-auto rounded-xl [scrollbar-width:none]"
                       aria-label={`${item.label} photos`}
                       tabIndex={0}
                     >
