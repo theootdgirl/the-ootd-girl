@@ -4,6 +4,7 @@ import { listCollections } from '@/lib/catalog';
 import Logo from './Logo.astro';
 import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
+import { SHOW_AFFILIATE_NOTICES } from '@/lib/site';
 const collections = listCollections();
 ---
 
@@ -36,14 +37,16 @@ const collections = listCollections();
         Follow @{INSTAGRAM.handle} on Instagram
         <span class="sr-only">(opens in a new tab)</span>
       </a>
-      <p class="mt-6 max-w-md text-sm leading-relaxed text-cream/70">
-        Some links here are affiliate links: buy through them and we may earn a commission, at no extra cost to you. The retailer handles
-        price, stock, delivery and returns.{' '}
-        <a href={u('/affiliate-disclosure')} class="ink-link text-cream">
-          How we earn
-        </a>
-        .
-      </p>
+      {SHOW_AFFILIATE_NOTICES && (
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-cream/70">
+          Some links here are affiliate links: buy through them and we may earn a commission, at no extra cost to you. The retailer handles
+          price, stock, delivery and returns.{' '}
+          <a href={u('/affiliate-disclosure')} class="ink-link text-cream">
+            How we earn
+          </a>
+          .
+        </p>
+      )}
     </div>
     <nav aria-label="Edits" class="md:col-span-3 md:col-start-7">
       <p class="kicker mb-4 text-cream/80">Occasions</p>
@@ -78,6 +81,6 @@ const collections = listCollections();
   </div>
   <div class="mx-auto mt-16 mb-4 flex max-w-[1280px] flex-wrap justify-between gap-2 border-t border-cream/20 px-4 py-4 md:px-8">
     <p class="kicker text-cream/80">© {new Date().getUTCFullYear()} The OOTD Girl</p>
-    <p class="kicker text-cream/80">Not affiliated with or endorsed by any retailer</p>
+    {SHOW_AFFILIATE_NOTICES && <p class="kicker text-cream/80">Not affiliated with or endorsed by any retailer</p>}
   </div>
 </footer>

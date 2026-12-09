@@ -3,6 +3,7 @@ import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
 import FeedTile from '@/components/editorial/FeedTile.astro';
 import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
+import { SHOW_AFFILIATE_NOTICES } from '@/lib/site';
 import ShopTheLook from '@/components/commerce/ShopTheLook';
 import ShareButton from '@/components/commerce/ShareButton';
 import { formatIstDate, getLook, listLooks } from '@/lib/catalog';
@@ -62,7 +63,7 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
             {look.dek} {look.description}
           </p>
           <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <DisclosureNote ai={look.aiGenerated} class="max-w-md" />
+            {SHOW_AFFILIATE_NOTICES && <DisclosureNote ai={look.aiGenerated} class="max-w-md" />}
             <ShareButton client:visible title={`${look.title} (${look.code})`} />
             <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="chip text-berry">
               <InstagramIcon class="size-4" />@{INSTAGRAM.handle}

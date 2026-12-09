@@ -17,7 +17,7 @@ test('Instagram landing → look → hotspot → retailer link', async ({ page }
   await page.getByRole('link', { name: /Navy, the New Power Neutral, look OOTD-0001/ }).click();
   await expect(page).toHaveURL(/\/looks\/navy-power-neutral-0001$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Navy, the New Power Neutral' })).toBeVisible();
-  await expect(page.getByText('Affiliate disclosure').first()).toBeVisible();
+  await expect(page.getByText('Affiliate disclosure:')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'See this post on Instagram' })).toHaveAttribute(
     'href',
     'https://www.instagram.com/p/Dgrb5o6ol9b/',
