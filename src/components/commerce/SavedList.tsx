@@ -8,7 +8,7 @@ import { useSaved } from './useSaved';
 
 interface Entry {
   item: PublicItem;
-  look: { slug: string; title: string; code: string; image: string; srcset: string };
+  look: { slug: string; title: string; code: string };
 }
 
 export default function SavedList({ entries }: { entries: Entry[] }) {
@@ -48,16 +48,17 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6" aria-live="polite">
       {saved.map(({ item, look }) => (
         <li key={item.id} className="flex flex-col">
-          <a href={u(`/looks/${look.slug}#item-${item.id}`)} className="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-petal">
-            <img
-              src={look.image}
-              srcSet={look.srcset}
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              alt=""
-              loading="lazy"
-              className="absolute h-auto max-w-none"
-              style={item.crop}
-            />
+          <a href={u(`/looks/${look.slug}#item-${item.id}`)} className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal">
+            {item.images[0] && (
+              <img
+                src={item.images[0].src}
+                srcSet={item.images[0].srcset}
+                sizes="(min-width: 1024px) 22vw, 45vw"
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover"
+              />
+            )}
           </a>
           <div className="mt-3 flex items-start justify-between gap-2">
             <div className="min-w-0">

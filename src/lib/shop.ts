@@ -1,33 +1,8 @@
 /**
- * Boutique helpers: piece thumbnails cropped from the look photo, budget
+ * Boutique helpers: budget
  * bands, colour swatches and the flat list of shoppable pieces.
  */
-import type { Colour, GarmentKind } from '@/data/fixtures';
-
-/** How far to zoom into the look photo for each kind of piece. */
-const ZOOM: Record<GarmentKind, number> = {
-  dress: 1.5,
-  outer: 2,
-  top: 2,
-  bottom: 2,
-  shoes: 3.2,
-  bag: 3,
-  accessory: 3.4,
-};
-
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
-
-/**
- * Inline style that positions the 4:5 look photo inside a 4:5 frame so the
- * hotspot sits in the middle, zoomed by garment kind, never showing an edge.
- */
-export function cropStyle(hotspot: { x: number; y: number }, kind: GarmentKind): { width: string; left: string; top: string } {
-  const z = ZOOM[kind];
-  const left = clamp(0.5 - hotspot.x * z, 1 - z, 0);
-  const top = clamp(0.5 - hotspot.y * z, 1 - z, 0);
-  return { width: pct(z), left: pct(left), top: pct(top) };
-}
+import type { Colour } from '@/data/fixtures';
 
 export interface Budget {
   slug: string;
@@ -55,6 +30,7 @@ export const COLOURS: { slug: Colour; label: string; swatch: string }[] = [
   { slug: 'blue', label: 'Blue', swatch: '#6d8fbf' },
   { slug: 'green', label: 'Green', swatch: '#8fbf8a' },
   { slug: 'pink', label: 'Pink', swatch: '#efb7c2' },
+  { slug: 'red', label: 'Burgundy & red', swatch: '#7d1f34' },
   { slug: 'brown', label: 'Brown & tan', swatch: '#a8774f' },
   { slug: 'silver', label: 'Silver', swatch: '#d4d6d9' },
   { slug: 'neutral', label: 'Nude & beige', swatch: '#e2cbb2' },

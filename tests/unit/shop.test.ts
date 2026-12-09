@@ -1,24 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { budgetOf, cropStyle } from '@/lib/shop';
+import { budgetOf, COLOURS } from '@/lib/shop';
 import { listPieces } from '@/lib/catalog';
 
-const now = new Date('2026-12-07T00:00:00Z');
-const num = (s: string) => Number.parseFloat(s);
+const now = new Date('2026-12-11T00:00:00Z');
 
-describe('piece crops', () => {
-  it('never shows past the photo edge', () => {
+describe('product photos', () => {
+  it('come from the Myntra CDN, several per piece', () => {
     for (const { item } of listPieces(now)) {
-      const { width, left, top } = item.crop;
-      const z = num(width) / 100;
-      expect(z).toBeGreaterThanOrEqual(1);
-      for (const offset of [num(left) / 100, num(top) / 100]) {
-        expect(offset).toBeLessThanOrEqual(0);
-        expect(offset).toBeGreaterThanOrEqual(1 - z - 1e-9);
-      }
+      expect(item.images.length).toBeGreaterThanOrEqual(3);
+      for (const img of item.images) expect(img.src.startsWith('https://assets.myntassets.com/')).toBe(true);
     }
   });
-  it('centres the hotspot when there is room', () => {
-    expect(cropStyle({ x: 0.5, y: 0.5 }, 'outer')).toEqual({ width: '200.00%', left: '-50.00%', top: '-50.00%' });
+  it('every piece has a known colour swatch', () => {
+    const known = new Set(COLOURS.map((c) => c.slug));
+    for (const { item } of listPieces(now)) expect(known.has(item.colour)).toBe(true);
   });
 });
 

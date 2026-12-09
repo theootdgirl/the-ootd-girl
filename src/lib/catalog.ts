@@ -5,13 +5,12 @@
  * public projection without changing these types.
  */
 import { COLLECTIONS, LOOKS, MERCHANTS, type Colour, type FixtureLook, type GarmentKind, type MatchKind } from '@/data/fixtures';
-import { cropStyle } from '@/lib/shop';
 import { validateMerchantUrl, type DataMode, type MerchantSlug } from '@/lib/affiliate/validate-url';
 import { displayablePrice } from '@/lib/money';
-import { photoSrc, photoSrcSet } from '@/lib/images';
+import { lookSrc, lookSrcSet, productSrc, productSrcSet } from '@/lib/images';
 import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
 
-export const DATA_MODE: DataMode = 'fixture';
+export const DATA_MODE: DataMode = 'live';
 
 export interface PublicItem {
   id: string;
@@ -26,8 +25,8 @@ export interface PublicItem {
   href: string | null;
   pricePaise: number | null;
   hotspot: { x: number; y: number };
-  /** Inline style that crops the look photo to this piece. */
-  crop: { width: string; left: string; top: string };
+  /** Product photos from the retailer, first one is the card image. */
+  images: { src: string; srcset: string }[];
 }
 
 export interface PublicLook {
@@ -40,12 +39,13 @@ export interface PublicLook {
   aiGenerated: boolean;
   publishedAt: string;
   image: { src: string; srcset: string; width: number; height: number; alt: string };
-  credit: { name: string; url: string };
+  /** The Instagram post this look comes from. */
+  instagram: string;
   items: PublicItem[];
 }
 
 export const IMAGE_WIDTH = 1080;
-export const IMAGE_HEIGHT = 1350;
+export const IMAGE_HEIGHT = 1440;
 
 function project(look: FixtureLook, now: Date): PublicLook {
   const items = look.items.map((item, i): PublicItem => {
@@ -63,7 +63,7 @@ function project(look: FixtureLook, now: Date): PublicLook {
       href,
       pricePaise: href ? displayablePrice(item.offer, now) : null,
       hotspot: item.hotspot,
-      crop: cropStyle(item.hotspot, item.kind),
+      images: item.images.map((p) => ({ src: productSrc(p), srcset: productSrcSet(p) })),
     };
   });
   return {
@@ -79,16 +79,13 @@ function project(look: FixtureLook, now: Date): PublicLook {
     aiGenerated: look.aiGenerated,
     publishedAt: look.publishedAt,
     image: {
-      src: photoSrc(look.photo.path, 1080),
-      srcset: photoSrcSet(look.photo.path),
+      src: lookSrc(look.photo.name, 1080),
+      srcset: lookSrcSet(look.photo.name),
       width: IMAGE_WIDTH,
       height: IMAGE_HEIGHT,
-      alt: `${look.title}: ${look.dek} Demo photograph; linked pieces are similar styles, not the exact items shown.`,
+      alt: `${look.title}: ${look.dek} Outfit post from Instagram @the.ootd.girl.`,
     },
-    credit: {
-      name: look.photo.photographer,
-      url: `https://unsplash.com/@${look.photo.profile}?utm_source=the_ootd_girl&utm_medium=referral`,
-    },
+    instagram: look.photo.permalink,
     items,
   };
 }
@@ -153,7 +150,7 @@ export function findItems(ids: readonly string[], now = new Date()) {
       .filter((i) => wanted.has(i.id))
       .map((item) => ({
         item,
-        look: { slug: look.slug, title: look.title, code: look.code, image: look.image.src, srcset: look.image.srcset },
+        look: { slug: look.slug, title: look.title, code: look.code },
       })),
   );
 }

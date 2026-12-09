@@ -76,11 +76,10 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
         </div>
         <figcaption className="mt-2 flex items-center justify-between gap-4 text-xs text-stone">
           <span>
-            Photo:{' '}
-            <a href={look.credit.url} className="underline underline-offset-2" rel="noopener" target="_blank">
-              {look.credit.name}
-            </a>{' '}
-            on Unsplash
+            <a href={look.instagram} className="underline underline-offset-2" rel="noopener" target="_blank">
+              See this post on Instagram
+            </a>
+            {look.aiGenerated && ' · AI-assisted image'}
           </span>
           <button
             type="button"
@@ -115,26 +114,44 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
                     if (el) rows.current.set(item.id, el);
                     else rows.current.delete(item.id);
                   }}
-                  className={`grid grid-cols-[88px_1fr] gap-4 rounded-2xl border p-3 outline-none transition-colors duration-500 focus-visible:border-berry sm:grid-cols-[112px_1fr] ${
+                  className={`grid grid-cols-[104px_1fr] gap-4 rounded-2xl border p-3 outline-none transition-colors duration-500 focus-visible:border-berry sm:grid-cols-[136px_1fr] ${
                     on ? 'border-berry bg-petal' : 'border-rule bg-cream'
                   }`}
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-petal">
-                    <img
-                      src={look.image.src}
-                      srcSet={look.image.srcset}
-                      sizes="240px"
-                      alt=""
-                      loading="lazy"
-                      className="absolute h-auto max-w-none"
-                      style={item.crop}
-                    />
+                  <div className="relative">
+                    <ul
+                      className="flex snap-x snap-mandatory gap-1 overflow-x-auto rounded-xl"
+                      aria-label={`${item.label} photos`}
+                      tabIndex={0}
+                    >
+                      {item.images.map((img, n) => (
+                        <li key={img.src} className="aspect-[3/4] w-full shrink-0 snap-start overflow-hidden rounded-xl bg-petal">
+                          <img
+                            src={img.src}
+                            srcSet={img.srcset}
+                            sizes="240px"
+                            alt={n === 0 ? `${item.label} by ${item.brand}` : `${item.label}, photo ${n + 1} of ${item.images.length}`}
+                            loading="lazy"
+                            decoding="async"
+                            className="size-full object-cover"
+                          />
+                        </li>
+                      ))}
+                    </ul>
                     <span
                       aria-hidden="true"
                       className="absolute top-1.5 left-1.5 flex size-6 items-center justify-center rounded-full bg-cream text-xs font-bold text-berry"
                     >
                       {item.number}
                     </span>
+                    {item.images.length > 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute right-1.5 bottom-1.5 rounded-full bg-cream/90 px-1.5 text-[0.65rem] font-semibold text-ink"
+                      >
+                        {item.images.length} photos ›
+                      </span>
+                    )}
                   </div>
                   <div className="flex min-w-0 flex-col">
                     <div className="flex items-start justify-between gap-2">
@@ -149,7 +166,9 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
                     <p className="mt-1 text-sm">
                       {item.href ? (
                         item.pricePaise !== null ? (
-                          <span className="font-semibold text-berry">Demo price {formatPaise(item.pricePaise)}</span>
+                          <span className="font-semibold text-berry">
+                            {formatPaise(item.pricePaise)} on {item.merchant.name}
+                          </span>
                         ) : (
                           <span className="text-ink-soft">Check price on {item.merchant.name}</span>
                         )

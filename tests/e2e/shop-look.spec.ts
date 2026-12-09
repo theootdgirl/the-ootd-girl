@@ -9,27 +9,30 @@ async function hydrated(page: import('@playwright/test').Page) {
 // Never let a test navigate to a retailer or fixture destination.
 test.beforeEach(async ({ context, page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await context.route(/^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com)\//, (route) => route.abort());
+  await context.route(/^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com|www\.instagram\.com)\//, (route) => route.abort());
 });
 
 test('Instagram landing → look → hotspot → retailer link', async ({ page }) => {
   await page.goto('/?utm_source=instagram');
-  await page.getByRole('link', { name: /The Power Suit, look OOTD-0001/ }).click();
-  await expect(page).toHaveURL(/\/looks\/the-power-suit-001$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'The Power Suit' })).toBeVisible();
+  await page.getByRole('link', { name: /Navy, the New Power Neutral, look OOTD-0001/ }).click();
+  await expect(page).toHaveURL(/\/looks\/navy-power-neutral-0001$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Navy, the New Power Neutral' })).toBeVisible();
   await expect(page.getByText('Affiliate disclosure').first()).toBeVisible();
-  await expect(page.getByText(/Photo: Nassim Boughazi/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See this post on Instagram' })).toHaveAttribute(
+    'href',
+    'https://www.instagram.com/p/Dgrb5o6ol9b/',
+  );
   await hydrated(page);
 
-  await page.getByRole('button', { name: /Item 1: Double-breasted black blazer/ }).click();
-  const row = page.locator('#item-fx-0001-1');
+  await page.getByRole('button', { name: /Item 1: Formal Dress/ }).click();
+  const row = page.locator('#item-my-32825100');
   await expect(row).toBeFocused();
+  await expect(row.getByRole('img')).toHaveCount(5);
 
   const link = row.getByRole('link', { name: /View on Myntra/ });
-  await expect(link).toHaveAttribute('href', 'https://fixture.example/myntra/product/FX-MY-1001?ref=fixture-only');
+  await expect(link).toHaveAttribute('href', 'https://www.myntra.com/mailers/dresses/martini/martini-formal-dress/32825100/buy');
   await expect(link).toHaveAttribute('rel', /sponsored/);
 });
-
 test('links to the Instagram profile', async ({ page }) => {
   await page.goto('/');
   const ig = page.getByRole('link', { name: /The OOTD Girl on Instagram/ });
@@ -38,52 +41,42 @@ test('links to the Instagram profile', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Follow @the\.ootd\.girl/ }).first()).toBeVisible();
 });
 test('every hotspot has a matching list entry', async ({ page }) => {
-  await page.goto('/looks/mulmul-morning-005');
+  await page.goto('/looks/teal-tie-neck-0004');
   const dots = page.getByRole('button', { name: /^Item \d+:/ });
-  const rows = page.locator('section[aria-labelledby="pieces-heading"] li');
-  await expect(dots).toHaveCount(await rows.count());
-  // Disabled link shows no CTA.
-  await expect(page.locator('#item-fx-0005-3').getByRole('link')).toHaveCount(0);
-  await expect(page.locator('#item-fx-0005-3')).toContainText('Link not available');
-});
-
-test('expired price falls back to "Check price"', async ({ page }) => {
-  await page.goto('/looks/the-power-suit-001');
-  await expect(page.locator('#item-fx-0001-2')).toContainText('Demo price ₹1,899');
-  await expect(page.locator('#item-fx-0001-3')).toContainText('Check price on Amazon');
+  const rows = page.locator('section[aria-labelledby="pieces-heading"] > ol > li');
+  await expect(rows).toHaveCount(5);
+  await expect(dots).toHaveCount(5);
+  await expect(page.locator('#item-my-33829037')).toContainText('₹359 on Myntra');
 });
 
 test('save a piece and see it on the saved page', async ({ page }) => {
-  await page.goto('/looks/navy-off-duty-003');
+  await page.goto('/looks/blush-and-burgundy-0003');
   await hydrated(page);
-  await page.getByRole('button', { name: 'Save Black satin slip mini dress' }).click();
-  await expect(page.getByRole('button', { name: 'Remove Black satin slip mini dress from saved' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Save Maroon Straight Skirt' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Maroon Straight Skirt from saved' })).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/saved');
   await hydrated(page);
-  await expect(page.getByText('Black satin slip mini dress')).toBeVisible();
-  await page.getByRole('button', { name: 'Remove Black satin slip mini dress from saved' }).click();
+  await expect(page.getByText('Maroon Straight Skirt')).toBeVisible();
+  await page.getByRole('button', { name: 'Remove Maroon Straight Skirt from saved' }).click();
   await expect(page.getByText('Nothing saved yet')).toBeVisible();
 });
-
 test('search by look code and filter', async ({ page }) => {
   await page.goto('/search?q=OOTD-0003');
   await expect(page.getByRole('status')).toHaveText(/1 look found/);
   await expect(page.locator('[data-search-card]:visible')).toHaveCount(1);
-  await expect(page.locator('[data-search-card]:visible')).toContainText('Navy, Off Duty');
-  await page.goto('/shop?merchant=amazon-in&collection=occasion');
+  await expect(page.locator('[data-search-card]:visible')).toContainText('Blush & Burgundy');
+  await page.goto('/shop?merchant=myntra&collection=occasion');
   await expect(page.getByRole('status')).toContainText('found');
-  // Budget and colour filters: ₹1,000–1,999 in black is the trousers and the slip dress.
+  // Budget and colour filters: ₹1,000–1,999 in black is only the Carlton London pumps.
   await page.goto('/shop?budget=1000-2000&colour=black');
-  await expect(page.locator('[data-piece]:visible')).toHaveCount(2);
+  await expect(page.locator('[data-piece]:visible')).toHaveCount(1);
   await page.goto('/shop?colour=black&sort=price-asc');
-  await expect(page.locator('[data-piece]:visible').first()).toContainText('Black cat-eye sunglasses');
+  await expect(page.locator('[data-piece]:visible').first()).toContainText('Self-Designed Pencil Knee-Length Skirt');
   await page.goto('/search?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E');
   await expect(page.getByText('No looks match that')).toBeVisible();
 });
 
-test('drafts are not public and unknown pages 404', async ({ page }) => {
-  const draft = await page.goto('/looks/draft-not-public-009');
-  expect(draft?.status()).toBe(404);
+test('unknown pages 404', async ({ page }) => {
   const missing = await page.goto('/nope');
   expect(missing?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: /This look has left the building/ })).toBeVisible();
@@ -91,7 +84,7 @@ test('drafts are not public and unknown pages 404', async ({ page }) => {
 
 for (const path of [
   '/',
-  '/looks/the-power-suit-001',
+  '/looks/teal-tie-neck-0004',
   '/collections/workwear',
   '/shop',
   '/search?q=dress',

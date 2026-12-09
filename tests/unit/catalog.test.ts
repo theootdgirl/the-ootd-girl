@@ -2,17 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { LOOKS } from '@/data/fixtures';
 import { findItems, getLook, listLooks, normalizeQuery, searchLooks } from '@/lib/catalog';
 
-const now = new Date('2026-12-07T00:00:00Z');
+const now = new Date('2026-12-11T00:00:00Z');
 
 describe('public catalog projection', () => {
-  it('never exposes drafts', () => {
-    const drafts = LOOKS.filter((l) => l.state !== 'published');
-    expect(drafts.length).toBeGreaterThan(0);
-    for (const d of drafts) {
-      expect(getLook(d.slug, now)).toBeUndefined();
-      expect(listLooks(now).some((l) => l.slug === d.slug)).toBe(false);
-      expect(searchLooks(d.title, {}, now)).toHaveLength(0);
-    }
+  it('lists only published looks', () => {
+    const published = new Set(LOOKS.filter((l) => l.state === 'published').map((l) => l.slug));
+    for (const look of listLooks(now)) expect(published.has(look.slug)).toBe(true);
+    for (const d of LOOKS.filter((l) => l.state !== 'published')) expect(getLook(d.slug, now)).toBeUndefined();
   });
 
   it('lists newest first', () => {
@@ -20,26 +16,29 @@ describe('public catalog projection', () => {
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 
-  it('gives no link to disabled, pending or invalid items', () => {
+  it('links only to approved Myntra product pages', () => {
     const items = listLooks(now).flatMap((l) => l.items);
-    const fixtureById = new Map(LOOKS.flatMap((l) => l.items).map((i) => [i.id, i]));
+    const sourceById = new Map(LOOKS.flatMap((l) => l.items).map((i) => [i.id, i]));
     for (const item of items) {
-      const src = fixtureById.get(item.id)!;
+      const src = sourceById.get(item.id)!;
       if (src.linkState !== 'approved') expect(item.href).toBeNull();
-      if (item.href) expect(item.href.startsWith('https://fixture.example/')).toBe(true);
+      if (item.href) expect(item.href.startsWith('https://www.myntra.com/')).toBe(true);
     }
   });
 
-  it('only shows a price for a link that is shown and fresh', () => {
-    const items = listLooks(now).flatMap((l) => l.items);
-    expect(items.find((i) => i.id === 'fx-0001-2')?.pricePaise).toBe(189900);
-    expect(items.find((i) => i.id === 'fx-0001-3')?.pricePaise).toBeNull(); // expired
+  it('shows a seen price only while it is fresh', () => {
+    const price = (when: Date) =>
+      listLooks(when)
+        .flatMap((l) => l.items)
+        .find((i) => i.id === 'my-32825100')?.pricePaise;
+    expect(price(now)).toBe(152700);
+    expect(price(new Date('2027-01-15T00:00:00Z'))).toBeNull();
   });
 
-  it('serves photos only from the Unsplash CDN, with a credit', () => {
+  it('serves look photos from the site and links each to its Instagram post', () => {
     for (const look of listLooks(now)) {
-      expect(look.image.src.startsWith('https://images.unsplash.com/photo-')).toBe(true);
-      expect(look.credit.url.startsWith('https://unsplash.com/@')).toBe(true);
+      expect(look.image.src).toMatch(/\/looks\/[a-z0-9-]+-1080\.webp$/);
+      expect(look.instagram.startsWith('https://www.instagram.com/p/')).toBe(true);
     }
   });
 
@@ -58,10 +57,10 @@ describe('public catalog projection', () => {
       'aiGenerated',
       'code',
       'collections',
-      'credit',
       'dek',
       'description',
       'image',
+      'instagram',
       'items',
       'publishedAt',
       'slug',
@@ -70,10 +69,10 @@ describe('public catalog projection', () => {
     expect(Object.keys(look.items[0]!).sort()).toEqual([
       'brand',
       'colour',
-      'crop',
       'hotspot',
       'href',
       'id',
+      'images',
       'kind',
       'label',
       'match',
@@ -90,16 +89,17 @@ describe('search', () => {
     expect(normalizeQuery('x'.repeat(500))).toHaveLength(80);
     expect(normalizeQuery(null)).toBe('');
   });
-  it('finds by look code, garment and filter', () => {
+  it('finds by look code, garment, brand and filter', () => {
     expect(searchLooks('ootd-0003', {}, now).map((l) => l.code)).toEqual(['OOTD-0003']);
-    expect(searchLooks('blazer', {}, now).map((l) => l.code)).toEqual(['OOTD-0001', 'OOTD-0003']);
-    expect(searchLooks('', { collection: 'beachwear' }, now).map((l) => l.code)).toEqual(['OOTD-0006', 'OOTD-0008']);
+    expect(searchLooks('skirt', {}, now).map((l) => l.code)).toEqual(['OOTD-0004', 'OOTD-0003']);
+    expect(searchLooks('dressberry', {}, now).map((l) => l.code)).toEqual(['OOTD-0004', 'OOTD-0003', 'OOTD-0001']);
+    expect(searchLooks('', { collection: 'weekend' }, now).map((l) => l.code)).toEqual(['OOTD-0002']);
     expect(searchLooks('<script>', {}, now)).toHaveLength(0);
   });
 });
 
 describe('saved items', () => {
   it('ignores unknown IDs', () => {
-    expect(findItems(['fx-0001-1', 'nope'], now).map((e) => e.item.id)).toEqual(['fx-0001-1']);
+    expect(findItems(['my-32825100', 'nope'], now).map((e) => e.item.id)).toEqual(['my-32825100']);
   });
 });

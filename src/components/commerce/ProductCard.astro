@@ -26,19 +26,31 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
   data-price={item.pricePaise ?? ''}
   data-order={order}
 >
-  <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-petal">
-    <img
-      src={look.image.src}
-      srcset={look.image.srcset}
-      sizes="(min-width: 1024px) 40vw, 90vw"
-      width={look.image.width}
-      height={look.image.height}
-      alt={`${item.label}, as seen in ${look.title}`}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      class="absolute h-auto max-w-none transition-transform duration-700 group-hover:scale-[1.04]"
-      style={item.crop}
-    />
+  <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal">
+    {item.images[0] && (
+      <img
+        src={item.images[0].src}
+        srcset={item.images[0].srcset}
+        sizes="(min-width: 1024px) 22vw, 45vw"
+        width="540"
+        height="720"
+        alt={`${item.label} by ${item.brand}, as seen in ${look.title}`}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        class="absolute inset-0 size-full object-cover transition-opacity duration-500"
+      />
+    )}
+    {item.images[1] && (
+      <img
+        src={item.images[1].src}
+        srcset={item.images[1].srcset}
+        sizes="(min-width: 1024px) 22vw, 45vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      />
+    )}
     <span class="absolute bottom-2 left-2 rounded-full bg-cream/90 px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
       Seen in N°{look.code.replace('OOTD-', '')}
     </span>
