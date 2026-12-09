@@ -16,3 +16,7 @@ coverage/
 .DS_Store
 Thumbs.db
 dist-pages/
+
+# Instagram feed, fetched at build time (ADR 0007)
+src/data/instagram.generated.json
+public/instagram/

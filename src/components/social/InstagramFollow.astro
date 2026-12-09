@@ -1,33 +1,83 @@
 ---
-/** "Follow on Instagram" band: badge, handle and a button to the profile. */
+/**
+ * "Follow on Instagram" band: badge, handle and a button to the profile, plus
+ * the latest posts when the build fetched them. A post whose caption names a
+ * look code links to that look so it can be shopped.
+ */
 import { u } from '@/lib/paths';
 import { INSTAGRAM } from '@/lib/social';
+import { listLooks } from '@/lib/catalog';
+import { listInstagramPosts, lookForCaption } from '@/lib/instagram';
 import InstagramIcon from './InstagramIcon.astro';
+
+const looks = listLooks();
+const posts = listInstagramPosts().slice(0, 6);
+const alt = (caption: string) => {
+  const first = caption.split('\n')[0]?.trim() ?? '';
+  return first ? `Instagram post: ${first.slice(0, 120)}` : 'Instagram post';
+};
 ---
 
 <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="follow">
-  <div class="flex flex-col items-center gap-5 rounded-3xl bg-blush px-6 py-10 text-center md:flex-row md:gap-8 md:px-10 md:text-left">
-    <img
-      src={u('/brand/badge-192.webp')}
-      alt=""
-      width="112"
-      height="112"
-      loading="lazy"
-      class="size-24 rounded-full bg-transparent md:size-28"
-    />
-    <div class="flex-1">
-      <h2 id="follow" class="text-3xl md:text-4xl">
-        New looks every day on Instagram
-      </h2>
-      <p class="mt-2 text-ink-soft">
-        Follow <span class="font-semibold text-berry">@{INSTAGRAM.handle}</span> for daily outfits. Every look we post has its pieces here,
-        ready to shop.
-      </p>
+  <div class="rounded-3xl bg-blush px-6 py-10 md:px-10">
+    <div class="flex flex-col items-center gap-5 text-center md:flex-row md:gap-8 md:text-left">
+      <img
+        src={u('/brand/badge-192.webp')}
+        alt=""
+        width="112"
+        height="112"
+        loading="lazy"
+        class="size-24 rounded-full bg-transparent md:size-28"
+      />
+      <div class="flex-1">
+        <h2 id="follow" class="text-3xl md:text-4xl">
+          New looks every day on Instagram
+        </h2>
+        <p class="mt-2 text-ink-soft">
+          Follow <span class="font-semibold text-berry">@{INSTAGRAM.handle}</span> for daily outfits. Every look we post has its pieces
+          here, ready to shop.
+        </p>
+      </div>
+      <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="cta shrink-0">
+        <InstagramIcon class="size-5" />
+        Follow @{INSTAGRAM.handle}
+        <span class="sr-only">(opens Instagram in a new tab)</span>
+      </a>
     </div>
-    <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="cta shrink-0">
-      <InstagramIcon class="size-5" />
-      Follow @{INSTAGRAM.handle}
-      <span class="sr-only">(opens Instagram in a new tab)</span>
-    </a>
+
+    {posts.length > 0 && (
+      <ul class="mt-8 grid grid-cols-3 gap-1 md:grid-cols-6 md:gap-2" aria-label="Latest Instagram posts">
+        {posts.map((post) => {
+          const look = lookForCaption(post.caption, looks);
+          return (
+            <li>
+              {look ? (
+                <a href={u(`/looks/${look.slug}`)} class="group relative block aspect-square overflow-hidden rounded-lg bg-petal">
+                  <img src={u(post.image)} alt={alt(post.caption)} loading="lazy" decoding="async" class="size-full object-cover" />
+                  <span class="absolute inset-x-1 bottom-1 rounded-full bg-cream/90 px-2 py-0.5 text-center text-[0.7rem] font-semibold text-berry">
+                    Shop {look.code}
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={post.permalink}
+                  target="_blank"
+                  rel="noopener"
+                  class="relative block aspect-square overflow-hidden rounded-lg bg-petal"
+                >
+                  <img
+                    src={u(post.image)}
+                    alt={`${alt(post.caption)} (opens Instagram)`}
+                    loading="lazy"
+                    decoding="async"
+                    class="size-full object-cover"
+                  />
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )}
   </div>
 </section>
