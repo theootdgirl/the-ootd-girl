@@ -17,7 +17,7 @@ Every image shown on the site is listed here with its source and licence. The de
 
 Brand badge: `public/brand/badge-*.webp` and `public/apple-touch-icon.png` are made from the owner's own Instagram logo (supplied by Robin on 2026-12-07) with `scripts/brand/make-badge.cjs`.
 
-Fonts: Bodoni Moda, Archivo and Great Vibes, SIL Open Font License 1.1, self-hosted via Fontsource (see `docs/dependency-register.md`).
+Fonts: Fraunces, Archivo and Great Vibes, SIL Open Font License 1.1, self-hosted via Fontsource (see `docs/dependency-register.md`).
 
 ## Real looks (2026-12-10, ADR 0008)
 

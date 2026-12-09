@@ -26,11 +26,11 @@ Contrast (lowest across all pastel backgrounds): ink 12.2:1, ink-soft 6.5:1, sto
 
 ## Logo
 
-`Logo.astro`: Great Vibes script "The" and "Girl" with a heart, Bodoni Moda 800 "OOTD" in berry. The stacked variant adds the gold heart hanger, swash and blush brushstroke. The header pairs the inline wordmark with the owner's round badge; the footer uses the reversed stacked lockup.
+`Logo.astro`: Great Vibes script "The" and "Girl" with a heart, Fraunces 800 "OOTD" in berry. The stacked variant adds the gold heart hanger, swash and blush brushstroke. The header pairs the inline wordmark with the owner's round badge; the footer uses the reversed stacked lockup.
 
 ## Type
 
-- **Display:** Bodoni Moda Variable (optical sizes, with italic). Headlines are very large and tight; the italic carries emphasis ("The _archive_", "The _credits_").
+- **Display:** Fraunces Variable at weight 500 (optical sizes, with italic). Replaced Bodoni Moda on 2026-12-10 because its hairline strokes were hard to read. Headlines are large; the italic carries emphasis ("The _archive_", "The _credits_").
 - **Script (logo only):** Great Vibes.
 - **UI and body:** Archivo Variable. The `.kicker` class uses its condensed width (72%), uppercase and wide tracking for labels, meta lines and navigation.
 - Both are self-hosted (Fontsource, OFL).
