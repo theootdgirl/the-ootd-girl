@@ -1,6 +1,8 @@
 ---
 import { stripBase, u } from '@/lib/paths';
 import Logo from './Logo.astro';
+import InstagramIcon from '@/components/social/InstagramIcon.astro';
+import { INSTAGRAM } from '@/lib/social';
 
 const path = stripBase(Astro.url.pathname);
 const links = [
@@ -39,6 +41,17 @@ const icon = 'size-5';
     </nav>
     <nav aria-label="Tools" class="ml-auto">
       <ul class="flex items-center gap-1">
+        <li>
+          <a
+            href={INSTAGRAM.url}
+            target="_blank"
+            rel="noopener me"
+            aria-label={`The OOTD Girl on Instagram, @${INSTAGRAM.handle} (opens in a new tab)`}
+            class="inline-flex size-11 items-center justify-center rounded-full text-ink-soft hover:bg-blush hover:text-berry"
+          >
+            <InstagramIcon />
+          </a>
+        </li>
         <li>
           <a
             href={u('/search')}

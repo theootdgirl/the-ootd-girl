@@ -1,0 +1,33 @@
+---
+/** "Follow on Instagram" band: badge, handle and a button to the profile. */
+import { u } from '@/lib/paths';
+import { INSTAGRAM } from '@/lib/social';
+import InstagramIcon from './InstagramIcon.astro';
+---
+
+<section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="follow">
+  <div class="flex flex-col items-center gap-5 rounded-3xl bg-blush px-6 py-10 text-center md:flex-row md:gap-8 md:px-10 md:text-left">
+    <img
+      src={u('/brand/badge-192.webp')}
+      alt=""
+      width="112"
+      height="112"
+      loading="lazy"
+      class="size-24 rounded-full bg-transparent md:size-28"
+    />
+    <div class="flex-1">
+      <h2 id="follow" class="text-3xl md:text-4xl">
+        New looks every day on Instagram
+      </h2>
+      <p class="mt-2 text-ink-soft">
+        Follow <span class="font-semibold text-berry">@{INSTAGRAM.handle}</span> for daily outfits. Every look we post has its pieces here,
+        ready to shop.
+      </p>
+    </div>
+    <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="cta shrink-0">
+      <InstagramIcon class="size-5" />
+      Follow @{INSTAGRAM.handle}
+      <span class="sr-only">(opens Instagram in a new tab)</span>
+    </a>
+  </div>
+</section>

@@ -1,6 +1,7 @@
 ---
 import { u } from '@/lib/paths';
 import Legal from '@/layouts/Legal.astro';
+import { INSTAGRAM } from '@/lib/social';
 export const prerender = true;
 ---
 
@@ -13,5 +14,12 @@ export const prerender = true;
   <p>
     We label every piece as the exact item or a similar style, and we label AI styling visualisations clearly. Some links earn us a
     commission, which keeps the edits coming. Read our <a href={u('/affiliate-disclosure')}>affiliate disclosure</a> to see how that works.
+  </p>
+  <p>
+    Follow us on Instagram at{' '}
+    <a href={INSTAGRAM.url} rel="noopener me" target="_blank">
+      @{INSTAGRAM.handle}
+    </a>{' '}
+    for a new look every day.
   </p>
 </Legal>

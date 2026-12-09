@@ -2,6 +2,8 @@
 import { u } from '@/lib/paths';
 import { listCollections } from '@/lib/catalog';
 import Logo from './Logo.astro';
+import InstagramIcon from '@/components/social/InstagramIcon.astro';
+import { INSTAGRAM } from '@/lib/social';
 const collections = listCollections();
 ---
 
@@ -24,6 +26,16 @@ const collections = listCollections();
         <br />
         Shop the pieces you love.
       </p>
+      <a
+        href={INSTAGRAM.url}
+        target="_blank"
+        rel="noopener me"
+        class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-berry hover:bg-blush"
+      >
+        <InstagramIcon />
+        Follow @{INSTAGRAM.handle} on Instagram
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
       <p class="mt-6 max-w-md text-sm leading-relaxed text-cream/70">
         Some links here are affiliate links: buy through them and we may earn a commission, at no extra cost to you. The retailer handles
         price, stock, delivery and returns.{' '}

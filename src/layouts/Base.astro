@@ -5,6 +5,7 @@ import Header from '@/components/editorial/Header.astro';
 import Footer from '@/components/editorial/Footer.astro';
 import BottomNav from '@/components/editorial/BottomNav.astro';
 import { DATA_MODE } from '@/lib/catalog';
+import { INSTAGRAM } from '@/lib/social';
 
 interface Props {
   title: string;
@@ -37,6 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {(noindex || DATA_MODE === 'fixture') && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="me" href={INSTAGRAM.url} />
     <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   </head>
   <body class="flex min-h-dvh flex-col pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">

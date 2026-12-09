@@ -30,6 +30,13 @@ test('Instagram landing → look → hotspot → retailer link', async ({ page }
   await expect(link).toHaveAttribute('rel', /sponsored/);
 });
 
+test('links to the Instagram profile', async ({ page }) => {
+  await page.goto('/');
+  const ig = page.getByRole('link', { name: /The OOTD Girl on Instagram/ });
+  await expect(ig).toHaveAttribute('href', 'https://www.instagram.com/the.ootd.girl/');
+  await expect(ig).toHaveAttribute('rel', /noopener/);
+  await expect(page.getByRole('link', { name: /Follow @the\.ootd\.girl/ }).first()).toBeVisible();
+});
 test('every hotspot has a matching list entry', async ({ page }) => {
   await page.goto('/looks/mulmul-morning-005');
   const dots = page.getByRole('button', { name: /^Item \d+:/ });

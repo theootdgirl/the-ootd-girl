@@ -7,6 +7,8 @@ import ShopTheLook from '@/components/commerce/ShopTheLook';
 import ShareButton from '@/components/commerce/ShareButton';
 import { formatIstDate, getLook, listLooks } from '@/lib/catalog';
 import { tint } from '@/lib/tints';
+import InstagramIcon from '@/components/social/InstagramIcon.astro';
+import { INSTAGRAM } from '@/lib/social';
 
 export const prerender = true;
 
@@ -62,6 +64,10 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
           <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
             <DisclosureNote ai={look.aiGenerated} class="max-w-md" />
             <ShareButton client:visible title={`${look.title} (${look.code})`} />
+            <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="chip text-berry">
+              <InstagramIcon class="size-4" />@{INSTAGRAM.handle}
+              <span class="sr-only">on Instagram (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </ShopTheLook>

@@ -6,6 +6,8 @@ import ProductCard from '@/components/commerce/ProductCard.astro';
 import { listCollections, listLooks, listPieces, MAX_QUERY_LENGTH } from '@/lib/catalog';
 import { BUDGETS } from '@/lib/shop';
 import { tint } from '@/lib/tints';
+import InstagramFollow from '@/components/social/InstagramFollow.astro';
+import { INSTAGRAM } from '@/lib/social';
 
 export const prerender = true;
 
@@ -72,7 +74,9 @@ const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.l
       <h2 id="feed" class="text-3xl md:text-4xl">
         Latest looks
       </h2>
-      <p class="text-sm text-stone">Tap a look to shop it</p>
+      <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="text-sm font-medium text-berry hover:underline">
+        @{INSTAGRAM.handle} on Instagram ↗
+      </a>
     </div>
     <div class="mt-4 grid grid-cols-3 gap-1 md:gap-3">
       {looks.map((look, i) => (
@@ -80,6 +84,8 @@ const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.l
       ))}
     </div>
   </section>
+
+  <InstagramFollow />
 
   <!-- Shop preview -->
   <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="pieces">
