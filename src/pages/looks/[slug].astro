@@ -83,7 +83,7 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
         See all
       </a>
     </div>
-    <div class="mt-5 grid grid-cols-3 gap-1 md:gap-3">
+    <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
       {more.slice(0, 6).map((l) => (
         <FeedTile look={l} />
       ))}

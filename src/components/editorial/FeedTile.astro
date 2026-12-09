@@ -9,13 +9,13 @@ interface Props {
   eager?: boolean;
   sizes?: string;
 }
-const { look, eager = false, sizes = '(min-width: 1024px) 400px, 33vw' } = Astro.props;
+const { look, eager = false, sizes = '(min-width: 1024px) 320px, 50vw' } = Astro.props;
 const n = look.code.replace('OOTD-', '');
 ---
 
 <a
   href={u(`/looks/${look.slug}`)}
-  class="group relative block aspect-[3/4] overflow-hidden bg-petal"
+  class="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal"
   aria-label={`${look.title}, look ${look.code}, ${look.items.length} pieces`}
 >
   <img

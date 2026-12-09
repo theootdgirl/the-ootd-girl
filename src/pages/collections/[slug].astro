@@ -43,7 +43,7 @@ const pieces = collection.looks.flatMap((look) => look.items.map((item) => ({ it
       {collection.looks.length} {collection.looks.length === 1 ? 'look' : 'looks'}
     </h2>
     {collection.looks.length > 0 ? (
-      <div class="mt-4 grid grid-cols-3 gap-1 md:gap-3">
+      <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {collection.looks.map((look, i) => (
           <FeedTile look={look} eager={i < 3} />
         ))}

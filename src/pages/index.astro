@@ -78,7 +78,7 @@ const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.l
         @{INSTAGRAM.handle} on Instagram ↗
       </a>
     </div>
-    <div class="mt-4 grid grid-cols-3 gap-1 md:gap-3">
+    <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {looks.map((look, i) => (
         <FeedTile look={look} eager={i < 3} />
       ))}
