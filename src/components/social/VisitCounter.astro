@@ -1,0 +1,21 @@
+---
+/**
+ * Public visit counter (ADR 0010). hits.sh counts each load of this image:
+ * no account, no cookies, no script. Only rendered in production builds so
+ * local development and tests never add visits.
+ */
+const SRC =
+  'https://hits.sh/theootdgirl.github.io/the-ootd-girl.svg?view=total&style=flat-square&label=visits&color=f3d9d7&labelColor=2d1b22';
+---
+
+{import.meta.env.PROD && (
+  <img
+    src={SRC}
+    alt="Total visits to The OOTD Girl"
+    height="20"
+    loading="eager"
+    decoding="async"
+    referrerpolicy="no-referrer"
+    class="h-5 w-auto bg-transparent"
+  />
+)}

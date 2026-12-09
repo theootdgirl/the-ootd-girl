@@ -4,7 +4,7 @@ import Legal from '@/layouts/Legal.astro';
 export const prerender = true;
 ---
 
-<Legal title="Privacy" description="What data The OOTD Girl collects and why." updated="7 Dec 2026">
+<Legal title="Privacy" description="What data The OOTD Girl collects and why." updated="10 Dec 2026">
   <p>
     This is a draft that describes how the site currently behaves. It will be reviewed against India's Digital Personal Data Protection
     rules before launch.
@@ -20,7 +20,14 @@ export const prerender = true;
       browser data removes them.
     </li>
     <li>
-      <strong>No advertising trackers</strong> or third-party pixels are used.
+      <strong>No advertising trackers</strong> are used.
+    </li>
+    <li>
+      <strong>Visit counter.</strong> The counter in the footer is an image from hits.sh. Loading it counts one visit. It sets no cookies
+      and runs no script, but like any image from another site, hits.sh receives your IP address and browser details when it loads.
+    </li>
+    <li>
+      <strong>Product photos</strong> load directly from Myntra's image servers, which likewise receive your IP address and browser details.
     </li>
   </ul>
 
