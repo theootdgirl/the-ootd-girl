@@ -7,11 +7,11 @@ interface Props {
 const { ai = false, class: className } = Astro.props;
 ---
 
-<p class:list={['rounded-xl bg-petal px-3 py-2 text-[0.8rem] leading-relaxed text-ink-soft', className]} role="note">
+<p class:list={['rounded-xl bg-gulabi px-3 py-2 text-[0.8rem] leading-relaxed text-ink-soft', className]} role="note">
   <span class="font-semibold text-ink">Affiliate disclosure:</span> We may earn a commission from qualifying purchases made through retailer
   links.
   {ai && <> This image is an AI styling visualisation, not a photo of a real person wearing these exact items.</>}{' '}
-  <a href={u('/affiliate-disclosure')} class="text-berry underline underline-offset-2">
+  <a href={u('/affiliate-disclosure')} class="text-neel underline underline-offset-2">
     Learn more
   </a>
 </p>

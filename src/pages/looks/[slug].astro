@@ -7,7 +7,6 @@ import { SHOW_AFFILIATE_NOTICES } from '@/lib/site';
 import ShopTheLook from '@/components/commerce/ShopTheLook';
 import ShareButton from '@/components/commerce/ShareButton';
 import { formatIstDate, getLook, listLooks } from '@/lib/catalog';
-import { tint } from '@/lib/tints';
 import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
 
@@ -23,18 +22,18 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
 ---
 
 <Base title={`${look.title} (${look.code})`} description={look.description} image={look.image.src}>
-  <div class="mx-auto max-w-[1280px] px-4 pt-5 md:px-8 md:pt-8">
-    <nav aria-label="Breadcrumb" class="text-sm text-stone">
+  <div class="mx-auto max-w-[1296px] px-4 pt-5 md:px-6 md:pt-10">
+    <nav aria-label="Breadcrumb" class="text-[0.9rem] text-stone">
       <ol class="flex flex-wrap gap-1.5">
         <li>
-          <a href={u('/')} class="hover:text-berry">
+          <a href={u('/')} class="hover:text-ink hover:underline">
             Looks
           </a>{' '}
           /
         </li>
         {look.collections[0] && (
           <li>
-            <a href={u(`/collections/${look.collections[0].slug}`)} class="hover:text-berry">
+            <a href={u(`/collections/${look.collections[0].slug}`)} class="hover:text-ink hover:underline">
               {look.collections[0].title}
             </a>{' '}
             /
@@ -49,23 +48,30 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
     <div class="mt-5">
       <ShopTheLook client:load look={look}>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class:list={['rounded-full px-3 py-1 text-xs font-semibold', tint(look.collections[0]?.slug).bg]}>{look.code}</span>
-            {look.collections.map((c) => (
-              <a href={u(`/collections/${c.slug}`)} class="chip min-h-8 px-3 text-xs">
-                {c.title}
-              </a>
-            ))}
-            <span class="text-xs text-stone">{formatIstDate(look.publishedAt)}</span>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="stamp tabular" style="--tilt:-3deg;--stamp-ground:var(--color-cloth)">
+              {look.code}
+            </span>
+            <span class="text-[0.9rem] text-stone">
+              {formatIstDate(look.publishedAt)}
+              {look.collections.map((c) => (
+                <Fragment>
+                  {' · '}
+                  <a href={u(`/collections/${c.slug}`)} class="link font-medium">
+                    {c.title}
+                  </a>
+                </Fragment>
+              ))}
+            </span>
           </div>
-          <h1 class="mt-3 text-4xl leading-tight md:text-5xl">{look.title}</h1>
-          <p class="mt-2 text-lg text-ink-soft">
+          <h1 class="mt-4 text-4xl md:text-[3.25rem]">{look.title}</h1>
+          <p class="mt-3 max-w-[60ch] text-lg text-ink-soft">
             {look.dek} {look.description}
           </p>
           <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
             {SHOW_AFFILIATE_NOTICES && <DisclosureNote ai={look.aiGenerated} class="max-w-md" />}
             <ShareButton client:visible title={`${look.title} (${look.code})`} />
-            <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="chip text-berry">
+            <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="chip text-madder">
               <InstagramIcon class="size-4" />@{INSTAGRAM.handle}
               <span class="sr-only">on Instagram (opens in a new tab)</span>
             </a>
@@ -75,18 +81,19 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
     </div>
   </div>
 
-  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="more">
+  <div class="bel mt-16 md:mt-24" aria-hidden="true"></div>
+  <section class="mx-auto mt-10 max-w-[1296px] px-4 md:mt-14 md:px-6" aria-labelledby="more">
     <div class="flex items-baseline justify-between gap-4">
       <h2 id="more" class="text-3xl">
         More looks
       </h2>
-      <a href={u('/')} class="text-sm font-medium text-berry hover:underline">
-        See all
+      <a href={u('/')} class="link text-[0.95rem]">
+        See all looks
       </a>
     </div>
-    <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-      {more.slice(0, 6).map((l) => (
-        <FeedTile look={l} />
+    <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-6">
+      {more.slice(0, 4).map((l, i) => (
+        <FeedTile look={l} index={i} />
       ))}
     </div>
   </section>

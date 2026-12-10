@@ -1,5 +1,5 @@
 import { u } from '@/lib/paths';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { PublicItem } from '@/lib/catalog';
 import { formatPaise } from '@/lib/money';
 import { storageAvailable } from '@/lib/saved';
@@ -23,7 +23,7 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
   if (!ready) return <p className="text-sm text-stone">Loading your saved pieces…</p>;
   if (!available)
     return (
-      <p className="rounded-2xl bg-petal p-6 text-ink-soft">
+      <p className="rounded-md bg-mulmul p-6 text-ink-soft">
         Saving isn't available in this browser (private mode or storage is blocked). Your looks are still a tap away on the home page.
       </p>
     );
@@ -33,13 +33,13 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
 
   if (saved.length === 0)
     return (
-      <div className="rounded-2xl bg-blush px-6 py-14 text-center">
+      <div className="swatch-cloth px-6 py-14 text-center">
         <p className="font-display text-3xl">Nothing saved yet</p>
         <p className="mx-auto mt-2 max-w-sm text-ink-soft">
           Tap the heart on any piece to keep it here. Saved pieces stay on this device only.
         </p>
         <a href={u('/shop')} className="cta mt-6">
-          Start shopping <span aria-hidden="true">→</span>
+          Start shopping
         </a>
       </div>
     );
@@ -48,7 +48,10 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
     <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6" aria-live="polite">
       {saved.map(({ item, look }) => (
         <li key={item.id} className="flex flex-col">
-          <a href={u(`/looks/${look.slug}#item-${item.id}`)} className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal">
+          <a
+            href={u(`/looks/${look.slug}#item-${item.id}`)}
+            className="relative block aspect-[3/4] overflow-hidden rounded-[3px] bg-gulabi"
+          >
             {item.images[0] && (
               <img
                 src={item.images[0].src}
@@ -69,7 +72,13 @@ export default function SavedList({ entries }: { entries: Entry[] }) {
             </div>
             <SaveButton id={item.id} label={item.label} compact />
           </div>
-          {item.pricePaise !== null && <p className="mt-1 text-sm font-semibold text-berry">{formatPaise(item.pricePaise)}</p>}
+          {item.pricePaise !== null && (
+            <p className="mt-1.5 text-sm">
+              <span className="tag tabular" style={{ '--tag-hole': 'var(--color-cloth)' } as React.CSSProperties}>
+                {formatPaise(item.pricePaise)}
+              </span>
+            </p>
+          )}
           {item.href ? (
             <a href={item.href} target="_blank" rel="sponsored noopener" className="cta cta-soft mt-3 min-h-10 text-sm">
               View on {item.merchant.name}

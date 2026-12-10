@@ -27,57 +27,64 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
   data-dropped={item.wasPaise !== null ? '' : undefined}
   data-order={order}
 >
-  <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-petal">
+  <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[3/4] overflow-hidden rounded-[3px] bg-gulabi">
     {item.images[0] && (
       <img
         src={item.images[0].src}
         srcset={item.images[0].srcset}
-        sizes="(min-width: 1024px) 22vw, 45vw"
+        sizes="(min-width: 1024px) 22vw, 46vw"
         width="540"
         height="720"
         alt={`${item.label} by ${item.brand}, as seen in ${look.title}`}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        class="absolute inset-0 size-full object-cover transition-opacity duration-500"
+        class="absolute inset-0 size-full object-cover"
       />
     )}
     {item.images[1] && (
       <img
         src={item.images[1].src}
         srcset={item.images[1].srcset}
-        sizes="(min-width: 1024px) 22vw, 45vw"
+        sizes="(min-width: 1024px) 22vw, 46vw"
         alt=""
         loading="lazy"
         decoding="async"
         class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
     )}
-    <span class="absolute bottom-2 left-2 rounded-full bg-cream/90 px-2 py-0.5 text-[0.7rem] font-semibold text-ink">
-      Seen in N°{look.code.replace('OOTD-', '')}
-    </span>
     {item.wasPaise !== null && (
-      <span class="absolute top-2 left-2 rounded-full bg-berry px-2 py-0.5 text-[0.7rem] font-semibold text-cream">Price dropped</span>
+      <span class="stamp absolute top-2.5 left-2.5" style="--tilt:-5deg">
+        Price dropped
+      </span>
     )}
     {item.inStock === false && (
-      <span class="absolute top-2 right-2 rounded-full bg-ink/80 px-2 py-0.5 text-[0.7rem] font-semibold text-cream">Out of stock</span>
+      <span class="stamp stamp--ink absolute top-2.5 right-2.5" style="--tilt:4deg">
+        Out of stock
+      </span>
     )}
   </a>
-  <div class="mt-3 flex items-start justify-between gap-2">
+  <div class="mt-2.5 flex items-start justify-between gap-2">
     <div class="min-w-0">
-      <p class="text-xs text-stone">
-        {item.brand} · {item.merchant.name}
+      <p class="text-[0.8rem] leading-tight text-stone">
+        {item.brand}
+        <span class="hidden md:inline">
+          {' '}
+          · seen in <span class="tabular">N°{look.code.replace('OOTD-', '')}</span>
+        </span>
       </p>
-      <h3 class="mt-0.5 font-sans text-[0.95rem] leading-snug font-medium tracking-normal">{item.label}</h3>
+      <h3 class="mt-1 line-clamp-2 text-[0.98rem] leading-snug font-semibold">{item.label}</h3>
     </div>
     <SaveButton client:visible id={item.id} label={item.label} compact />
   </div>
-  <p class="mt-1 text-sm">
+  <p class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
     {item.href ? (
       item.pricePaise !== null ? (
         <Fragment>
-          <span class="font-semibold text-berry">{formatPaise(item.pricePaise)}</span>
+          <span class="tag tabular text-[0.95rem]" style="--tag-hole:var(--color-cloth)">
+            {formatPaise(item.pricePaise)}
+          </span>
           {item.wasPaise !== null && (
-            <s class="ml-1 text-stone">
+            <s class="tabular text-stone">
               <span class="sr-only">was </span>
               {formatPaise(item.wasPaise)}
             </s>
@@ -89,10 +96,10 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
     ) : (
       <span class="text-stone">Link not available right now</span>
     )}
-    <span class="text-stone"> · {matchText}</span>
+    <span class="text-stone">{matchText}</span>
   </p>
   {item.href && (
-    <a href={item.href} target="_blank" rel="sponsored noopener" class="cta cta-soft mt-3 min-h-10 text-sm">
+    <a href={item.href} target="_blank" rel="sponsored noopener" class="cta cta-soft mt-3 text-sm">
       View on {item.merchant.name}
       <span class="sr-only">(opens retailer site in a new tab)</span>
     </a>

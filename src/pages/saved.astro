@@ -8,7 +8,7 @@ const entries = findItems(listLooks().flatMap((l) => l.items.map((i) => i.id)));
 ---
 
 <Base title="Saved" description="Pieces you've saved on this device." noindex>
-  <div class="mx-auto max-w-[1280px] px-4 pt-6 md:px-8 md:pt-10">
+  <div class="mx-auto max-w-[1296px] px-4 pt-6 md:px-6 md:pt-12">
     <h1 class="text-4xl md:text-5xl">Saved pieces</h1>
     <p class="mt-2 mb-6 text-ink-soft">Kept on this device only. No account needed, and nothing is sent to us.</p>
     <SavedList client:load entries={entries} />

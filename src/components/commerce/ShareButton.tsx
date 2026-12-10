@@ -19,10 +19,19 @@ export default function ShareButton({ title }: { title: string }) {
   };
 
   return (
-    <button type="button" onClick={share} className="chip text-berry">
-      <span aria-hidden="true" className="text-base leading-none">
-        ↗
-      </span>
+    <button type="button" onClick={share} className="chip text-neel">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-[18px]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+      </svg>
       <span aria-live="polite">{status === 'copied' ? 'Link copied' : status === 'failed' ? 'Copy failed' : 'Share look'}</span>
     </button>
   );

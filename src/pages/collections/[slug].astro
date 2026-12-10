@@ -19,13 +19,12 @@ const pieces = collection.looks.flatMap((look) => look.items.map((item) => ({ it
 ---
 
 <Base title={collection.title} description={collection.description}>
-  <section class:list={['px-4 md:px-8', tint(collection.slug).bg]}>
-    <div class="mx-auto max-w-[1280px] py-8 md:py-12">
-      <p class="text-sm font-medium text-berry">Occasion edit</p>
-      <h1 class="mt-1 text-4xl md:text-6xl">{collection.title}</h1>
-      <p class="mt-2 max-w-xl text-lg text-ink-soft">{collection.description}</p>
+  <section class:list={['px-4 md:px-6', tint(collection.slug).bg]}>
+    <div class="mx-auto max-w-[1296px] py-8 md:py-14">
+      <h1 class="text-4xl md:text-[3.6rem]">{collection.title}</h1>
+      <p class="mt-3 max-w-xl text-lg text-ink-soft">{collection.description}</p>
       <nav aria-label="Edits" class="mt-5">
-        <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        <ul class="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
           {all.map((c) => (
             <li class="shrink-0">
               <a href={u(`/collections/${c.slug}`)} aria-current={c.slug === collection.slug ? 'page' : undefined} class="chip">
@@ -37,33 +36,34 @@ const pieces = collection.looks.flatMap((look) => look.items.map((item) => ({ it
       </nav>
     </div>
   </section>
+  <div class="bel" aria-hidden="true"></div>
 
-  <section class="mx-auto mt-10 max-w-[1280px] px-1 md:px-8" aria-labelledby="looks">
-    <h2 id="looks" class="px-3 text-3xl md:px-0">
+  <section class="mx-auto mt-10 max-w-[1296px] px-4 md:px-6" aria-labelledby="looks">
+    <h2 id="looks" class="text-3xl">
       {collection.looks.length} {collection.looks.length === 1 ? 'look' : 'looks'}
     </h2>
     {collection.looks.length > 0 ? (
-      <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-6">
         {collection.looks.map((look, i) => (
-          <FeedTile look={look} eager={i < 3} />
+          <FeedTile look={look} eager={i < 3} index={i} />
         ))}
       </div>
     ) : (
-      <p class="mt-4 px-3 text-ink-soft">No looks in this edit yet. Check back soon.</p>
+      <p class="mt-4 text-ink-soft">No looks in this edit yet. Check back soon.</p>
     )}
   </section>
 
   {pieces.length > 0 && (
-    <section class="mx-auto mt-16 max-w-[1280px] px-4 md:px-8" aria-labelledby="edit-pieces">
+    <section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-20 md:px-6" aria-labelledby="edit-pieces">
       <div class="flex items-baseline justify-between gap-4">
         <h2 id="edit-pieces" class="text-3xl">
           Shop the pieces
         </h2>
-        <a href={u(`/shop?occasion=${collection.slug}`)} class="text-sm font-medium text-berry hover:underline">
-          Filter by budget and colour →
+        <a href={u(`/shop?occasion=${collection.slug}`)} class="link text-[0.95rem]">
+          Filter by budget and colour
         </a>
       </div>
-      <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
+      <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
         {pieces.map(({ item, look }) => (
           <ProductCard item={item} look={look} />
         ))}

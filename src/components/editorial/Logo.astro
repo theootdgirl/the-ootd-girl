@@ -1,68 +1,24 @@
 ---
 /**
- * The OOTD Girl wordmark, after the Instagram badge: script "The" and "Girl",
- * bold burgundy Didone "OOTD", a gold heart hanger and a blush brushstroke.
- * Pure type plus small inline SVG, so it stays crisp and costs no image.
+ * The OOTD Girl wordmark, after the Instagram badge: script "The" and "Girl"
+ * around a madder "OOTD" set in Eczar. Pure type, so it costs no image.
  */
 interface Props {
-  variant?: 'inline' | 'stacked';
   reverse?: boolean;
   class?: string;
   /** Hide from assistive tech when a text label sits next to it. */
   decorative?: boolean;
 }
-const { variant = 'inline', reverse = false, class: className, decorative = false } = Astro.props;
-const stacked = variant === 'stacked';
+const { reverse = false, class: className, decorative = false } = Astro.props;
 ---
 
 <span
-  class:list={['logo', stacked && 'logo--stacked', reverse && 'logo--reverse', className]}
+  class:list={['logo', reverse && 'logo--reverse', className]}
   role={decorative ? undefined : 'img'}
   aria-label={decorative ? undefined : 'The OOTD Girl'}
   aria-hidden={decorative ? 'true' : undefined}
 >
-  {stacked && !reverse && (
-    <svg class="logo-brush" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true">
-      <path
-        fill="currentColor"
-        opacity="0.75"
-        d="M30 70c30-34 90-58 150-62 10 0 14 8 6 13-38 20-92 42-140 66-14 7-26-5-16-17zM60 104c34-22 80-40 124-48 9-1 12 7 5 11-30 16-72 34-116 48-12 4-21-4-13-11z"
-      />
-    </svg>
-  )}
-  {stacked && (
-    <svg
-      class="logo-hanger"
-      viewBox="0 0 60 30"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.6"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <path d="M30 13c-3-5-9-3-7.5 1.5C24 18 30 21 30 21s6-3 7.5-6.5C39 10 33 8 30 13z" />
-      <path d="M30 21 4 28h52L30 21" />
-    </svg>
-  )}
   <span class="logo-the">The</span>
   <span class="logo-ootd">OOTD</span>
-  <span class="logo-girl">
-    Girl
-    <svg class="logo-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <path d="M12 20s-7-4.4-9-9.2C1.6 7.3 4 4 7.2 4c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3C20 4 22.4 7.3 21 10.8 19 15.6 12 20 12 20z"></path>
-    </svg>
-  </span>
-  {stacked && (
-    <svg
-      class="logo-swash"
-      viewBox="0 0 120 12"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.4"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <path d="M2 10C40 2 80 1 118 4" />
-    </svg>
-  )}
+  <span class="logo-girl">Girl</span>
 </span>

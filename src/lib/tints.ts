@@ -3,15 +3,15 @@
  * Class names are written out in full so Tailwind can see them.
  */
 const TINTS: Record<string, { bg: string; css: string }> = {
-  workwear: { bg: 'bg-lilac', css: 'var(--color-lilac)' },
-  'petite-style': { bg: 'bg-blush', css: 'var(--color-blush)' },
-  occasion: { bg: 'bg-butter', css: 'var(--color-butter)' },
-  weekend: { bg: 'bg-sage', css: 'var(--color-sage)' },
-  ethnic: { bg: 'bg-peach', css: 'var(--color-peach)' },
-  beachwear: { bg: 'bg-sky', css: 'var(--color-sky)' },
+  workwear: { bg: 'bg-aasmani', css: 'var(--color-aasmani)' },
+  'petite-style': { bg: 'bg-gulabi', css: 'var(--color-gulabi)' },
+  occasion: { bg: 'bg-haldi', css: 'var(--color-haldi)' },
+  weekend: { bg: 'bg-pista', css: 'var(--color-pista)' },
+  ethnic: { bg: 'bg-haldi', css: 'var(--color-haldi)' },
+  beachwear: { bg: 'bg-aasmani', css: 'var(--color-aasmani)' },
 };
 
-const FALLBACK = { bg: 'bg-petal', css: 'var(--color-petal)' };
+const FALLBACK = { bg: 'bg-gulabi', css: 'var(--color-gulabi)' };
 
 export function tint(slug: string | undefined) {
   return (slug && TINTS[slug]) || FALLBACK;

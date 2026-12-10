@@ -25,9 +25,9 @@ export function SaveButton({ id, label, compact = false }: { id: string; label: 
       aria-label={saved ? `Remove ${label} from saved` : `Save ${label}`}
       title={failed ? 'Saving is unavailable in this browser' : undefined}
       onClick={() => setFailed(!toggle(id).ok)}
-      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border text-sm font-medium transition-colors ${
-        compact ? 'size-10' : 'min-h-10 px-3'
-      } ${saved ? 'border-berry bg-berry text-cream' : 'border-line text-berry hover:border-berry'}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md border-[1.5px] text-sm font-medium transition-colors ${
+        compact ? 'size-11' : 'min-h-11 px-3'
+      } ${saved ? 'border-madder bg-madder text-mulmul' : 'border-seam bg-mulmul text-madder hover:border-madder'}`}
     >
       <Heart filled={saved} />
       {!compact && <span aria-hidden="true">{saved ? 'Saved' : 'Save'}</span>}

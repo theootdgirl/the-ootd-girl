@@ -19,7 +19,7 @@ const looks = listLooks();
 const collections = listCollections();
 ---
 
-<div class="mx-auto max-w-[1280px] px-4 pt-6 md:px-8 md:pt-10" data-search-root>
+<div class="mx-auto max-w-[1296px] px-4 pt-6 md:px-6 md:pt-12" data-search-root>
   <h1 class="text-4xl md:text-5xl">{heading}</h1>
   <p class="mt-2 text-ink-soft">{intro}</p>
 
@@ -27,7 +27,7 @@ const collections = listCollections();
     method="get"
     action={u(action)}
     role="search"
-    class="mt-6 grid gap-3 rounded-2xl bg-petal p-4 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end md:p-5"
+    class="mt-6 grid gap-3 rounded-md bg-mulmul p-4 md:grid-cols-[2fr_1fr_1fr_auto] md:items-end md:p-6"
   >
     <label class="block">
       <span class="mb-1 block text-sm font-semibold">Search</span>
@@ -37,12 +37,12 @@ const collections = listCollections();
         maxlength={MAX_QUERY_LENGTH}
         placeholder="Blazer, OOTD-0003, kurta…"
         autocomplete="off"
-        class="min-h-11 w-full rounded-full border border-line bg-cream px-5 text-base placeholder:text-stone"
+        class="field w-full text-base"
       />
     </label>
     <label class="block">
       <span class="mb-1 block text-sm font-semibold">Retailer</span>
-      <select name="merchant" class="min-h-11 w-full rounded-full border border-line bg-cream px-4 text-sm">
+      <select name="merchant" class="field w-full text-[0.95rem]">
         <option value="">All retailers</option>
         {Object.entries(MERCHANTS).map(([slug, m]) => (
           <option value={slug}>{m.name}</option>
@@ -51,7 +51,7 @@ const collections = listCollections();
     </label>
     <label class="block">
       <span class="mb-1 block text-sm font-semibold">Occasion</span>
-      <select name="collection" class="min-h-11 w-full rounded-full border border-line bg-cream px-4 text-sm">
+      <select name="collection" class="field w-full text-[0.95rem]">
         <option value="">All occasions</option>
         {collections.map((c) => (
           <option value={c.slug}>{c.title}</option>
@@ -68,13 +68,13 @@ const collections = listCollections();
     <span data-search-clear hidden>
       {' '}
       ·{' '}
-      <a href={u(action)} class="font-medium text-berry underline underline-offset-2">
+      <a href={u(action)} class="link">
         Clear filters
       </a>
     </span>
   </p>
 
-  <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4" data-search-grid>
+  <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:grid-cols-4" data-search-grid>
     {looks.map((look, i) => {
       const doc = searchDoc(look);
       return (
@@ -84,14 +84,13 @@ const collections = listCollections();
           data-merchants={doc.merchants.join(' ')}
           data-collections={doc.collections.join(' ')}
         >
-          <FeedTile look={look} eager={i < 3} />
-          <p class="mt-1 truncate px-1 text-sm font-medium md:mt-2 md:text-base">{look.title}</p>
+          <FeedTile look={look} eager={i < 3} index={i} />
         </div>
       );
     })}
   </div>
 
-  <div class="mt-6 rounded-2xl bg-blush px-6 py-12 text-center" data-search-empty hidden>
+  <div class="mt-6 swatch-cloth px-6 py-12 text-center" data-search-empty hidden>
     <p class="font-display text-3xl">No looks match that</p>
     <p class="mt-2 text-ink-soft">Try a garment like “dress”, a look code like OOTD-0001, or clear the filters.</p>
   </div>

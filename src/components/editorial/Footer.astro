@@ -9,21 +9,22 @@ import VisitCounter from '@/components/social/VisitCounter.astro';
 const collections = listCollections();
 ---
 
-<footer class="mt-24 overflow-hidden bg-berry text-cream md:mt-36">
-  <div class="mx-auto grid max-w-[1280px] gap-12 px-4 pt-16 md:grid-cols-12 md:px-8 md:pt-24">
+<footer class="mt-24 bg-ink text-mulmul md:mt-32">
+  <div class="bel bg-cloth" aria-hidden="true"></div>
+  <div class="mx-auto grid max-w-[1296px] gap-12 px-4 pt-12 md:grid-cols-12 md:px-6 md:pt-18">
     <div class="md:col-span-5">
-      <a href={u('/')} class="mb-10 inline-flex items-center gap-5" aria-label="The OOTD Girl, home">
+      <a href={u('/')} class="inline-flex items-center gap-4" aria-label="The OOTD Girl, home">
         <img
           src={u('/brand/badge-192.webp')}
           alt=""
-          width="96"
-          height="96"
+          width="72"
+          height="72"
           loading="lazy"
-          class="size-20 rounded-full bg-transparent md:size-24"
+          class="size-16 rounded-full bg-transparent md:size-18"
         />
-        <Logo variant="stacked" reverse decorative class="text-[1.1rem] md:text-[1.3rem]" />
+        <Logo reverse decorative class="text-[1.15rem] md:text-[1.35rem]" />
       </a>
-      <p class="display-italic text-3xl leading-tight md:text-4xl">
+      <p class="mt-6 font-display text-2xl leading-snug md:text-3xl">
         Find the look you saw.
         <br />
         Shop the pieces you love.
@@ -32,29 +33,29 @@ const collections = listCollections();
         href={INSTAGRAM.url}
         target="_blank"
         rel="noopener me"
-        class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-cream px-5 text-sm font-semibold text-berry hover:bg-blush"
+        class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md bg-mulmul px-5 pt-0.5 text-[0.95rem] font-semibold text-ink hover:bg-gulabi"
       >
         <InstagramIcon />
         Follow @{INSTAGRAM.handle} on Instagram
         <span class="sr-only">(opens in a new tab)</span>
       </a>
       {SHOW_AFFILIATE_NOTICES && (
-        <p class="mt-6 max-w-md text-sm leading-relaxed text-cream/70">
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-mulmul/80">
           Some links here are affiliate links: buy through them and we may earn a commission, at no extra cost to you. The retailer handles
           price, stock, delivery and returns.{' '}
-          <a href={u('/affiliate-disclosure')} class="ink-link text-cream">
+          <a href={u('/affiliate-disclosure')} class="underline">
             How we earn
           </a>
           .
         </p>
       )}
     </div>
-    <nav aria-label="Edits" class="md:col-span-3 md:col-start-7">
-      <p class="kicker mb-4 text-cream/80">Occasions</p>
-      <ul class="space-y-1">
+    <nav aria-label="Occasions" class="md:col-span-3 md:col-start-7">
+      <p class="label mb-3 text-haldi">Occasions</p>
+      <ul>
         {collections.map((c) => (
           <li>
-            <a class="inline-flex min-h-10 items-center font-display text-xl hover:italic" href={u(`/collections/${c.slug}`)}>
+            <a class="inline-flex min-h-11 items-center font-display text-xl hover:text-haldi" href={u(`/collections/${c.slug}`)}>
               {c.title}
             </a>
           </li>
@@ -62,8 +63,8 @@ const collections = listCollections();
       </ul>
     </nav>
     <nav aria-label="About and legal" class="md:col-span-3">
-      <p class="kicker mb-4 text-cream/80">The small print</p>
-      <ul class="space-y-1 text-sm">
+      <p class="label mb-3 text-haldi">The small print</p>
+      <ul>
         {[
           ['/about', 'About'],
           ['/affiliate-disclosure', 'Affiliate & AI disclosure'],
@@ -72,7 +73,7 @@ const collections = listCollections();
           ['/contact', 'Contact & corrections'],
         ].map(([href, label]) => (
           <li>
-            <a class="inline-flex min-h-10 items-center hover:text-cream/70" href={u(href!)}>
+            <a class="inline-flex min-h-11 items-center hover:text-haldi" href={u(href!)}>
               {label}
             </a>
           </li>
@@ -80,9 +81,9 @@ const collections = listCollections();
       </ul>
     </nav>
   </div>
-  <div class="mx-auto mt-16 mb-4 flex max-w-[1280px] flex-wrap justify-between gap-2 border-t border-cream/20 px-4 py-4 md:px-8">
-    <p class="kicker text-cream/80">© {new Date().getUTCFullYear()} The OOTD Girl</p>
-    {SHOW_AFFILIATE_NOTICES && <p class="kicker text-cream/80">Not affiliated with or endorsed by any retailer</p>}
+  <div class="mx-auto mt-12 flex max-w-[1296px] flex-wrap items-center justify-between gap-3 border-t border-mulmul/20 px-4 py-5 md:px-6">
+    <p class="label text-mulmul/80">© {new Date().getUTCFullYear()} The OOTD Girl</p>
+    {SHOW_AFFILIATE_NOTICES && <p class="label text-mulmul/80">Not affiliated with or endorsed by any retailer</p>}
     <VisitCounter />
   </div>
 </footer>

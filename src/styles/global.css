@@ -1,134 +1,245 @@
-@import '@fontsource-variable/fraunces/opsz.css';
-@import '@fontsource-variable/fraunces/opsz-italic.css';
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/eczar/wght.css';
+@import '@fontsource/mukta/latin-400.css';
+@import '@fontsource/mukta/latin-500.css';
+@import '@fontsource/mukta/latin-600.css';
+@import '@fontsource/mukta/latin-700.css';
 @import '@fontsource/great-vibes/latin-400.css';
 @import 'tailwindcss';
 
 /*
- * The OOTD Girl: pastel edition, drawn from the Instagram badge.
- * Cream paper, soft pastel bands, deep plum ink, burgundy ("berry") accent
- * and gold for decoration only. Fraunces for display, Archivo for labels and
- * body, Great Vibes for the script in the logo. Square corners, hairline
- * rules, no shadows. Contrast ratios are listed in docs/design-system.md.
+ * The OOTD Girl: block-print edition (ADR 0012, DESIGN.md).
+ * A length of hand block-printed mulmul: gulabi-dyed cloth ground with a
+ * faint buti repeat, pale mulmul panels, pista / haldi / aasmani dye fields,
+ * syahi-indigo ink for text and buttons, madder for stamps, kora (kraft)
+ * swing tags for prices and bel border blocks between sections.
+ * Eczar for headings, Mukta for text, Great Vibes only inside the logo.
+ * Layout snaps to a 24px block; contrast pairs are listed in DESIGN.md.
  */
 @theme {
-  --color-cream: #fbf6f0;
-  --color-petal: #f5e7e3;
-  --color-blush: #f3d9d7;
-  --color-sage: #dfe8da;
-  --color-butter: #f7edd0;
-  --color-lilac: #e8e0f1;
-  --color-sky: #dceaf1;
-  --color-peach: #f8e1d2;
-  --color-ink: #2d1b22;
-  --color-ink-soft: #5a4650;
-  --color-stone: #6b5961;
-  --color-berry: #8c1d3b;
-  --color-gold: #b68b3f; /* decoration only, never text */
-  --color-rule: #ecdcd8; /* faint row dividers */
-  --color-line: #d6b9b6; /* structural hairlines */
+  --color-cloth: #f8e4e5; /* page ground: gulabi-dyed cotton */
+  --color-mulmul: #fdf6f4; /* pale panels, header, inputs */
+  --color-gulabi: #f1d0d5; /* deeper pink field, image placeholders */
+  --color-pista: #dcead2;
+  --color-haldi: #f6e7b4;
+  --color-aasmani: #dbe3f4;
+  --color-kora: #ecd5b3; /* kraft swing tags */
+  --color-ink: #22274d; /* syahi-indigo text */
+  --color-ink-soft: #454a6c;
+  --color-stone: #575a7a;
+  --color-neel: #2d3a8c; /* filled buttons, links */
+  --color-madder: #a12c48; /* stamps, markers, price drops */
+  --color-thread: #e7c6cb; /* faint dividers */
+  --color-seam: #cfa2ab; /* structural lines, input borders */
 
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Eczar Variable', Georgia, serif;
+  --font-sans: 'Mukta', 'Segoe UI', Roboto, sans-serif;
   --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 @layer base {
+  :root {
+    /* One carved block = 24px. Bands, gaps and pattern repeats use whole blocks. */
+    --block: 24px;
+    /* Buti: a five-petal flower stamped in a half-drop repeat, madder petals, indigo eye. */
+    --buti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cg fill='%23a12c48' fill-opacity='.11'%3E%3Ccircle cx='3.2' cy='0' r='2.3'/%3E%3Ccircle cx='.99' cy='3.04' r='2.3'/%3E%3Ccircle cx='-2.59' cy='1.88' r='2.3'/%3E%3Ccircle cx='-2.59' cy='-1.88' r='2.3'/%3E%3Ccircle cx='.99' cy='-3.04' r='2.3'/%3E%3C/g%3E%3Ccircle r='1.1' fill='%2322274d' fill-opacity='.16'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='36' y='36'/%3E%3C/svg%3E");
+    /* Bel: the border block, a vine with leaves between two printed lines. */
+    --bel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 2h48M0 22h48' stroke='%2322274d' stroke-opacity='.55' stroke-width='1.2'/%3E%3Cpath d='M0 12c6-6 18-6 24 0s18 6 24 0' fill='none' stroke='%23a12c48' stroke-width='1.4'/%3E%3Cpath d='M12 7.5c-2.5-2-2.5-4 0-5 2.5 1 2.5 3 0 5zM36 16.5c-2.5 2-2.5 4 0 5 2.5-1 2.5-3 0-5z' fill='%23a12c48'/%3E%3Ccircle cx='24' cy='12' r='1.6' fill='%2322274d'/%3E%3Ccircle cx='0' cy='12' r='1.6' fill='%2322274d'/%3E%3Ccircle cx='48' cy='12' r='1.6' fill='%2322274d'/%3E%3C/svg%3E");
+  }
   html {
-    background: var(--color-cream);
+    background-color: var(--color-cloth);
+    background-image: var(--buti);
+    background-size: 48px 48px;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 1.55;
     -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-seam) var(--color-cloth);
+    caret-color: var(--color-madder);
   }
   body {
     min-height: 100dvh;
   }
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
+  h3 {
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
   :focus-visible {
-    outline: 2px solid var(--color-berry);
+    outline: 2px solid var(--color-madder);
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-blush);
+    background: var(--color-haldi);
     color: var(--color-ink);
   }
   img {
-    background: var(--color-petal);
+    background: var(--color-gulabi);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @layer components {
-  /* Condensed uppercase label: the magazine "kicker". */
-  .kicker {
+  /* Small caps label used for footer column titles and the skip link. */
+  .label {
     font-family: var(--font-sans);
-    font-stretch: 90%;
-    font-weight: 600;
-    font-size: 0.72rem;
+    font-weight: 700;
+    font-size: 0.75rem;
     line-height: 1.2;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .display-italic {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 400;
+
+  /* Bel border block: a printed band between sections. */
+  .bel {
+    height: var(--block);
+    background-image: var(--bel);
+    background-size: 48px 24px;
+    background-repeat: repeat-x;
+    background-position: center;
   }
-  /* Underline link that draws in from the left. */
-  .ink-link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-    transition: background-size 300ms var(--ease-out-quint);
+
+  /* A mulmul swatch with pinked (zigzag-cut) top and bottom edges. */
+  .swatch-cloth {
+    --z: 5px;
+    background: var(--color-mulmul);
+    -webkit-mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x;
+    padding-block: calc(var(--z) + 6px);
   }
-  .ink-link:hover {
-    background-size: 0 1px;
-    background-position: 100% 100%;
+
+  /*
+   * Stamp: a rubber-and-wood block impression. State is a mark, not a hue:
+   * Price dropped, Out of stock and look numbers are all stamps.
+   */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.18em 0.55em 0.1em;
+    border: 1.5px solid currentColor;
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 2px var(--stamp-ground, var(--color-mulmul)),
+      0 0 0 3.25px currentColor;
+    background: var(--stamp-ground, var(--color-mulmul));
+    color: var(--color-madder);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.7rem;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(var(--tilt, -3deg));
   }
+  .stamp--ink {
+    color: var(--color-ink);
+  }
+  .stamp--round {
+    justify-content: center;
+    width: 2.6em;
+    height: 2.6em;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  /* Kora swing tag: the price label tied to a bolt of cloth. */
+  .tag {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    padding: 0.2em 0.7em 0.15em 1.35em;
+    background: var(--color-kora);
+    color: var(--color-ink);
+    font-weight: 700;
+    clip-path: polygon(0.7em 0, 100% 0, 100% 100%, 0.7em 100%, 0 50%);
+  }
+  .tag::before {
+    content: '';
+    position: absolute;
+    left: 0.55em;
+    top: 50%;
+    width: 0.38em;
+    height: 0.38em;
+    margin-top: -0.19em;
+    border-radius: 999px;
+    background: var(--tag-hole, var(--color-mulmul));
+  }
+
+  /* Buttons: indigo-dyed, square-shouldered like a printed block. */
   .cta {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0 1.25rem;
-    border-radius: 999px;
-    background: var(--color-berry);
-    color: var(--color-cream);
+    gap: 0.55rem;
+    padding: 0.1rem 1.15rem 0;
+    border-radius: 6px;
+    background: var(--color-neel);
+    color: var(--color-mulmul);
     font-weight: 600;
-    font-size: 0.9rem;
-    transition: background-color 200ms var(--ease-out-quint);
+    font-size: 0.95rem;
+    transition:
+      background-color 200ms var(--ease-out-quint),
+      transform 200ms var(--ease-out-quint);
   }
   .cta:hover {
     background: var(--color-ink);
   }
+  .cta:active {
+    transform: translateY(1px);
+  }
   .cta-soft {
-    background: var(--color-blush);
-    color: var(--color-berry);
+    background: var(--color-mulmul);
+    color: var(--color-neel);
+    box-shadow: inset 0 0 0 1.5px var(--color-neel);
   }
   .cta-soft:hover {
-    background: var(--color-berry);
-    color: var(--color-cream);
+    background: var(--color-neel);
+    color: var(--color-mulmul);
   }
-  /* Filter and edit chips. */
+  .cta-arrow {
+    transition: transform 250ms var(--ease-out-quint);
+  }
+  .cta:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Filter chips: dye-dipped cotton labels. */
   .chip {
     display: inline-flex;
-    min-height: 40px;
+    min-height: 44px;
     align-items: center;
     gap: 0.45rem;
-    padding: 0 1rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-line);
-    background: var(--color-cream);
-    font-size: 0.875rem;
+    padding: 0.1rem 1rem 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--color-seam);
+    background: var(--color-mulmul);
+    font-size: 0.92rem;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
@@ -138,38 +249,55 @@
       color 150ms;
   }
   .chip:hover {
-    border-color: var(--color-berry);
+    border-color: var(--color-neel);
   }
   .chip[aria-current='page'],
   .chip[aria-pressed='true'],
   input:checked + .chip {
-    background: var(--color-berry);
-    border-color: var(--color-berry);
-    color: var(--color-cream);
+    background: var(--color-neel);
+    border-color: var(--color-neel);
+    color: var(--color-mulmul);
   }
   input:focus-visible + .chip {
-    outline: 2px solid var(--color-berry);
+    outline: 2px solid var(--color-madder);
     outline-offset: 2px;
   }
   .swatch {
     width: 1rem;
     height: 1rem;
     border-radius: 999px;
-    border: 1px solid rgb(45 27 34 / 0.2);
+    border: 1px solid rgb(34 39 77 / 0.25);
   }
-  .cta-arrow {
-    transition: transform 250ms var(--ease-out-quint);
+
+  .field {
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1.5px solid var(--color-seam);
+    background: var(--color-mulmul);
+    padding: 0.1rem 1rem 0;
   }
-  .cta:hover .cta-arrow {
-    transform: translateX(4px);
+  .field::placeholder {
+    color: var(--color-stone);
   }
+  .field:hover {
+    border-color: var(--color-neel);
+  }
+
+  .link {
+    color: var(--color-neel);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-seam);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
   /* Logo lockup (see Logo.astro). Sized by font-size on the wrapper. */
   .logo {
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: baseline;
-    gap: 0.28em;
+    gap: 0.25em;
     line-height: 1;
     color: var(--color-ink);
     white-space: nowrap;
@@ -179,68 +307,18 @@
     font-family: var(--font-script);
     font-weight: 400;
     font-size: 1.45em;
-    letter-spacing: 0;
   }
   .logo-ootd {
     font-family: var(--font-display);
-    font-weight: 800;
-    color: var(--color-berry);
-    letter-spacing: 0.01em;
-  }
-  .logo-heart {
-    display: inline-block;
-    width: 0.5em;
-    height: 0.5em;
-    margin-left: 0.08em;
-    color: var(--color-berry);
-  }
-  .logo--stacked {
-    display: inline-grid;
-    justify-items: center;
-    gap: 0;
-  }
-  .logo--stacked .logo-hanger {
-    width: 1.5em;
-    height: 0.75em;
-    color: var(--color-gold);
-  }
-  .logo--stacked .logo-the {
-    font-size: 1.15em;
-    justify-self: start;
-    margin: 0 0 -0.42em 0.1em;
-    position: relative;
-    z-index: 1;
-  }
-  .logo--stacked .logo-ootd {
-    font-size: 2em;
-    line-height: 0.95;
-  }
-  .logo--stacked .logo-girl {
-    font-size: 1.3em;
-    justify-self: end;
-    margin: -0.36em -0.2em 0 0;
-  }
-  .logo--stacked .logo-swash {
-    width: 2.6em;
-    height: 0.3em;
-    justify-self: end;
-    margin-top: -0.05em;
-    color: var(--color-gold);
-  }
-  .logo-brush {
-    position: absolute;
-    z-index: -1;
-    right: -18%;
-    top: 22%;
-    width: 85%;
-    height: 70%;
-    color: #ebbfc2;
+    font-weight: 700;
+    color: var(--color-madder);
+    letter-spacing: 0.02em;
   }
   .logo--reverse,
-  .logo--reverse .logo-ootd,
-  .logo--reverse .logo-heart {
-    color: var(--color-cream);
+  .logo--reverse .logo-ootd {
+    color: var(--color-mulmul);
   }
+
   .prose-legal h2 {
     font-size: 1.6rem;
     margin-top: 2.5rem;
@@ -249,51 +327,45 @@
   .prose-legal p,
   .prose-legal li {
     color: var(--color-ink-soft);
-    line-height: 1.75;
+    line-height: 1.7;
     margin-bottom: 0.85rem;
+    max-width: 68ch;
   }
   .prose-legal ul {
     list-style: none;
     padding-left: 0;
   }
   .prose-legal li {
-    border-top: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-thread);
     padding-top: 0.75rem;
   }
   .prose-legal a {
+    color: var(--color-neel);
+    font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--color-seam);
   }
 }
 
-/* Motion: content is always visible without JS; these only add polish. */
+/*
+ * Motion: one authored moment. Stamps press onto the cloth when a look
+ * appears, like a block coming down on the table. Content is visible
+ * without it, and reduced motion skips it.
+ */
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 900ms var(--ease-out-quint) both;
-    animation-delay: calc(var(--d, 0) * 90ms);
+  .press {
+    animation: press 520ms var(--ease-out-expo) both;
+    animation-delay: calc(240ms + var(--d, 0) * 110ms);
   }
-  .unveil {
-    animation: unveil 1200ms var(--ease-out-quint) both;
-  }
-  @keyframes rise {
+  @keyframes press {
     from {
       opacity: 0;
-      transform: translateY(24px);
+      transform: rotate(var(--tilt, -3deg)) scale(1.5);
+      filter: blur(2px);
     }
-  }
-  @keyframes unveil {
-    from {
-      clip-path: inset(0 0 100% 0);
+    60% {
+      opacity: 1;
+      filter: blur(0);
     }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-  .zoom-on-hover img {
-    transition: transform 900ms var(--ease-out-quint);
-  }
-  .zoom-on-hover:hover img {
-    transform: scale(1.035);
   }
 }

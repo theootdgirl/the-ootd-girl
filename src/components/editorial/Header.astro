@@ -9,19 +9,19 @@ const links = [
   { href: '/', label: 'Looks' },
   { href: '/shop', label: 'Shop' },
   { href: '/collections/workwear', label: 'Occasions', match: '/collections' },
+  { href: '/saved', label: 'Saved' },
 ];
 const isActive = (l: { href: string; match?: string }) =>
   l.href === '/' ? path === '/' || path.startsWith('/looks') : path.startsWith(l.match ?? l.href);
-const icon = 'size-5';
 ---
 
-<header class="sticky top-0 z-30 w-full border-b border-rule bg-cream/95 backdrop-blur-sm">
-  <div class="mx-auto flex h-14 max-w-[1280px] items-center gap-6 px-4 md:h-16 md:px-8">
-    <a href={u('/')} class="flex items-center gap-2.5" aria-label="The OOTD Girl, home">
-      <img src={u('/brand/badge-96.webp')} alt="" width="40" height="40" class="size-9 rounded-full bg-transparent md:size-10" />
+<header class="sticky top-0 z-30 w-full bg-mulmul">
+  <div class="mx-auto flex h-14 max-w-[1296px] items-center gap-4 px-4 md:h-[72px] md:px-6">
+    <a href={u('/')} class="flex min-h-11 items-center gap-2.5" aria-label="The OOTD Girl, home">
+      <img src={u('/brand/badge-96.webp')} alt="" width="40" height="40" class="size-9 rounded-full bg-transparent md:size-11" />
       <Logo decorative class="text-[0.95rem] md:text-[1.1rem]" />
     </a>
-    <nav aria-label="Sections" class="ml-4 hidden md:block">
+    <nav aria-label="Sections" class="ml-6 hidden md:block">
       <ul class="flex gap-1">
         {links.map((l) => (
           <li>
@@ -29,8 +29,10 @@ const icon = 'size-5';
               href={u(l.href)}
               aria-current={isActive(l) ? 'page' : undefined}
               class:list={[
-                'inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium transition-colors',
-                isActive(l) ? 'bg-blush text-berry' : 'text-ink-soft hover:text-berry',
+                'relative inline-flex min-h-11 items-center px-3 pt-0.5 text-[0.95rem] font-semibold transition-colors',
+                isActive(l)
+                  ? 'text-madder after:absolute after:inset-x-3 after:bottom-1 after:h-[3px] after:rounded-full after:bg-madder'
+                  : 'text-ink-soft hover:text-ink',
               ]}
             >
               {l.label}
@@ -39,45 +41,32 @@ const icon = 'size-5';
         ))}
       </ul>
     </nav>
-    <nav aria-label="Tools" class="ml-auto">
-      <ul class="flex items-center gap-1">
-        <li>
-          <a
-            href={INSTAGRAM.url}
-            target="_blank"
-            rel="noopener me"
-            aria-label={`The OOTD Girl on Instagram, @${INSTAGRAM.handle} (opens in a new tab)`}
-            class="inline-flex size-11 items-center justify-center rounded-full text-ink-soft hover:bg-blush hover:text-berry"
-          >
-            <InstagramIcon />
-          </a>
-        </li>
-        <li>
-          <a
-            href={u('/search')}
-            aria-current={path.startsWith('/search') ? 'page' : undefined}
-            class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink-soft hover:text-berry"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class={icon} fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4-4"></path>
-            </svg>
-            <span>Search</span>
-          </a>
-        </li>
-        <li class="hidden md:block">
-          <a
-            href={u('/saved')}
-            aria-current={path.startsWith('/saved') ? 'page' : undefined}
-            class="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink-soft hover:text-berry"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class={icon} fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 20s-7-4.4-9-9.2C1.6 7.3 4 4 7.2 4c2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3C20 4 22.4 7.3 21 10.8 19 15.6 12 20 12 20z"></path>
-            </svg>
-            <span>Saved</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <ul class="ml-auto flex items-center gap-1">
+      <li>
+        <a
+          href={u('/search')}
+          aria-current={path.startsWith('/search') ? 'page' : undefined}
+          class="inline-flex min-h-11 items-center gap-2 rounded-md px-3 pt-0.5 text-[0.95rem] font-semibold text-ink-soft hover:text-ink"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+          </svg>
+          <span>Search</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href={INSTAGRAM.url}
+          target="_blank"
+          rel="noopener me"
+          aria-label={`The OOTD Girl on Instagram, @${INSTAGRAM.handle} (opens in a new tab)`}
+          class="inline-flex size-11 items-center justify-center rounded-md text-ink-soft hover:bg-gulabi hover:text-madder"
+        >
+          <InstagramIcon />
+        </a>
+      </li>
+    </ul>
   </div>
+  <div class="bel" aria-hidden="true"></div>
 </header>

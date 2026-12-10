@@ -18,8 +18,8 @@ const alt = (caption: string) => {
 };
 ---
 
-<section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="follow">
-  <div class="rounded-3xl bg-blush px-6 py-10 md:px-10">
+<section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-24 md:px-6" aria-labelledby="follow">
+  <div class="rounded-md bg-pista px-6 py-10 md:px-10 md:py-12">
     <div class="flex flex-col items-center gap-5 text-center md:flex-row md:gap-8 md:text-left">
       <img
         src={u('/brand/badge-192.webp')}
@@ -33,9 +33,9 @@ const alt = (caption: string) => {
         <h2 id="follow" class="text-3xl md:text-4xl">
           New looks every day on Instagram
         </h2>
-        <p class="mt-2 text-ink-soft">
-          Follow <span class="font-semibold text-berry">@{INSTAGRAM.handle}</span> for daily outfits. Every look we post has its pieces
-          here, ready to shop.
+        <p class="mt-2 max-w-[60ch] text-ink-soft">
+          Follow <span class="font-semibold text-ink">@{INSTAGRAM.handle}</span> for daily outfits. Every look we post has its pieces here,
+          ready to shop.
         </p>
       </div>
       <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="cta shrink-0">
@@ -52,9 +52,9 @@ const alt = (caption: string) => {
           return (
             <li>
               {look ? (
-                <a href={u(`/looks/${look.slug}`)} class="group relative block aspect-square overflow-hidden rounded-lg bg-petal">
+                <a href={u(`/looks/${look.slug}`)} class="group relative block aspect-square overflow-hidden rounded-[3px] bg-gulabi">
                   <img src={u(post.image)} alt={alt(post.caption)} loading="lazy" decoding="async" class="size-full object-cover" />
-                  <span class="absolute inset-x-1 bottom-1 rounded-full bg-cream/90 px-2 py-0.5 text-center text-[0.7rem] font-semibold text-berry">
+                  <span class="absolute inset-x-1 bottom-1 rounded-[3px] bg-mulmul/95 px-2 pt-0.5 text-center text-[0.72rem] font-semibold text-madder">
                     Shop {look.code}
                   </span>
                 </a>
@@ -63,7 +63,7 @@ const alt = (caption: string) => {
                   href={post.permalink}
                   target="_blank"
                   rel="noopener"
-                  class="relative block aspect-square overflow-hidden rounded-lg bg-petal"
+                  class="relative block aspect-square overflow-hidden rounded-[3px] bg-gulabi"
                 >
                   <img
                     src={u(post.image)}

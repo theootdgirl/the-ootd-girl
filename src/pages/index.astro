@@ -3,38 +3,35 @@ import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
 import FeedTile from '@/components/editorial/FeedTile.astro';
 import ProductCard from '@/components/commerce/ProductCard.astro';
-import { listCollections, listLooks, listPieces, MAX_QUERY_LENGTH } from '@/lib/catalog';
+import { formatIstDate, listCollections, listLooks, listPieces, MAX_QUERY_LENGTH } from '@/lib/catalog';
+import { formatPaise } from '@/lib/money';
 import { BUDGETS } from '@/lib/shop';
 import { tint } from '@/lib/tints';
 import InstagramFollow from '@/components/social/InstagramFollow.astro';
+import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
 
 export const prerender = true;
 
 const looks = listLooks();
-const collections = listCollections();
+const today = looks[0];
+const collections = listCollections().map((c) => ({ ...c, looks: looks.filter((l) => l.collections.some((x) => x.slug === c.slug)) }));
 // A taste of the shop: one priced, linked piece from each look first.
 const pieces = listPieces().filter((p) => p.item.href && p.item.pricePaise !== null);
 const seen = new Set<string>();
 const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.look.slug)), ...pieces].filter(
   (p, i, all) => all.findIndex((q) => q.item.id === p.item.id) === i,
 );
+const tilts = ['-3deg', '2deg', '-2deg', '3deg'];
 ---
 
-<Base title="The OOTD Girl">
-  <!-- Intro -->
-  <section class="bg-petal" aria-labelledby="intro">
-    <div class="mx-auto grid max-w-[1280px] gap-6 px-4 py-8 md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:px-8 md:py-12">
-      <img
-        src={u('/brand/badge-384.webp')}
-        alt="The OOTD Girl badge"
-        width="160"
-        height="160"
-        class="hidden size-40 rounded-full bg-transparent md:block"
-      />
-      <div class="min-w-0">
-        <h1 id="intro" class="text-3xl leading-tight md:text-5xl">
-          Saw a look on Instagram? <span class="text-berry italic">Shop every piece here.</span>
+<Base title="The OOTD Girl" {...(today ? { image: today.image.src } : {})}>
+  <!-- First viewport: the newest post, already shoppable. -->
+  <section class="mx-auto max-w-[1296px] px-4 pt-6 md:px-6 md:pt-12" aria-labelledby="intro">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-12 md:gap-x-12 md:gap-y-8">
+      <div class="md:col-span-7 md:col-start-6">
+        <h1 id="intro" class="text-[2.1rem] md:text-[3.4rem]">
+          Saw it on Instagram? <span class="text-madder">Shop it here.</span>
         </h1>
         <form method="get" action={u('/search')} role="search" class="mt-5 flex max-w-xl gap-2">
           <label class="sr-only" for="home-q">
@@ -45,104 +42,247 @@ const featured = [...pieces.filter((p) => !seen.has(p.look.slug) && seen.add(p.l
             type="search"
             name="q"
             maxlength={MAX_QUERY_LENGTH}
-            placeholder="Look code like OOTD-0001, or blazer, kurta…"
+            placeholder="Look code like OOTD-0001, or blazer, skirt…"
             autocomplete="off"
-            class="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-cream px-5 text-base placeholder:text-stone"
+            class="field min-w-0 flex-1 text-base"
           />
           <button type="submit" class="cta">
             Search
           </button>
         </form>
-        <nav aria-label="Shop by occasion" class="mt-5">
-          <ul class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-            {collections.map((c) => (
-              <li class="shrink-0">
-                <a href={u(`/collections/${c.slug}`)} class:list={['chip border-transparent', tint(c.slug).bg]}>
-                  {c.title}
+      </div>
+
+      {today && (
+        <figure class="md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1">
+          <div class="swatch-cloth px-2 md:px-3">
+            <div class="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-gulabi">
+              <img
+                src={today.image.src}
+                srcset={today.image.srcset}
+                sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, 100vw"
+                width={today.image.width}
+                height={today.image.height}
+                alt={today.image.alt}
+                fetchpriority="high"
+                class="absolute inset-0 size-full object-cover"
+              />
+              {today.items.map((item, i) => (
+                <a
+                  href={`#today-${item.id}`}
+                  class="group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  style={`left:${item.hotspot.x * 100}%;top:${item.hotspot.y * 100}%`}
+                  aria-label={`Piece ${item.number}: ${item.label}`}
+                >
+                  <span class="stamp stamp--round press tabular group-hover:!bg-gulabi" style={`--tilt:0deg;--d:${i}`} aria-hidden="true">
+                    {item.number}
+                  </span>
                 </a>
+              ))}
+            </div>
+            <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-0.5 text-[0.85rem] text-stone">
+              <span>
+                Latest post, {formatIstDate(today.publishedAt)}
+                {today.aiGenerated && ' · AI-assisted image'}
+              </span>
+              <a href={today.instagram} target="_blank" rel="noopener" class="link">
+                See it on Instagram
+              </a>
+            </figcaption>
+          </div>
+        </figure>
+      )}
+
+      {today && (
+        <div class="min-w-0 md:col-span-7 md:col-start-6">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="stamp tabular" style="--tilt:-3deg;--stamp-ground:var(--color-cloth)">
+              {today.code}
+            </span>
+            <h2 class="text-2xl md:text-3xl">
+              <a href={u(`/looks/${today.slug}`)} class="hover:text-madder">
+                {today.title}
+              </a>
+            </h2>
+          </div>
+          <ol
+            class="relative -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] md:mx-0 md:px-0"
+            aria-label={`Pieces in ${today.title}`}
+          >
+            {today.items.map((item) => (
+              <li id={`today-${item.id}`} class="w-[42vw] max-w-[200px] shrink-0 snap-start scroll-mt-28 md:w-[188px]">
+                <a
+                  href={u(`/looks/${today.slug}#item-${item.id}`)}
+                  class="relative block aspect-[3/4] overflow-hidden rounded-[3px] bg-gulabi"
+                >
+                  {item.images[0] && (
+                    <img
+                      src={item.images[0].src}
+                      srcset={item.images[0].srcset}
+                      sizes="200px"
+                      width="540"
+                      height="720"
+                      alt={`${item.label} by ${item.brand}`}
+                      loading="eager"
+                      decoding="async"
+                      class="absolute inset-0 size-full object-cover"
+                    />
+                  )}
+                  <span class="stamp stamp--round tabular absolute top-1.5 left-1.5 !text-[0.7rem]" style="--tilt:0deg" aria-hidden="true">
+                    {item.number}
+                  </span>
+                  {item.wasPaise !== null && (
+                    <span class="stamp absolute right-1.5 bottom-2" style="--tilt:-4deg">
+                      Price dropped
+                    </span>
+                  )}
+                </a>
+                <p class="mt-2 text-[0.8rem] leading-tight text-stone">{item.brand}</p>
+                <p class="mt-0.5 line-clamp-2 text-[0.95rem] leading-snug font-semibold">{item.label}</p>
+                <p class="mt-1.5 flex flex-wrap items-center gap-x-2 text-sm">
+                  {item.pricePaise !== null && (
+                    <span class="tag tabular" style="--tag-hole:var(--color-cloth)">
+                      {formatPaise(item.pricePaise)}
+                    </span>
+                  )}
+                  {item.inStock === false && <span class="text-stone">Out of stock</span>}
+                </p>
+                {item.href && (
+                  <a href={item.href} target="_blank" rel="sponsored noopener" class="cta mt-2.5 w-full min-h-11 text-sm">
+                    View on {item.merchant.name}
+                    <span class="sr-only">(opens retailer site in a new tab)</span>
+                  </a>
+                )}
               </li>
             ))}
-          </ul>
-        </nav>
-      </div>
+          </ol>
+        </div>
+      )}
     </div>
   </section>
 
-  <!-- Feed -->
-  <section class="mx-auto mt-10 max-w-[1280px] px-1 md:mt-14 md:px-8" aria-labelledby="feed">
-    <div class="flex items-baseline justify-between gap-4 px-3 md:px-0">
-      <h2 id="feed" class="text-3xl md:text-4xl">
-        Latest looks
+  <div class="bel mt-14 md:mt-20" aria-hidden="true"></div>
+
+  <!-- Every look -->
+  <section class="mx-auto mt-10 max-w-[1296px] px-4 md:mt-14 md:px-6" aria-labelledby="feed">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <h2 id="feed" class="text-3xl md:text-[2.6rem]">
+        Every look
       </h2>
-      <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="text-sm font-medium text-berry hover:underline">
-        @{INSTAGRAM.handle} on Instagram ↗
+      <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="link inline-flex items-center gap-1.5 text-[0.95rem]">
+        <InstagramIcon class="size-4" />@{INSTAGRAM.handle}
+        <span class="sr-only">on Instagram (opens in a new tab)</span>
       </a>
     </div>
-    <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-6 md:gap-y-8">
       {looks.map((look, i) => (
-        <FeedTile look={look} eager={i < 3} />
+        <FeedTile look={look} eager={i < 2} index={i} />
       ))}
     </div>
   </section>
 
-  <InstagramFollow />
-
-  <!-- Shop preview -->
-  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="pieces">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 id="pieces" class="text-3xl md:text-4xl">
-        Shop the pieces
-      </h2>
-      <a href={u('/shop')} class="text-sm font-medium text-berry hover:underline">
-        Shop all →
-      </a>
-    </div>
-    <div class="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
-      {featured.slice(0, 8).map(({ item, look }) => (
-        <ProductCard item={item} look={look} />
-      ))}
-    </div>
-  </section>
-
-  <!-- Budget -->
-  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="budget">
-    <h2 id="budget" class="text-3xl md:text-4xl">
-      Shop by budget
+  <!-- Occasions: dye fields -->
+  <section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-24 md:px-6" aria-labelledby="occasions">
+    <h2 id="occasions" class="text-3xl md:text-[2.6rem]">
+      Dress for the day
     </h2>
-    <ul class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-      {BUDGETS.map((b, i) => (
+    <ul class="mt-6 grid gap-3 md:grid-cols-3 md:gap-6">
+      {collections.map((c) => (
         <li>
           <a
-            href={u(`/shop?budget=${b.slug}`)}
-            class:list={[
-              'flex min-h-24 flex-col justify-between rounded-2xl p-4 transition-transform hover:-translate-y-0.5 md:min-h-32 md:p-5',
-              ['bg-sage', 'bg-butter', 'bg-lilac', 'bg-blush'][i],
-            ]}
+            href={u(`/collections/${c.slug}`)}
+            class:list={['group flex h-full items-center gap-4 rounded-md p-3 pr-4 md:flex-col md:items-stretch md:p-4', tint(c.slug).bg]}
           >
-            <span class="font-display text-xl md:text-3xl">{b.label}</span>
-            <span class="text-sm font-medium text-berry">Shop now →</span>
+            <span class="flex shrink-0 -space-x-6 md:-space-x-10" aria-hidden="true">
+              {c.looks.slice(0, 3).map((l, i) => (
+                <img
+                  src={l.image.src}
+                  alt=""
+                  width="120"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-20 w-[60px] rounded-[3px] object-cover ring-2 ring-mulmul md:h-44 md:w-[132px]"
+                  style={`transform:rotate(${tilts[i]})`}
+                />
+              ))}
+            </span>
+            <span class="min-w-0 md:mt-4">
+              <span class="block font-display text-xl leading-tight font-semibold md:text-2xl">{c.title}</span>
+              <span class="mt-0.5 block text-[0.9rem] text-ink-soft">
+                {c.looks.length} {c.looks.length === 1 ? 'look' : 'looks'} · {c.looks.reduce((n, l) => n + l.items.length, 0)} pieces
+              </span>
+            </span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
+  <!-- Shop preview -->
+  <section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-24 md:px-6" aria-labelledby="pieces">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="pieces" class="text-3xl md:text-[2.6rem]">
+        Shop the pieces
+      </h2>
+      <a href={u('/shop')} class="link text-[0.95rem]">
+        Shop all
+      </a>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-6">
+      {featured.slice(0, 8).map(({ item, look }) => (
+        <ProductCard item={item} look={look} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Budget: swing tags on a thread -->
+  <section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-24 md:px-6" aria-labelledby="budget">
+    <h2 id="budget" class="text-3xl md:text-[2.6rem]">
+      Shop by budget
+    </h2>
+    <div class="relative mt-8 pt-4">
+      <span class="absolute inset-x-0 top-0 hidden h-[1.5px] bg-seam md:block" aria-hidden="true"></span>
+      <ul class="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-6">
+        {BUDGETS.map((b, i) => (
+          <li class="flex justify-center">
+            <a
+              href={u(`/shop?budget=${b.slug}`)}
+              class="group relative flex w-full max-w-[240px] flex-col items-start rounded-[4px] bg-kora px-4 pt-7 pb-4 transition-transform duration-300 ease-[var(--ease-out-quint)] hover:rotate-0"
+              style={`transform:rotate(${tilts[i]})`}
+            >
+              <span
+                class="absolute top-2.5 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-cloth ring-[1.5px] ring-seam"
+                aria-hidden="true"
+              ></span>
+              <span class="font-display text-[1.35rem] leading-tight font-semibold tabular md:text-[1.6rem]">{b.label}</span>
+              <span class="mt-2 text-[0.9rem] font-semibold text-neel group-hover:underline">See pieces</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <InstagramFollow />
+
   <!-- How it works -->
-  <section class="mx-auto mt-16 max-w-[1280px] px-4 md:mt-24 md:px-8" aria-labelledby="how">
-    <h2 id="how" class="text-3xl md:text-4xl">
+  <section class="mx-auto mt-16 max-w-[1296px] px-4 md:mt-24 md:px-6" aria-labelledby="how">
+    <h2 id="how" class="text-3xl md:text-[2.6rem]">
       How it works
     </h2>
-    <ol class="mt-5 grid gap-3 md:grid-cols-3">
+    <ol class="mt-6 grid gap-6 md:grid-cols-3 md:gap-10">
       {[
-        ['Spot it', 'Find a look on our Instagram and note its number, like N°0001.'],
+        ['Spot it', 'Find a look on our Instagram and note its number, like OOTD-0001.'],
         ['Find it', 'Search the number here, or tap the look in the feed.'],
         ['Shop it', 'Each piece is labelled exact or similar. The retailer handles price, stock, delivery and returns.'],
       ].map(([t, d], i) => (
-        <li class="flex gap-4 rounded-2xl border border-rule p-5">
-          <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-berry font-semibold text-cream">{i + 1}</span>
+        <li class="flex gap-4">
+          <span class="stamp stamp--round tabular mt-1 shrink-0" style={`--tilt:0deg;--stamp-ground:var(--color-cloth)`} aria-hidden="true">
+            {i + 1}
+          </span>
           <div>
-            <h3 class="font-sans text-lg font-semibold tracking-normal">{t}</h3>
-            <p class="mt-1 text-sm text-ink-soft">{d}</p>
+            <h3 class="text-lg font-semibold">{t}</h3>
+            <p class="mt-1 text-ink-soft">{d}</p>
           </div>
         </li>
       ))}
