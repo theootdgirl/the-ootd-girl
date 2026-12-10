@@ -32,8 +32,6 @@ const ist = (iso: string, opts: Intl.DateTimeFormatOptions) =>
 const dayStamp = (iso: string) => ist(iso, { day: 'numeric', month: 'short' });
 const tilts = ['-3deg', '2deg', '-2deg', '3deg'];
 const collage = looks.slice(0, 3);
-const pieceCount = listPieces().length;
-const shopCount = new Set(listPieces().map((p) => p.item.merchant.slug)).size;
 const usedLooks = new Set<string>();
 const firstOf = (slug: string) => {
   const pick = looks.find((l) => !usedLooks.has(l.slug) && l.collections.some((c) => c.slug === slug)) ?? today;
@@ -107,17 +105,6 @@ const highlights = [
             Browse all pieces
           </a>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-3" aria-label="On the site now">
-          <li class="stamp stamp--ink tabular !text-[0.75rem]" style="--tilt:-3deg;--stamp-ground:var(--color-gulabi)">
-            {looks.length} looks
-          </li>
-          <li class="stamp tabular !text-[0.75rem]" style="--tilt:2deg;--stamp-ground:var(--color-gulabi)">
-            {pieceCount} pieces
-          </li>
-          <li class="stamp stamp--ink tabular !text-[0.75rem]" style="--tilt:-1deg;--stamp-ground:var(--color-gulabi)">
-            {shopCount} shops
-          </li>
-        </ul>
       </div>
 
       <div class="relative order-first mx-auto aspect-[5/4] w-full max-w-[560px] md:order-none md:col-span-6" aria-hidden="true">
@@ -157,14 +144,6 @@ const highlights = [
             </span>
           </a>
         ))}
-        {today && (
-          <span
-            class="tag absolute right-[6%] bottom-[2%] z-20 text-[0.95rem] md:text-[1.05rem]"
-            style="--tag-hole:var(--color-gulabi);transform:rotate(-4deg)"
-          >
-            {today.items.length} pieces to shop
-          </span>
-        )}
       </div>
     </div>
   </section>
@@ -378,9 +357,7 @@ const highlights = [
             </span>
             <span class="min-w-0 md:mt-4">
               <span class="block font-display text-xl leading-tight font-semibold md:text-2xl">{c.title}</span>
-              <span class="mt-0.5 block text-[0.9rem] text-ink-soft">
-                {c.looks.length} {c.looks.length === 1 ? 'look' : 'looks'} · {c.looks.reduce((n, l) => n + l.items.length, 0)} pieces
-              </span>
+              <span class="mt-0.5 block text-[0.9rem] text-ink-soft">See the looks</span>
             </span>
           </a>
         </li>
