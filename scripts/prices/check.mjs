@@ -1,4 +1,5 @@
-// Daily price and stock check for the Myntra pieces (ADR 0011).
+// Daily price and stock check for every piece (ADR 0011): Myntra, plus
+// Littlebox (Shopify product JSON) and Nykaa Fashion (the page's schema.org data).
 //
 // Runs in GitHub Actions before each build, so the owner's PC can be off.
 // For every Myntra product ID in src/data/fixtures.ts it reads the public
@@ -38,9 +39,50 @@ async function readProduct(id) {
   return { price, mrp: Number.isSafeInteger(mrp) ? mrp : price, inStock };
 }
 
+async function readLittlebox(handle) {
+  const res = await fetch(`https://littleboxindia.com/products/${encodeURIComponent(handle)}.js`, {
+    headers: { 'user-agent': UA, accept: 'application/json' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = await res.json();
+  const price = Math.round(Number(j.price) / 100);
+  const mrp = Math.round(Number(j.compare_at_price || j.price) / 100);
+  if (!Number.isSafeInteger(price) || price <= 0) throw new Error('no price');
+  return { price, mrp: Math.max(mrp, price), inStock: Boolean(j.available) };
+}
+
+async function readNykaa(url) {
+  const res = await fetch(url, {
+    headers: { 'user-agent': UA, accept: 'text/html', 'accept-language': 'en-IN,en;q=0.9' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const html = await res.text();
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)) {
+    let d;
+    try {
+      d = JSON.parse(m[1]);
+    } catch {
+      continue;
+    }
+    if (d['@type'] !== 'Product' || !d.offers) continue;
+    const price = Math.round(Number(d.offers.price));
+    if (!Number.isSafeInteger(price) || price <= 0) throw new Error('no price');
+    return { price, mrp: price, inStock: /InStock/.test(String(d.offers.availability)) };
+  }
+  throw new Error('no product data on page');
+}
+
 async function main() {
   const src = await readFile(FIXTURES, 'utf8');
-  const ids = [...new Set([...src.matchAll(/merchant: 'myntra',\s*externalId: '(\d+)'/g)].map((m) => m[1]))];
+  const jobs = new Map();
+  for (const m of src.matchAll(/merchant: 'myntra',\s*externalId: '(\d+)'/g)) jobs.set(m[1], () => readProduct(m[1]));
+  for (const m of src.matchAll(/merchant: 'littlebox',\s*externalId: '([a-z0-9-]+)'/g))
+    jobs.set(`littlebox:${m[1]}`, () => readLittlebox(m[1]));
+  for (const m of src.matchAll(/merchant: 'nykaa-fashion',\s*externalId: '(\d+)',\s*url: '(https:\/\/www\.nykaafashion\.com\/[^']+)'/g))
+    jobs.set(`nykaa-fashion:${m[1]}`, () => readNykaa(m[2]));
+  const ids = [...jobs.keys()];
   const data = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
   const now = new Date().toISOString();
   let ok = 0;
@@ -49,7 +91,7 @@ async function main() {
   for (const [n, id] of ids.entries()) {
     if (n > 0) await sleep(PAUSE_MS);
     try {
-      const { price, mrp, inStock } = await readProduct(id);
+      const { price, mrp, inStock } = await jobs.get(id)();
       const prev = data[id];
       const entry = { price, mrp, inStock, checkedAt: now, droppedFrom: prev?.droppedFrom ?? null, droppedAt: prev?.droppedAt ?? null };
       if (prev && price < prev.price) {

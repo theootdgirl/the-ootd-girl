@@ -20,8 +20,21 @@ export function lookSrcSet(name: string): string {
 const MYNTRA_PATH = /^[A-Za-z0-9/_.-]+\.jpg$/;
 export const MYNTRA_CDN = 'https://assets.myntassets.com';
 
-/** A sized Myntra product photo (3:4). */
+/** Other retailers' image CDNs, each with its own resize parameter. */
+const OTHER_CDNS: { prefix: string; sized: (base: string, w: number) => string }[] = [
+  { prefix: 'https://adn-static1.nykaa.com/', sized: (b, w) => `${b}?tr=w-${w}` },
+  { prefix: 'https://cdn.shopify.com/s/files/', sized: (b, w) => `${b}?width=${w}` },
+];
+const OTHER_PATH = /^[A-Za-z0-9/_.:-]+\.(jpe?g|png|webp)$/i;
+
+/** A sized product photo (3:4): a Myntra path, or a full URL on an allowed retailer CDN. */
 export function productSrc(path: string, width = 540): string {
+  if (path.startsWith('https://')) {
+    const base = path.split('?')[0]!;
+    const cdn = OTHER_CDNS.find((c) => base.startsWith(c.prefix));
+    if (!cdn || !OTHER_PATH.test(base) || base.includes('..')) throw new Error(`invalid product photo URL: ${path}`);
+    return cdn.sized(base, width);
+  }
   if (!MYNTRA_PATH.test(path) || path.includes('..')) throw new Error(`invalid product photo path: ${path}`);
   const h = Math.round((width * 4) / 3);
   return `${MYNTRA_CDN}/h_${h},q_85,w_${width}/v1/assets/images/${path}`;

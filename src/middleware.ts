@@ -7,7 +7,7 @@ import { defineMiddleware } from 'astro:middleware';
  */
 const CSP = [
   "default-src 'self'",
-  "img-src 'self' data: https://assets.myntassets.com https://hits.sh",
+  "img-src 'self' data: https://assets.myntassets.com https://adn-static1.nykaa.com https://cdn.shopify.com https://hits.sh",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self'",

@@ -10,21 +10,21 @@ The site is a length of hand block-printed mulmul from a Jaipur printing table. 
 
 ## Colour (full palette, dyed cloth)
 
-| Token         | Hex               | Role                                                        |
-| ------------- | ----------------- | ----------------------------------------------------------- |
-| cloth         | #f8e4e5           | Page ground, gulabi-dyed cotton, with the faint buti repeat |
-| mulmul        | #fdf6f4           | Pale panels: header, swatches, forms, cards                 |
-| gulabi        | #f1d0d5           | Deeper pink field, image placeholders                       |
-| pista         | #dcead2           | Dye field (weekend, Instagram band)                         |
-| haldi         | #f6e7b4           | Dye field (occasion), text selection, footer labels         |
-| aasmani       | #dbe3f4           | Dye field (workwear)                                        |
-| kora          | #ecd5b3           | Kraft swing tags (prices, budgets)                          |
-| ink           | #22274d           | Syahi-indigo text, footer ground                            |
-| ink-soft      | #454a6c           | Secondary text                                              |
-| stone         | #575a7a           | Muted text, still 5:1 on cloth                              |
-| neel          | #2d3a8c           | Filled buttons and links                                    |
-| madder        | #a12c48           | Stamps, number markers, price drops, focus ring             |
-| thread / seam | #e7c6cb / #cfa2ab | Dividers / input and chip borders                           |
+| Token         | Hex               | Role                                                          |
+| ------------- | ----------------- | ------------------------------------------------------------- |
+| cloth         | #fbf3f1           | Page ground: plain, lightly blushed (no pattern, owner asked) |
+| mulmul        | #fffbfa           | Pale panels: header, swatches, forms, cards                   |
+| gulabi        | #f1d0d5           | Deeper pink field, image placeholders                         |
+| pista         | #dcead2           | Dye field (weekend, Instagram band)                           |
+| haldi         | #f6e7b4           | Dye field (occasion), text selection, footer labels           |
+| aasmani       | #dbe3f4           | Dye field (workwear)                                          |
+| kora          | #ecd5b3           | Kraft swing tags (prices, budgets)                            |
+| ink           | #22274d           | Syahi-indigo text, footer ground                              |
+| ink-soft      | #454a6c           | Secondary text                                                |
+| stone         | #575a7a           | Muted text, still 5:1 on cloth                                |
+| neel          | #2d3a8c           | Filled buttons and links                                      |
+| madder        | #a12c48           | Stamps, number markers, price drops, focus ring               |
+| thread / seam | #e7c6cb / #cfa2ab | Dividers / input and chip borders                             |
 
 Text pairs checked by axe in the end-to-end tests (AA). Mulmul on neel and on ink, ink on every dye field and on kora.
 

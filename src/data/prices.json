@@ -3,23 +3,23 @@
     "price": 1348,
     "mrp": 2058,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
   "10899600": {
-    "price": 7587,
+    "price": 11546,
     "mrp": 16495,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
-    "droppedFrom": 11546,
-    "droppedAt": "2026-12-10T21:00:08.080Z"
+    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "droppedFrom": null,
+    "droppedAt": null
   },
   "13455588": {
     "price": 1264,
     "mrp": 2295,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -27,7 +27,15 @@
     "price": 1259,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "droppedFrom": null,
+    "droppedAt": null
+  },
+  "19740456": {
+    "price": 1049,
+    "mrp": 2499,
+    "inStock": true,
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -35,7 +43,7 @@
     "price": 1126,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": 1252,
     "droppedAt": "2026-12-10T21:00:08.080Z"
   },
@@ -43,7 +51,7 @@
     "price": 1770,
     "mrp": 3395,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -51,7 +59,7 @@
     "price": 889,
     "mrp": 1899,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -59,7 +67,7 @@
     "price": 1527,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -67,7 +75,7 @@
     "price": 359,
     "mrp": 1299,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -75,7 +83,7 @@
     "price": 1066,
     "mrp": 2099,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -83,7 +91,7 @@
     "price": 1034,
     "mrp": 2299,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -91,7 +99,7 @@
     "price": 639,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -99,7 +107,7 @@
     "price": 810,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -107,7 +115,31 @@
     "price": 1551,
     "mrp": 4495,
     "inStock": true,
-    "checkedAt": "2026-12-10T21:00:08.080Z",
+    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "droppedFrom": null,
+    "droppedAt": null
+  },
+  "47950649": {
+    "price": 839,
+    "mrp": 3495,
+    "inStock": true,
+    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "droppedFrom": null,
+    "droppedAt": null
+  },
+  "littlebox:formal-v-neck-wrap-long-sleeve-top-in-vanilla": {
+    "price": 519,
+    "mrp": 519,
+    "inStock": true,
+    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "droppedFrom": null,
+    "droppedAt": null
+  },
+  "nykaa-fashion:10985099": {
+    "price": 900,
+    "mrp": 900,
+    "inStock": false,
+    "checkedAt": "2026-12-10T23:06:01.353Z",
     "droppedFrom": null,
     "droppedAt": null
   }

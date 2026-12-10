@@ -9,8 +9,9 @@ async function hydrated(page: import('@playwright/test').Page) {
 // Never let a test navigate to a retailer or fixture destination.
 test.beforeEach(async ({ context, page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await context.route(/^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com|www\.instagram\.com|hits\.sh)\//, (route) =>
-    route.abort(),
+  await context.route(
+    /^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com|www\.instagram\.com|hits\.sh)\//,
+    (route) => route.abort(),
   );
 });
 

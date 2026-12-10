@@ -3,13 +3,15 @@
  * NOT proof of program approval or that attribution works.
  */
 
-export type MerchantSlug = 'amazon-in' | 'myntra';
+export type MerchantSlug = 'amazon-in' | 'myntra' | 'nykaa-fashion' | 'littlebox';
 export type DataMode = 'fixture' | 'live';
 
 /** Exact host allowlists for real merchants. No suffix or wildcard matching. */
 const LIVE_HOSTS: Record<MerchantSlug, readonly string[]> = {
   'amazon-in': ['www.amazon.in', 'amazon.in'],
   myntra: ['www.myntra.com', 'myntra.com'],
+  'nykaa-fashion': ['www.nykaafashion.com', 'nykaafashion.com'],
+  littlebox: ['littleboxindia.com', 'www.littleboxindia.com'],
 };
 
 /** Fixture links point at a reserved example domain so they can never earn or leak. */

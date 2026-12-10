@@ -65,8 +65,13 @@ const CHECKS = PRICES as Record<string, PriceCheck>;
 const CHECK_TTL_MS = 3 * 86400000;
 const DROP_TTL_MS = 7 * 86400000;
 
+/** prices.json keys: the bare ID for Myntra, `<merchant>:<id>` for other retailers. */
+export function priceKey(merchant: string, externalId: string): string {
+  return merchant === 'myntra' ? externalId : `${merchant}:${externalId}`;
+}
+
 function latestCheck(item: FixtureLook['items'][number], now: Date) {
-  const c = item.merchant === 'myntra' ? CHECKS[item.externalId] : undefined;
+  const c = CHECKS[priceKey(item.merchant, item.externalId)];
   if (!c) return undefined;
   const checked = Date.parse(c.checkedAt);
   if (Number.isNaN(checked) || now.getTime() - checked > CHECK_TTL_MS) return undefined;
@@ -195,7 +200,16 @@ export function findItems(ids: readonly string[], now = new Date()) {
 
 /** Every published piece with its look, newest look first: the shop catalogue. */
 export function listPieces(now = new Date()) {
-  return listLooks(now).flatMap((look) => look.items.map((item) => ({ item, look })));
+  // A piece worn in several looks is listed once, under its newest look.
+  const seen = new Set<string>();
+  return listLooks(now)
+    .flatMap((look) => look.items.map((item) => ({ item, look })))
+    .filter(({ item }) => {
+      const key = item.images[0]?.src ?? item.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 }
 
 export function formatIstDate(iso: string): string {

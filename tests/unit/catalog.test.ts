@@ -16,13 +16,13 @@ describe('public catalog projection', () => {
     expect([...dates].sort().reverse()).toEqual(dates);
   });
 
-  it('links only to approved Myntra product pages', () => {
+  it('links only to approved retailer product pages', () => {
     const items = listLooks(now).flatMap((l) => l.items);
     const sourceById = new Map(LOOKS.flatMap((l) => l.items).map((i) => [i.id, i]));
     for (const item of items) {
       const src = sourceById.get(item.id)!;
       if (src.linkState !== 'approved') expect(item.href).toBeNull();
-      if (item.href) expect(item.href.startsWith('https://www.myntra.com/')).toBe(true);
+      if (item.href) expect(item.href).toMatch(/^https:\/\/(www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com)\//);
     }
   });
 
@@ -94,8 +94,8 @@ describe('search', () => {
   it('finds by look code, garment, brand and filter', () => {
     expect(searchLooks('ootd-0003', {}, now).map((l) => l.code)).toEqual(['OOTD-0003']);
     expect(searchLooks('skirt', {}, now).map((l) => l.code)).toEqual(['OOTD-0004', 'OOTD-0003']);
-    expect(searchLooks('dressberry', {}, now).map((l) => l.code)).toEqual(['OOTD-0004', 'OOTD-0003', 'OOTD-0001']);
-    expect(searchLooks('', { collection: 'weekend' }, now).map((l) => l.code)).toEqual(['OOTD-0002']);
+    expect(searchLooks('dressberry', {}, now).map((l) => l.code)).toEqual(['OOTD-0006', 'OOTD-0004', 'OOTD-0003', 'OOTD-0001']);
+    expect(searchLooks('', { collection: 'weekend' }, now).map((l) => l.code)).toEqual(['OOTD-0005', 'OOTD-0002']);
     expect(searchLooks('<script>', {}, now)).toHaveLength(0);
   });
 });

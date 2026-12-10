@@ -3,7 +3,8 @@
  *
  * Photos: the owner's own Instagram posts (Instagram labels them "AI content"),
  * resized into public/looks/ by scripts/looks/make-look-images.cjs.
- * Pieces: the "Shop the Look" Myntra links from each post's caption. Names,
+ * Pieces: the "Shop the Look" links from each post's caption (Myntra, Nykaa
+ * Fashion, Littlebox). Names,
  * brands, prices and product photos were read from each Myntra product page
  * on the date in PRICES_CHECKED; prices hide themselves once stale.
  * Product photos are hot-linked from Myntra's image CDN, never re-hosted.
@@ -29,7 +30,10 @@ export interface FixtureItem {
   offer?: Offer;
   /** Normalized position on the 3:4 look photo. */
   hotspot: { x: number; y: number };
-  /** Product photo paths on Myntra's CDN, after `assets/images/`. */
+  /**
+   * Product photos: a path on Myntra's CDN after `assets/images/`, or a full
+   * https URL on another retailer's image CDN (see src/lib/images.ts).
+   */
   images: string[];
 }
 
@@ -63,6 +67,8 @@ export interface FixtureCollection {
 export const MERCHANTS: Record<MerchantSlug, { name: string }> = {
   myntra: { name: 'Myntra' },
   'amazon-in': { name: 'Amazon' },
+  'nykaa-fashion': { name: 'Nykaa Fashion' },
+  littlebox: { name: 'Littlebox' },
 };
 
 export const COLLECTIONS: FixtureCollection[] = [
@@ -79,6 +85,49 @@ const seen = (rupees: number): Offer => ({
   observedAt: PRICES_CHECKED,
   expiresAt: '2026-12-23T21:00:00Z',
 });
+
+const PUMPS: FixtureItem = {
+  id: 'my-43871585',
+  label: 'Slim Heeled Pumps',
+  brand: 'DressBerry',
+  kind: 'shoes',
+  colour: 'white',
+  merchant: 'myntra',
+  externalId: '43871585',
+  url: 'https://www.myntra.com/mailers/heels/dressberry/dressberry-slim-heeled-pumps/43871585/buy',
+  linkState: 'approved',
+  match: 'similar',
+  offer: seen(639),
+  hotspot: { x: 0.42, y: 0.83 },
+  images: [
+    '2026/JULY/20/CBPKVhUf_004e12d7524544fc95ba15d8a96a2533.jpg',
+    '2026/JULY/20/AIQtQL2U_10bcc7408b104b5eabca5ef4c1c829fc.jpg',
+    '2026/JULY/20/zkRGCohT_4ba04a3957f743e3959c678445b77d26.jpg',
+    '2026/JULY/20/0u6iKZJV_5bc3e5e5ce6546f098fcae32a618af47.jpg',
+    '2026/JULY/20/ftj9ZCfb_83e798cf94a944e28314d1b08a0c2497.jpg',
+  ],
+};
+
+const WATCH: FixtureItem = {
+  id: 'my-10899600',
+  label: 'Rose Gold Pyper Analogue Watch',
+  brand: 'Michael Kors',
+  kind: 'accessory',
+  colour: 'neutral',
+  merchant: 'myntra',
+  externalId: '10899600',
+  url: 'https://www.myntra.com/mailers/watches/michael-kors/michael-kors-women-rose-gold-pyper-analogue-watch-mk3897/10899600/buy',
+  linkState: 'approved',
+  match: 'similar',
+  offer: seen(7587),
+  hotspot: { x: 0.39, y: 0.33 },
+  images: [
+    '10899600/2023/12/8/3325b0a3-7850-42d3-9c47-74cf6797fa011702013184007MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38971.jpg',
+    '10899600/2023/12/8/68b9d949-a7fb-4d5f-a710-79c9537e650c1702013184019MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38972.jpg',
+    '10899600/2023/12/8/fd04875a-4b62-49b6-a800-d0567012a5631702013184030MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38973.jpg',
+    '10899600/2023/12/8/bd89cef9-ff3f-4f86-a0b4-b001fc01d3ae1702013184042MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38974.jpg',
+  ],
+};
 
 export const LOOKS: FixtureLook[] = [
   {
@@ -115,27 +164,7 @@ export const LOOKS: FixtureLook[] = [
           '32825100/2025/3/18/2d8fdf85-18aa-43ea-91e6-be0226cf709a1742272819303-Martini-Formal-Dress-171742272818899-5.jpg',
         ],
       },
-      {
-        id: 'my-43871585',
-        label: 'Slim Heeled Pumps',
-        brand: 'DressBerry',
-        kind: 'shoes',
-        colour: 'white',
-        merchant: 'myntra',
-        externalId: '43871585',
-        url: 'https://www.myntra.com/mailers/heels/dressberry/dressberry-slim-heeled-pumps/43871585/buy',
-        linkState: 'approved',
-        match: 'similar',
-        offer: seen(639),
-        hotspot: { x: 0.42, y: 0.83 },
-        images: [
-          '2026/JULY/20/CBPKVhUf_004e12d7524544fc95ba15d8a96a2533.jpg',
-          '2026/JULY/20/AIQtQL2U_10bcc7408b104b5eabca5ef4c1c829fc.jpg',
-          '2026/JULY/20/zkRGCohT_4ba04a3957f743e3959c678445b77d26.jpg',
-          '2026/JULY/20/0u6iKZJV_5bc3e5e5ce6546f098fcae32a618af47.jpg',
-          '2026/JULY/20/ftj9ZCfb_83e798cf94a944e28314d1b08a0c2497.jpg',
-        ],
-      },
+      PUMPS,
     ],
   },
   {
@@ -214,26 +243,7 @@ export const LOOKS: FixtureLook[] = [
           '32184808/2025/1/3/9cea4ffc-ff30-43c8-85bb-da64a0824af81735894566473SherrifShoesPUStilettoPumpswithBows5.jpg',
         ],
       },
-      {
-        id: 'my-10899600',
-        label: 'Rose Gold Pyper Analogue Watch',
-        brand: 'Michael Kors',
-        kind: 'accessory',
-        colour: 'neutral',
-        merchant: 'myntra',
-        externalId: '10899600',
-        url: 'https://www.myntra.com/mailers/watches/michael-kors/michael-kors-women-rose-gold-pyper-analogue-watch-mk3897/10899600/buy',
-        linkState: 'approved',
-        match: 'similar',
-        offer: seen(7587),
-        hotspot: { x: 0.39, y: 0.33 },
-        images: [
-          '10899600/2023/12/8/3325b0a3-7850-42d3-9c47-74cf6797fa011702013184007MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38971.jpg',
-          '10899600/2023/12/8/68b9d949-a7fb-4d5f-a710-79c9537e650c1702013184019MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38972.jpg',
-          '10899600/2023/12/8/fd04875a-4b62-49b6-a800-d0567012a5631702013184030MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38973.jpg',
-          '10899600/2023/12/8/bd89cef9-ff3f-4f86-a0b4-b001fc01d3ae1702013184042MichaelKorsWomenRoseGoldPyperAnalogueWatchMK38974.jpg',
-        ],
-      },
+      WATCH,
     ],
   },
   {
@@ -430,6 +440,121 @@ export const LOOKS: FixtureLook[] = [
           '9567037/2022/8/9/573ab216-32db-4977-ab60-201be81afc041660031467589PeoraSilver-PlatedAlloyCZKadaBracelet4.jpg',
         ],
       },
+    ],
+  },
+  {
+    code: 'OOTD-0005',
+    slug: 'pastel-yellow-and-chocolate-0005',
+    title: 'Pastel Yellow & Chocolate Brown',
+    dek: 'A vanilla wrap blouse with chocolate-brown straight trousers.',
+    description:
+      'Soft hues, strong silhouette. A pastel yellow wrap blouse with puff sleeves, chocolate-brown tailored trousers, nude heels and minimal gold accessories. Colour combination to bookmark: pastel yellow, chocolate brown and nude. Perfect for office days, meetings and brunch dates.',
+    collections: ['workwear', 'weekend'],
+    aiGenerated: true,
+    publishedAt: '2026-12-10T08:27:09Z',
+    state: 'published',
+    photo: { name: 'pastel-yellow-and-chocolate-0005', permalink: 'https://www.instagram.com/p/DgwuEzfIrOR/' },
+    items: [
+      {
+        id: 'lb-formal-v-neck-wrap-vanilla',
+        label: 'Formal V-Neck Wrap Long Sleeve Top in Vanilla',
+        brand: 'Littlebox',
+        kind: 'top',
+        colour: 'neutral',
+        merchant: 'littlebox',
+        externalId: 'formal-v-neck-wrap-long-sleeve-top-in-vanilla',
+        url: 'https://littleboxindia.com/products/formal-v-neck-wrap-long-sleeve-top-in-vanilla',
+        linkState: 'approved',
+        match: 'exact',
+        offer: seen(519),
+        hotspot: { x: 0.53, y: 0.24 },
+        images: [
+          'https://cdn.shopify.com/s/files/1/0604/6957/5837/files/20260604080307-149.jpg',
+          'https://cdn.shopify.com/s/files/1/0604/6957/5837/files/20260604080307-147.jpg',
+          'https://cdn.shopify.com/s/files/1/0604/6957/5837/files/20260604080307-148.jpg',
+        ],
+      },
+      {
+        id: 'my-19740456',
+        label: 'Brown On-The-Go Straight Pants with Zippered Pockets',
+        brand: 'Blissclub',
+        kind: 'bottom',
+        colour: 'brown',
+        merchant: 'myntra',
+        externalId: '19740456',
+        url: 'https://www.myntra.com/mailers/trousers/blissclub/blissclub-women-brown-on-the-go-straight-pants-with-zippered-pockets/19740456/buy',
+        linkState: 'approved',
+        match: 'similar',
+        offer: seen(1049),
+        hotspot: { x: 0.47, y: 0.6 },
+        images: [
+          '19740456/2024/5/9/a2f4887d-7566-4135-b7b2-ac87271877171715246866528-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-1.jpg',
+          '19740456/2024/5/9/41e9db40-383e-4db1-a8a0-627f04966f7d1715246866519-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-2.jpg',
+          '19740456/2024/5/9/7c6b28d1-d6dd-4a02-821a-39b19e003c6c1715246866509-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-3.jpg',
+          '19740456/2024/5/9/7dc0d3b7-9d2b-4ea4-9e17-c434918b9ed61715246866488-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-5.jpg',
+          '19740456/2024/5/9/806d2268-2bc7-4d99-8b7e-10d8ee90bff21715246866474-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-6.jpg',
+        ],
+      },
+      {
+        id: 'my-47950649',
+        label: 'Beige Patent Pointed-Toe Pumps',
+        brand: 'Lavie',
+        kind: 'shoes',
+        colour: 'neutral',
+        merchant: 'myntra',
+        externalId: '47950649',
+        url: 'https://www.myntra.com/mailers/heels/lavie/lavie-women-beige-solid-patent-finish-pointed-toe-pumps/47950649/buy',
+        linkState: 'approved',
+        match: 'similar',
+        offer: seen(839),
+        hotspot: { x: 0.45, y: 0.89 },
+        images: [
+          '2026/NOVEMBER/3/8396b04982a241c78214443c5542156b.jpg',
+          '2026/NOVEMBER/3/4e3fff4923c54a49b604f6980aac6cb5.jpg',
+          '2026/NOVEMBER/3/c751f067fdcc48478c19dca51ce35ae3.jpg',
+          '2026/NOVEMBER/3/caf75dd24b00462683a2df23b717c10c.jpg',
+          '2026/NOVEMBER/3/f1dd21fda3bb455c85404c76938ae0a7.jpg',
+        ],
+      },
+      { ...WATCH, id: 'my-10899600-0005', hotspot: { x: 0.36, y: 0.32 } },
+    ],
+  },
+  {
+    code: 'OOTD-0006',
+    slug: 'red-and-cream-0006',
+    title: 'Red Top & Cream Trousers',
+    dek: 'A red top with black piping and cream trousers.',
+    description:
+      'Bold top, clean bottoms, effortless chic. A statement red top with black piping and dramatic sleeves, paired with classic cream trousers and nude pointed heels. Styling tip: red and cream make a timeless, striking combination; keep accessories minimal and let the sleeves shine.',
+    collections: ['workwear', 'occasion'],
+    aiGenerated: true,
+    publishedAt: '2026-12-10T21:12:35Z',
+    state: 'published',
+    photo: { name: 'red-and-cream-0006', permalink: 'https://www.instagram.com/p/DgyEzN9I1Sx/' },
+    items: [
+      {
+        id: 'nf-10985099',
+        label: 'Red Pure Cotton Boat Neck Blouse',
+        brand: 'Marks & Spencer',
+        kind: 'top',
+        colour: 'red',
+        merchant: 'nykaa-fashion',
+        externalId: '10985099',
+        url: 'https://www.nykaafashion.com/marks-spencer-red-pure-cotton-plain-boat-neck-blouse/p/10985099',
+        linkState: 'approved',
+        match: 'similar',
+        offer: seen(900),
+        hotspot: { x: 0.5, y: 0.25 },
+        images: [
+          'https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/f/afd7fe9T434572KFLAME_1.jpg',
+          'https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/f/afd7fe9T434572KFLAME_2.jpg',
+          'https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/f/afd7fe9T434572KFLAME_3.jpg',
+          'https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/f/afd7fe9T434572KFLAME_4.jpg',
+          'https://adn-static1.nykaa.com/nykdesignstudio-images/pub/media/catalog/product/a/f/afd7fe9T434572KFLAME_5.jpg',
+        ],
+      },
+      { ...WATCH, id: 'my-10899600-0006', hotspot: { x: 0.37, y: 0.34 } },
+      { ...PUMPS, id: 'my-43871585-0006', hotspot: { x: 0.45, y: 0.89 } },
     ],
   },
 ];
