@@ -109,6 +109,8 @@ function project(look: FixtureLook, now: Date): PublicLook {
       images: item.images.map((p) => ({ src: productSrc(p), srcset: productSrcSet(p) })),
     };
   });
+  // Out-of-stock pieces go to the end of the list; they keep their photo numbers.
+  items.sort((a, b) => Number(a.inStock === false) - Number(b.inStock === false));
   return {
     code: look.code,
     slug: look.slug,
@@ -209,7 +211,8 @@ export function listPieces(now = new Date()) {
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    });
+    })
+    .sort((a, b) => Number(a.item.inStock === false) - Number(b.item.inStock === false));
 }
 
 export function formatIstDate(iso: string): string {

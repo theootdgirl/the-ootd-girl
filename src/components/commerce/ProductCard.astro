@@ -25,6 +25,7 @@ const matchText = { exact: 'Exact item', similar: 'Similar style', unverified: '
   data-merchant={item.href ? item.merchant.slug : ''}
   data-price={item.pricePaise ?? ''}
   data-dropped={item.wasPaise !== null ? '' : undefined}
+  data-stock={item.inStock === false ? 'out' : undefined}
   data-order={order}
 >
   <a href={u(`/looks/${look.slug}#item-${item.id}`)} class="group relative block aspect-[3/4] overflow-hidden rounded-[3px] bg-gulabi">

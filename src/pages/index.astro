@@ -1,7 +1,8 @@
 ---
 /**
- * Home: the outfit diary. Today's look opens the page with every piece ready
- * to shop, then the earlier days, then the boutique by occasion and budget.
+ * Home: a front page. Brand and a collage of the latest posts, highlight
+ * circles like an Instagram profile, today's look with every piece ready to
+ * shop, then earlier looks and the boutique by occasion and budget.
  */
 import { u } from '@/lib/paths';
 import Base from '@/layouts/Base.astro';
@@ -30,38 +31,189 @@ const ist = (iso: string, opts: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...opts }).format(new Date(iso));
 const dayStamp = (iso: string) => ist(iso, { day: 'numeric', month: 'short' });
 const tilts = ['-3deg', '2deg', '-2deg', '3deg'];
+const collage = looks.slice(0, 3);
+const pieceCount = listPieces().length;
+const shopCount = new Set(listPieces().map((p) => p.item.merchant.slug)).size;
+const usedLooks = new Set<string>();
+const firstOf = (slug: string) => {
+  const pick = looks.find((l) => !usedLooks.has(l.slug) && l.collections.some((c) => c.slug === slug)) ?? today;
+  if (pick) usedLooks.add(pick.slug);
+  return pick?.image.src ?? '';
+};
+const highlights = [
+  ...collections.map((c) => ({ label: c.title.split(' ')[0]!, href: u(`/collections/${c.slug}`), image: firstOf(c.slug) })),
+  ...(featured[0] ? [{ label: 'All pieces', href: u('/shop'), image: featured[0].item.images[0]?.src ?? '' }] : []),
+  ...(featured[1]
+    ? [
+        {
+          label: 'Under ₹1,000',
+          href: u('/shop?budget=under-1000'),
+          image: (pieces.find((p) => (p.item.pricePaise ?? 0) < 100000) ?? featured[1]).item.images[0]?.src ?? '',
+        },
+      ]
+    : []),
+  { label: 'Saved', href: u('/saved'), image: u('/brand/badge-192.webp') },
+];
 ---
 
 <Base title="The OOTD Girl" {...(today ? { image: today.image.src } : {})}>
-  <!-- Welcome -->
-  <section class="mx-auto max-w-[1296px] px-4 pt-6 md:px-6 md:pt-10" aria-labelledby="welcome">
-    <div class="flex items-center gap-4 md:gap-6">
-      <img src={u('/brand/badge-192.webp')} alt="" width="96" height="96" class="size-16 shrink-0 rounded-full bg-transparent md:size-24" />
-      <h1 id="welcome" class="min-w-0 text-[1.75rem] md:text-[3.2rem]">
-        A new outfit every day. <span class="text-madder">Every piece, one tap away.</span>
-      </h1>
+  <!-- Front page: brand, a fanned collage of the latest posts, and the way in. -->
+  <section class="relative overflow-hidden bg-gulabi" aria-labelledby="welcome">
+    <svg class="pointer-events-none absolute -top-10 -left-16 size-64 text-madder/10 md:size-96" viewBox="0 0 100 100" aria-hidden="true">
+      <use href="#bloom" />
+    </svg>
+    <svg class="pointer-events-none absolute -right-10 -bottom-16 size-56 text-neel/10 md:size-80" viewBox="0 0 100 100" aria-hidden="true">
+      <use href="#bloom" />
+    </svg>
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <g id="bloom" fill="currentColor">
+          <circle cx="50" cy="50" r="9" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+            <ellipse cx="50" cy="24" rx="9" ry="17" transform={`rotate(${a} 50 50)`} />
+          ))}
+        </g>
+      </defs>
+    </svg>
+
+    <div class="relative mx-auto grid max-w-[1296px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pt-8 pb-12 md:grid-cols-12 md:gap-8 md:px-6 md:pt-14 md:pb-20">
+      <div class="md:col-span-6">
+        <p class="label text-madder">New look every day · Shop it in India</p>
+        <h1 id="welcome" class="mt-4 text-[2.9rem] leading-[1.02] md:text-[5.2rem]">
+          Your daily dose <span class="text-madder">of style.</span>
+        </h1>
+        <p class="mt-5 max-w-[34ch] text-[1.15rem] leading-relaxed text-ink-soft md:text-[1.3rem]">
+          Every outfit I post on Instagram, with each piece found and linked so you can shop it in a tap.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          {today && (
+            <a href="#today-look" class="cta min-h-12 px-6 text-base">
+              Shop today's look
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                class="cta-arrow size-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          )}
+          <a href={u('/shop')} class="cta cta-soft min-h-12 px-6 text-base">
+            Browse all pieces
+          </a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-3" aria-label="On the site now">
+          <li class="stamp stamp--ink tabular !text-[0.75rem]" style="--tilt:-3deg;--stamp-ground:var(--color-gulabi)">
+            {looks.length} looks
+          </li>
+          <li class="stamp tabular !text-[0.75rem]" style="--tilt:2deg;--stamp-ground:var(--color-gulabi)">
+            {pieceCount} pieces
+          </li>
+          <li class="stamp stamp--ink tabular !text-[0.75rem]" style="--tilt:-1deg;--stamp-ground:var(--color-gulabi)">
+            {shopCount} shops
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative order-first mx-auto aspect-[5/4] w-full max-w-[560px] md:order-none md:col-span-6" aria-hidden="true">
+        <svg class="absolute inset-x-[12%] top-0 bottom-[4%] h-auto w-[76%] text-haldi" viewBox="0 0 200 220" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0 220V96C0 40 44 0 100 0s100 40 100 96v124z" />
+          <path
+            fill="none"
+            stroke="var(--color-madder)"
+            stroke-opacity=".35"
+            stroke-width="1.5"
+            stroke-dasharray="2 5"
+            d="M10 220V98C10 48 50 10 100 10s90 38 90 88v122"
+          />
+        </svg>
+        {collage.map((look, i) => (
+          <a
+            href={u(`/looks/${look.slug}`)}
+            tabindex="-1"
+            class:list={[
+              'swatch-cloth absolute block px-1.5 shadow-[0_18px_30px_-18px_rgb(34_39_77/0.45)] transition-transform duration-500 ease-[var(--ease-out-quint)] hover:z-20 hover:!rotate-0',
+              i === 0 ? 'top-[2%] left-[28%] z-10 w-[44%]' : i === 1 ? 'top-[16%] left-[2%] w-[36%]' : 'top-[18%] right-[2%] w-[36%]',
+            ]}
+            style={`transform:rotate(${['-2deg', '-9deg', '8deg'][i]})`}
+          >
+            <img
+              src={look.image.src}
+              srcset={look.image.srcset}
+              sizes="(min-width: 768px) 260px, 45vw"
+              width={look.image.width}
+              height={look.image.height}
+              alt=""
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              class="aspect-[3/4] w-full rounded-[2px] object-cover"
+            />
+            <span class="stamp press absolute top-3 left-3 !text-[0.65rem]" style={`--tilt:${['-4deg', '3deg', '-3deg'][i]};--d:${i}`}>
+              {i === 0 ? 'Today' : `N°${look.code.replace('OOTD-', '')}`}
+            </span>
+          </a>
+        ))}
+        {today && (
+          <span
+            class="tag absolute right-[6%] bottom-[2%] z-20 text-[0.95rem] md:text-[1.05rem]"
+            style="--tag-hole:var(--color-gulabi);transform:rotate(-4deg)"
+          >
+            {today.items.length} pieces to shop
+          </span>
+        )}
+      </div>
     </div>
-    <form method="get" action={u('/search')} role="search" class="mt-5 flex max-w-xl gap-2 md:mt-6 md:ml-30">
-      <label class="sr-only" for="home-q">
-        Search looks
-      </label>
-      <input
-        id="home-q"
-        type="search"
-        name="q"
-        maxlength={MAX_QUERY_LENGTH}
-        placeholder="Look code from Instagram, like OOTD-0004"
-        autocomplete="off"
-        class="field min-w-0 flex-1 text-base"
-      />
-      <button type="submit" class="cta">
-        Find
-      </button>
-    </form>
   </section>
+  <div class="bel" aria-hidden="true"></div>
+
+  <!-- Highlights, like the circles on an Instagram profile -->
+  <nav aria-label="Highlights" class="mx-auto max-w-[1296px] px-4 pt-8 md:px-6 md:pt-10">
+    <ul class="relative -mx-4 flex gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:justify-center md:gap-10 md:px-0">
+      {highlights.map((h) => (
+        <li class="shrink-0">
+          <a href={h.href} class="group flex w-[76px] flex-col items-center gap-2 text-center md:w-[96px]">
+            <span class="block rounded-full p-[3px] ring-2 ring-madder ring-offset-2 ring-offset-cloth transition-transform duration-300 group-hover:-translate-y-0.5">
+              <img
+                src={h.image}
+                alt=""
+                width="88"
+                height="88"
+                loading="lazy"
+                decoding="async"
+                class="size-[66px] rounded-full object-cover object-top md:size-[84px]"
+              />
+            </span>
+            <span class="text-[0.85rem] leading-tight font-semibold">{h.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <form method="get" action={u('/search')} role="search" class="mx-auto mt-6 flex max-w-xl gap-2 px-4 md:mt-8">
+    <label class="sr-only" for="home-q">
+      Search looks
+    </label>
+    <input
+      id="home-q"
+      type="search"
+      name="q"
+      maxlength={MAX_QUERY_LENGTH}
+      placeholder="Look code from Instagram, like OOTD-0006"
+      autocomplete="off"
+      class="field min-w-0 flex-1 text-base"
+    />
+    <button type="submit" class="cta">
+      Find
+    </button>
+  </form>
 
   {today && (
-    <section class="mx-auto mt-8 max-w-[1296px] px-4 md:mt-12 md:px-6" aria-labelledby="today">
+    <section class="mx-auto mt-14 max-w-[1296px] scroll-mt-24 px-4 md:mt-20 md:px-6" aria-labelledby="today" id="today-look">
       <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-12 md:gap-x-12">
         <figure class="md:col-span-6 lg:col-span-5">
           <div class="swatch-cloth px-2 md:px-3">
@@ -73,7 +225,7 @@ const tilts = ['-3deg', '2deg', '-2deg', '3deg'];
                 width={today.image.width}
                 height={today.image.height}
                 alt={today.image.alt}
-                fetchpriority="high"
+                loading="lazy"
                 class="absolute inset-0 size-full object-cover"
               />
               {today.items.map((item, i) => (

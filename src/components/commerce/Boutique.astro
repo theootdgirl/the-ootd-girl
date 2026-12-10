@@ -170,6 +170,8 @@ const colours = COLOURS.filter((c) => pieces.some((p) => p.item.colour === c.slu
       }
       const price = (c: HTMLElement) => (c.dataset.price ? Number(c.dataset.price) : null);
       const sorted = [...cards].sort((a, b) => {
+        const out = Number(a.dataset.stock === 'out') - Number(b.dataset.stock === 'out');
+        if (out) return out;
         if (f.sort === 'price-asc' || f.sort === 'price-desc') {
           const pa = price(a);
           const pb = price(b);
