@@ -6,10 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild for new Instagram posts (08:00 IST). Prices are checked from
+  # Rebuild for new Instagram posts twice a day (08:00 and 20:00 IST). Prices are checked from
   # the owner's PC at 02:30 IST (scripts/prices/nightly.ps1), which pushes and deploys.
   schedule:
     - cron: '30 2 * * *'
+    - cron: '30 14 * * *'
 
 permissions:
   contents: read
