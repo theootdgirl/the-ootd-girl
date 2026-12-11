@@ -1,0 +1,110 @@
+---
+/**
+ * Share menu. Works without JS: a <details> list of share links built from
+ * the page's canonical URL (WhatsApp, Pinterest, Facebook, X, email) plus
+ * Copy link. Where the browser has a native share sheet (most phones), the
+ * button opens that instead.
+ */
+interface Props {
+  title: string;
+  /** Path to share; defaults to the current page. */
+  path?: string;
+  image?: string | undefined;
+  label?: string;
+  class?: string;
+}
+const { title, path, image, label = 'Share', class: cls } = Astro.props;
+const url = new URL(path ?? Astro.url.pathname, Astro.site).href;
+const text = `${title} | The OOTD Girl`;
+const e = encodeURIComponent;
+const media = image ? new URL(image, Astro.site).href : '';
+const targets = [
+  { name: 'WhatsApp', href: `https://wa.me/?text=${e(`${text} ${url}`)}` },
+  {
+    name: 'Pinterest',
+    href: `https://www.pinterest.com/pin/create/button/?url=${e(url)}&description=${e(text)}${media ? `&media=${e(media)}` : ''}`,
+  },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}` },
+  { name: 'X', href: `https://x.com/intent/post?text=${e(text)}&url=${e(url)}` },
+  { name: 'Email', href: `mailto:?subject=${e(text)}&body=${e(url)}` },
+];
+---
+
+<details class:list={['share relative', cls]} data-share data-url={url} data-title={text}>
+  <summary class="chip list-none text-neel [&::-webkit-details-marker]:hidden">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      class="size-[18px]"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path>
+    </svg>
+    <span>{label}</span>
+  </summary>
+  <div class="absolute left-0 z-40 mt-2 w-56 rounded-md border-[1.5px] border-seam bg-mulmul p-1.5 shadow-[0_14px_28px_-16px_rgb(0_0_0/0.4)]">
+    <ul>
+      {targets.map((t) => (
+        <li>
+          <a
+            href={t.href}
+            target={t.name === 'Email' ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            class="flex min-h-11 items-center rounded px-3 pt-0.5 font-semibold hover:bg-gulabi"
+          >
+            {t.name}
+            {t.name !== 'Email' && <span class="sr-only"> (opens in a new tab)</span>}
+          </a>
+        </li>
+      ))}
+      <li>
+        <button
+          type="button"
+          data-copy
+          class="flex min-h-11 w-full items-center rounded px-3 pt-0.5 text-left font-semibold hover:bg-gulabi"
+        >
+          <span aria-live="polite">Copy link</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</details>
+
+<script>
+  for (const d of document.querySelectorAll<HTMLDetailsElement>('details[data-share]')) {
+    const url = d.dataset.url ?? location.href;
+    const title = d.dataset.title ?? document.title;
+    d.querySelector('summary')?.addEventListener('click', (ev) => {
+      if (!navigator.share || !matchMedia('(pointer: coarse)').matches) return;
+      ev.preventDefault();
+      navigator.share({ title, url }).catch(() => {});
+    });
+    const copy = d.querySelector<HTMLButtonElement>('[data-copy]');
+    copy?.addEventListener('click', async () => {
+      const out = copy.querySelector('span')!;
+      try {
+        await navigator.clipboard.writeText(url);
+        out.textContent = 'Link copied';
+      } catch {
+        out.textContent = 'Copy failed';
+      }
+      setTimeout(() => {
+        out.textContent = 'Copy link';
+        d.open = false;
+      }, 1800);
+    });
+    document.addEventListener('click', (ev) => {
+      if (d.open && !d.contains(ev.target as Node)) d.open = false;
+    });
+    d.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && d.open) {
+        d.open = false;
+        d.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

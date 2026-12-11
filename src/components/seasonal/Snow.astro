@@ -1,0 +1,36 @@
+---
+/**
+ * Falling snow. Plain CSS transforms (GPU-composited, no JS animation loop),
+ * fixed behind nothing clickable, hidden from assistive tech, skipped under
+ * reduced motion, fewer flakes on phones, and switchable off by the visitor
+ * (the choice is kept in localStorage). Positions are fixed at build time.
+ */
+const COUNT = 36;
+let seed = 7;
+const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const flakes = Array.from({ length: COUNT }, (_, i) => ({
+  left: (rand() * 100).toFixed(2),
+  size: (4 + rand() * 7).toFixed(1),
+  fall: (11 + rand() * 12).toFixed(1),
+  delay: (-rand() * 23).toFixed(1),
+  sway: (2.5 + rand() * 3).toFixed(1),
+  drift: (12 + rand() * 26).toFixed(0),
+  star: i % 6 === 0,
+}));
+---
+
+<div class="snow" aria-hidden="true">
+  {flakes.map((f) => (
+    <span
+      class="snow-fall"
+      style={`left:${f.left}%;--fall:${f.fall}s;--delay:${f.delay}s;--sway:${f.sway}s;--drift:${f.drift}px;--size:${f.size}px`}
+    >
+      <span class:list={['snow-flake', f.star && 'snow-flake--star']}>{f.star ? '❄' : ''}</span>
+    </span>
+  ))}
+</div>
+<script is:inline>
+  try {
+    if (localStorage.getItem('ootd:snow') === 'off') document.documentElement.classList.add('no-snow');
+  } catch {}
+</script>

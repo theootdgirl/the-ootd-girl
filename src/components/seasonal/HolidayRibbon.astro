@@ -1,0 +1,37 @@
+---
+/** Thin greeting band above the header, with the snow on/off switch. */
+---
+
+<div class="holiday-ribbon">
+  <div class="mx-auto flex max-w-[1296px] items-center justify-between gap-3 px-4 md:px-6">
+    <p class="label !text-[0.68rem] !tracking-[0.16em]">
+      <span aria-hidden="true">✦ </span>Happy holidays<span class="hidden sm:inline"> · The festive edit is here</span>
+      <span aria-hidden="true"> ✦</span>
+    </p>
+    <button type="button" class="snow-toggle label !text-[0.68rem]" aria-pressed="true" data-snow-toggle>
+      <span aria-hidden="true">❄</span> Snow <span data-snow-state>on</span>
+    </button>
+  </div>
+</div>
+<script is:inline>
+  (() => {
+    const btn = document.querySelector('[data-snow-toggle]');
+    if (!btn) return;
+    const root = document.documentElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sync = () => {
+      const on = !root.classList.contains('no-snow') && !reduce;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('[data-snow-state]').textContent = on ? 'on' : 'off';
+    };
+    if (reduce) btn.hidden = true;
+    sync();
+    btn.addEventListener('click', () => {
+      const off = root.classList.toggle('no-snow');
+      try {
+        localStorage.setItem('ootd:snow', off ? 'off' : 'on');
+      } catch {}
+      sync();
+    });
+  })();
+</script>

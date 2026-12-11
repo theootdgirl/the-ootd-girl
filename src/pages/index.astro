@@ -15,6 +15,7 @@ import { tint } from '@/lib/tints';
 import InstagramFollow from '@/components/social/InstagramFollow.astro';
 import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
+import Share from '@/components/social/Share.astro';
 
 export const prerender = true;
 
@@ -104,6 +105,7 @@ const highlights = [
           <a href={u('/shop')} class="cta cta-soft min-h-12 px-6 text-base">
             Browse all pieces
           </a>
+          <Share title="Your daily dose of style" label="Share the site" class="self-center" />
         </div>
       </div>
 
@@ -237,6 +239,7 @@ const highlights = [
             <span class="text-[0.95rem] text-stone">
               Today's look · <span class="tabular">{today.code}</span>
             </span>
+            <Share title={`${today.title} (${today.code})`} path={u(`/looks/${today.slug}`)} image={today.image.src} label="Share look" />
           </div>
           <h2 id="today" class="mt-4 text-[2rem] md:text-[2.75rem]">
             <a href={u(`/looks/${today.slug}`)} class="hover:text-madder">

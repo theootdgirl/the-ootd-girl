@@ -53,6 +53,10 @@ Text pairs checked by axe in the end-to-end tests (AA). Mulmul on neel and on in
 
 One moment: stamps press onto the cloth (scale 1.5 to 1 with a short blur, staggered) when a look appears. CSS only, skipped under reduced motion. Otherwise only colour transitions and the hover photo swap on product cards.
 
+## Holiday edition (seasonal)
+
+While `HOLIDAY_THEME` is on, `src/styles/holiday.css` re-dyes these tokens in pine (#1c3529 text, #1f5a3d buttons), holly red (#a8213a), gold and snow (#f8f5ef ground), swaps the bel for a holly band, and adds a greeting ribbon and falling snow with an on/off switch (ADR 0013).
+
 ## Reverting
 
-The previous design is kept at git tag `design-v1-2026-12-11` and branch `design-v1`.
+The block-print design before the holiday edition is at tag `design-v2-blockprint-2026-12-11` and branch `design-v2`. The pastel design before that is at tag `design-v1-2026-12-11` and branch `design-v1`.

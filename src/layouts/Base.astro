@@ -6,6 +6,10 @@ import Footer from '@/components/editorial/Footer.astro';
 import BottomNav from '@/components/editorial/BottomNav.astro';
 import { DATA_MODE } from '@/lib/catalog';
 import { INSTAGRAM } from '@/lib/social';
+import { HOLIDAY_THEME } from '@/lib/site';
+import '@/styles/holiday.css';
+import Snow from '@/components/seasonal/Snow.astro';
+import HolidayRibbon from '@/components/seasonal/HolidayRibbon.astro';
 
 interface Props {
   title: string;
@@ -22,14 +26,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" class:list={[HOLIDAY_THEME && 'holiday']}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#FDF6F4" />
+    <meta name="theme-color" content={HOLIDAY_THEME ? '#A8213A' : '#FDF6F4'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -50,11 +54,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         Demo edition · products, brands, prices and links are fictional
       </p>
     )}
+    {HOLIDAY_THEME && <HolidayRibbon />}
     <Header overlay={overlay} />
     <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />
     <BottomNav />
+    {HOLIDAY_THEME && <Snow />}
   </body>
 </html>

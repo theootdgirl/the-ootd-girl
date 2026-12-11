@@ -5,7 +5,7 @@ import FeedTile from '@/components/editorial/FeedTile.astro';
 import DisclosureNote from '@/components/commerce/DisclosureNote.astro';
 import { SHOW_AFFILIATE_NOTICES } from '@/lib/site';
 import ShopTheLook from '@/components/commerce/ShopTheLook';
-import ShareButton from '@/components/commerce/ShareButton';
+import Share from '@/components/social/Share.astro';
 import { formatIstDate, getLook, listLooks } from '@/lib/catalog';
 import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
@@ -70,7 +70,7 @@ const more = listLooks().filter((l) => l.slug !== look.slug);
           </p>
           <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
             {SHOW_AFFILIATE_NOTICES && <DisclosureNote ai={look.aiGenerated} class="max-w-md" />}
-            <ShareButton client:visible title={`${look.title} (${look.code})`} />
+            <Share title={`${look.title} (${look.code})`} image={look.image.src} label="Share look" />
             <a href={INSTAGRAM.url} target="_blank" rel="noopener me" class="chip text-madder">
               <InstagramIcon class="size-4" />@{INSTAGRAM.handle}
               <span class="sr-only">on Instagram (opens in a new tab)</span>
