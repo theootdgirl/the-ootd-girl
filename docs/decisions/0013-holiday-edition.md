@@ -15,4 +15,4 @@ The owner asked for a holiday theme, a falling-snow effect and a share option, p
 ## Reverting
 
 - Holiday look only: set `HOLIDAY_THEME = false` and push.
-- Whole change: the block-print design before this is at tag `design-v2-blockprint-2026-12-11` and branch `design-v2`. The earlier pastel design is still at `design-v1-2026-12-11` / `design-v1`.
+- Whole change: the block-print design before this is at branch `design-v2` (commit bd587fa). The earlier pastel design is still at `design-v1-2026-12-11` / `design-v1`.

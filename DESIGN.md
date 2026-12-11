@@ -59,4 +59,4 @@ While `HOLIDAY_THEME` is on, `src/styles/holiday.css` re-dyes these tokens in pi
 
 ## Reverting
 
-The block-print design before the holiday edition is at tag `design-v2-blockprint-2026-12-11` and branch `design-v2`. The pastel design before that is at tag `design-v1-2026-12-11` and branch `design-v1`.
+The block-print design before the holiday edition is at branch `design-v2` (commit bd587fa). The pastel design before that is at tag `design-v1-2026-12-11` and branch `design-v1`.
