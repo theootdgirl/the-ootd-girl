@@ -16,3 +16,7 @@ The owner asked for a holiday theme, a falling-snow effect and a share option, p
 
 - Holiday look only: set `HOLIDAY_THEME = false` and push.
 - Whole change: the block-print design before this is at branch `design-v2` (commit bd587fa). The earlier pastel design is still at `design-v1-2026-12-11` / `design-v1`.
+
+## Amendment, 2026-12-11 evening
+
+The owner asked for a red and green theme with Christmas trees and ornaments, lights and Santa Claus. The home hero is now a pine-green field with cream text, gold accent and red buttons, with a snowbank along its foot carrying three decorated trees (twinkling baubles, glowing star), gifts and an original waving cartoon Santa with a sack. A string of red, green, gold and blue fairy lights hangs under the header on every page. All drawings are inline SVG in `src/components/seasonal/`; animation is opacity and transform only and stops under reduced motion. Everything sits behind `HOLIDAY_THEME`.

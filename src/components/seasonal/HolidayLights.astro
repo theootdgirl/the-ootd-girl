@@ -1,0 +1,12 @@
+---
+/** A string of fairy lights under the header. Decorative; twinkle is off under reduced motion. */
+const colours = ['#e0263c', '#2f9a5c', '#f6c443', '#3d8fe0'];
+---
+
+<div class="xmas-lights" aria-hidden="true">
+  {Array.from({ length: 64 }, (_, i) => (
+    <span class="xmas-light" style={`--c:${colours[i % 4]};--t:${((i * 0.53) % 1.8).toFixed(2)}s`}>
+      <i />
+    </span>
+  ))}
+</div>

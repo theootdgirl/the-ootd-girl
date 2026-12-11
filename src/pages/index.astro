@@ -16,6 +16,8 @@ import InstagramFollow from '@/components/social/InstagramFollow.astro';
 import InstagramIcon from '@/components/social/InstagramIcon.astro';
 import { INSTAGRAM } from '@/lib/social';
 import Share from '@/components/social/Share.astro';
+import HeroScene from '@/components/seasonal/HeroScene.astro';
+import { HOLIDAY_THEME } from '@/lib/site';
 
 export const prerender = true;
 
@@ -57,11 +59,19 @@ const highlights = [
 
 <Base title="The OOTD Girl" {...(today ? { image: today.image.src } : {})}>
   <!-- Front page: brand, a fanned collage of the latest posts, and the way in. -->
-  <section class="relative overflow-hidden bg-gulabi" aria-labelledby="welcome">
-    <svg class="pointer-events-none absolute -top-10 -left-16 size-64 text-madder/10 md:size-96" viewBox="0 0 100 100" aria-hidden="true">
+  <section class="hero relative overflow-hidden bg-gulabi" aria-labelledby="welcome">
+    <svg
+      class="hero-bloom pointer-events-none absolute -top-10 -left-16 size-64 text-madder/10 md:size-96"
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+    >
       <use href="#bloom" />
     </svg>
-    <svg class="pointer-events-none absolute -right-10 -bottom-16 size-56 text-neel/10 md:size-80" viewBox="0 0 100 100" aria-hidden="true">
+    <svg
+      class="hero-bloom pointer-events-none absolute -right-10 -bottom-16 size-56 text-neel/10 md:size-80"
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+    >
       <use href="#bloom" />
     </svg>
     <svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -75,7 +85,7 @@ const highlights = [
       </defs>
     </svg>
 
-    <div class="relative mx-auto grid max-w-[1296px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pt-8 pb-12 md:grid-cols-12 md:gap-8 md:px-6 md:pt-14 md:pb-20">
+    <div class="hero-inner relative mx-auto grid max-w-[1296px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pt-8 pb-12 md:grid-cols-12 md:gap-8 md:px-6 md:pt-14 md:pb-20">
       <div class="md:col-span-6">
         <p class="label text-madder">New look every day · Shop it in India</p>
         <h1 id="welcome" class="mt-4 text-[2.9rem] leading-[1.02] md:text-[5.2rem]">
@@ -148,6 +158,7 @@ const highlights = [
         ))}
       </div>
     </div>
+    {HOLIDAY_THEME && <HeroScene />}
   </section>
   <div class="bel" aria-hidden="true"></div>
 

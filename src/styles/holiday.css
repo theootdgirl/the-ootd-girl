@@ -115,3 +115,190 @@ html.holiday {
     }
   }
 }
+
+/* ---- Red and green Christmas (owner request, 2026-12-11) ---- */
+
+/* Home hero: a pine-green field with cream text, gold accent and red buttons. */
+.holiday .hero {
+  background: #1d5a3c;
+  color: var(--color-mulmul);
+}
+.holiday .hero-bloom {
+  display: none;
+}
+.holiday .hero .text-madder {
+  color: #f6cf55;
+}
+.holiday .hero .text-ink-soft {
+  color: rgb(255 253 249 / 0.88);
+}
+.holiday .hero .cta:not(.cta-soft) {
+  background: #c8203a;
+}
+.holiday .hero .cta:not(.cta-soft):hover {
+  background: #a3182f;
+}
+.holiday .hero .cta-soft {
+  background: var(--color-mulmul);
+  box-shadow: none;
+}
+.holiday .hero .cta-soft:hover {
+  background: #f6cf55;
+  color: var(--color-ink);
+}
+.holiday .hero :focus-visible {
+  outline-color: #f6cf55;
+}
+.holiday .hero-inner {
+  padding-bottom: 150px;
+}
+@media (min-width: 768px) {
+  .holiday .hero-inner {
+    padding-bottom: 190px;
+  }
+}
+
+/* Snowbank, trees, gifts and Santa along the foot of the hero. */
+.hero-scene {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 160px;
+  pointer-events: none;
+}
+.hero-scene > * {
+  position: absolute;
+  bottom: 14px;
+}
+.hero-snowbank {
+  left: 0;
+  bottom: 0 !important;
+  width: 100%;
+  height: 46px;
+}
+.hero-tree--a {
+  left: 3%;
+  height: 132px;
+}
+.hero-tree--b {
+  left: calc(3% + 74px);
+  height: 96px;
+}
+.hero-tree--c {
+  right: calc(4% + 170px);
+  height: 120px;
+  display: none;
+}
+.hero-gifts {
+  right: calc(4% + 116px);
+  height: 34px;
+  display: none;
+}
+.hero-santa {
+  right: 4%;
+  height: 128px;
+}
+@media (min-width: 768px) {
+  .hero-scene {
+    height: 210px;
+  }
+  .hero-tree--a {
+    height: 176px;
+  }
+  .hero-tree--b {
+    left: calc(3% + 100px);
+    height: 128px;
+  }
+  .hero-tree--c,
+  .hero-gifts {
+    display: block;
+  }
+  .hero-tree--c {
+    right: calc(4% + 230px);
+    height: 160px;
+  }
+  .hero-gifts {
+    right: calc(4% + 150px);
+    height: 44px;
+  }
+  .hero-santa {
+    height: 172px;
+  }
+}
+
+/* Fairy lights under the header. */
+.xmas-lights {
+  display: flex;
+  overflow: hidden;
+  height: 30px;
+  margin-top: -6px;
+  position: relative;
+  z-index: 20;
+}
+.xmas-light {
+  position: relative;
+  flex: 0 0 48px;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M0 4Q24 20 48 4' fill='none' stroke='%231c3529' stroke-width='1.4'/%3E%3C/svg%3E")
+    no-repeat;
+}
+.xmas-light i {
+  position: absolute;
+  left: 20px;
+  top: 13px;
+  width: 8px;
+  height: 13px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--c) 70%, transparent);
+}
+.xmas-light i::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: -3px;
+  width: 6px;
+  height: 4px;
+  border-radius: 1px;
+  background: #2c3a33;
+}
+
+/* Twinkle and wave: opacity and transform only; skipped under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-light i {
+    animation: twinkle 1.8s ease-in-out var(--t) infinite alternate;
+  }
+  .xmas-tree .bauble {
+    animation: twinkle 2.4s ease-in-out var(--t) infinite alternate;
+  }
+  .tree-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star-glow 3s ease-in-out infinite alternate;
+  }
+  .santa-wave {
+    transform-box: view-box;
+    transform-origin: 38px 90px;
+    animation: wave 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.35;
+    }
+  }
+  @keyframes star-glow {
+    to {
+      transform: scale(1.15) rotate(8deg);
+    }
+  }
+  @keyframes wave {
+    from {
+      transform: rotate(-10deg);
+    }
+    to {
+      transform: rotate(14deg);
+    }
+  }
+}
