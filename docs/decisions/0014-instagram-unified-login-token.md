@@ -11,7 +11,7 @@ ADR 0007 planned a Behold.so feed because the owner had no Facebook account. The
 - @the.ootd.girl is an Instagram Tester on the app; the token was generated in the dashboard and stored as the Actions secret `INSTAGRAM_TOKEN` straight from the owner's clipboard (it never appeared in chat or in a file).
 - The Instagram user ID `17841473091097718` is the Actions variable `INSTAGRAM_USER_ID`.
 - `scripts/instagram/fetch.mjs` reads `graph.facebook.com/v27.0/<id>/media` for `EAA` tokens, sending the token in the Authorization header. Instagram User tokens (`IGAA`) and Behold still work as before; Behold wins if `BEHOLD_FEED_URL` is set.
-- The Pages workflow already runs daily at 08:00 IST, so new posts appear by the next morning, or at once after any push to main.
+- The Pages workflow runs at 08:00 and 20:00 IST, so new posts appear within about 12 hours, or at once after any push to main.
 
 ## Consequences
 
