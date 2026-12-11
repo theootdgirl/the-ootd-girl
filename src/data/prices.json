@@ -3,7 +3,7 @@
     "price": 744,
     "mrp": 3299,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -11,39 +11,39 @@
     "price": 1348,
     "mrp": 2058,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
   "10899600": {
-    "price": 11546,
+    "price": 7587,
     "mrp": 16495,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
-    "droppedFrom": null,
-    "droppedAt": null
+    "checkedAt": "2026-12-11T21:00:06.678Z",
+    "droppedFrom": 11546,
+    "droppedAt": "2026-12-11T21:00:06.678Z"
   },
   "13455588": {
-    "price": 1264,
+    "price": 1198,
     "mrp": 2295,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
-    "droppedFrom": null,
-    "droppedAt": null
+    "checkedAt": "2026-12-11T21:00:06.678Z",
+    "droppedFrom": 1264,
+    "droppedAt": "2026-12-11T21:00:06.678Z"
   },
   "19739112": {
-    "price": 1259,
+    "price": 1399,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
   "19740456": {
-    "price": 1049,
+    "price": 1499,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -51,7 +51,7 @@
     "price": 1619,
     "mrp": 3999,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -59,7 +59,7 @@
     "price": 1564,
     "mrp": 2995,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -67,23 +67,23 @@
     "price": 233,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
   "28890228": {
-    "price": 1126,
+    "price": 1252,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
-    "droppedFrom": 1252,
-    "droppedAt": "2026-12-10T21:00:08.080Z"
+    "checkedAt": "2026-12-11T21:00:06.678Z",
+    "droppedFrom": null,
+    "droppedAt": null
   },
   "32184808": {
     "price": 1770,
     "mrp": 3395,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -91,7 +91,7 @@
     "price": 889,
     "mrp": 1899,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -99,7 +99,7 @@
     "price": 1527,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -107,7 +107,7 @@
     "price": 359,
     "mrp": 1299,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -115,7 +115,7 @@
     "price": 1066,
     "mrp": 2099,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -123,7 +123,7 @@
     "price": 594,
     "mrp": 2399,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -131,15 +131,15 @@
     "price": 1034,
     "mrp": 2299,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
   "43871585": {
-    "price": 639,
+    "price": 648,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -147,7 +147,7 @@
     "price": 799,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-11T20:10:00.000Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -155,7 +155,7 @@
     "price": 810,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -163,7 +163,7 @@
     "price": 1551,
     "mrp": 4495,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -171,7 +171,7 @@
     "price": 839,
     "mrp": 3495,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
@@ -179,7 +179,7 @@
     "price": 519,
     "mrp": 519,
     "inStock": true,
-    "checkedAt": "2026-12-10T23:05:03.791Z",
+    "checkedAt": "2026-12-11T21:00:06.678Z",
     "droppedFrom": null,
     "droppedAt": null
   },
