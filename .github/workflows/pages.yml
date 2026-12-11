@@ -36,6 +36,7 @@ jobs:
         env:
           BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
       - name: Build static demo
         run: npx astro build --outDir dist-pages
         env:

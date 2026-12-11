@@ -3,8 +3,11 @@
 // Two sources, first one configured wins:
 //   BEHOLD_FEED_URL  a Behold.so JSON feed (https://feeds.behold.so/<id>).
 //                    Connected with Instagram login only, no Facebook needed.
-//   INSTAGRAM_TOKEN  a long-lived Instagram User token from a Meta app
-//                    (needs a Facebook developer login). Refreshed each run.
+//   INSTAGRAM_TOKEN  a token from the Meta app "OOTD Site". Either
+//                    - a system-user token (starts with EAA, never expires)
+//                      from "API setup with Unified login"; read through
+//                      graph.facebook.com and needs INSTAGRAM_USER_ID, or
+//                    - an Instagram User token (IGAA...), refreshed each run.
 // Writes
 //   src/data/instagram.generated.json   post list for the site
 //   public/instagram/<id>.<ext>         self-hosted copies of the images
@@ -30,8 +33,9 @@ const hostOk = (url, suffixes) => {
 };
 const okPermalink = (url) => typeof url === 'string' && url.startsWith('https://www.instagram.com/');
 
-async function getJson(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+async function getJson(url, token) {
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}${new URL(url).pathname.split('/').slice(0, 2).join('/')}`);
   return res.json();
 }
@@ -74,6 +78,22 @@ async function fromInstagram(token) {
   }));
 }
 
+/** Unified login system-user token → Graph API on graph.facebook.com. */
+async function fromGraph(token, userId) {
+  if (!/^\d+$/.test(userId ?? '')) throw new Error('INSTAGRAM_USER_ID is missing or not numeric');
+  const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+  const data = await getJson(`https://graph.facebook.com/v27.0/${userId}/media?fields=${fields}&limit=${LIMIT}`, token);
+  return (data.data ?? []).map((m) => ({
+    id: String(m.id),
+    caption: m.caption ?? '',
+    type: m.media_type,
+    permalink: m.permalink,
+    timestamp: m.timestamp,
+    image: m.media_type === 'VIDEO' ? m.thumbnail_url : m.media_url,
+    hosts: ['cdninstagram.com', 'fbcdn.net'],
+  }));
+}
+
 const EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
 
 async function main() {
@@ -81,6 +101,7 @@ async function main() {
   const token = process.env.INSTAGRAM_TOKEN?.trim();
   let raw;
   if (feedUrl) raw = await fromBehold(feedUrl);
+  else if (token?.startsWith('EAA')) raw = await fromGraph(token, process.env.INSTAGRAM_USER_ID?.trim());
   else if (token) raw = await fromInstagram(token);
   else {
     console.log('Instagram feed: no BEHOLD_FEED_URL or INSTAGRAM_TOKEN set, skipping.');
