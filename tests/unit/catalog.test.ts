@@ -93,9 +93,15 @@ describe('search', () => {
   });
   it('finds by look code, garment, brand and filter', () => {
     expect(searchLooks('ootd-0003', {}, now).map((l) => l.code)).toEqual(['OOTD-0003']);
-    expect(searchLooks('skirt', {}, now).map((l) => l.code)).toEqual(['OOTD-0004', 'OOTD-0003']);
-    expect(searchLooks('dressberry', {}, now).map((l) => l.code)).toEqual(['OOTD-0006', 'OOTD-0004', 'OOTD-0003', 'OOTD-0001']);
-    expect(searchLooks('', { collection: 'weekend' }, now).map((l) => l.code)).toEqual(['OOTD-0005', 'OOTD-0002']);
+    expect(searchLooks('skirt', {}, now).map((l) => l.code)).toEqual(['OOTD-0008', 'OOTD-0004', 'OOTD-0003']);
+    expect(searchLooks('dressberry', {}, now).map((l) => l.code)).toEqual([
+      'OOTD-0008',
+      'OOTD-0006',
+      'OOTD-0004',
+      'OOTD-0003',
+      'OOTD-0001',
+    ]);
+    expect(searchLooks('', { collection: 'weekend' }, now).map((l) => l.code)).toEqual(['OOTD-0008', 'OOTD-0005', 'OOTD-0002']);
     expect(searchLooks('<script>', {}, now)).toHaveLength(0);
   });
 });
