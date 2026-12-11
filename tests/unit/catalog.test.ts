@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOOKS } from '@/data/fixtures';
+import prices from '@/data/prices.json';
 import { findItems, getLook, listLooks, normalizeQuery, searchLooks } from '@/lib/catalog';
 
 const now = new Date('2026-12-11T00:00:00Z');
@@ -31,7 +32,10 @@ describe('public catalog projection', () => {
       listLooks(when)
         .flatMap((l) => l.items)
         .find((i) => i.id === 'my-32825100')?.pricePaise;
-    expect(price(now)).toBe(152700);
+    // The nightly check rewrites prices.json, so read the expected price from it.
+    const check = (prices as Record<string, { price: number; checkedAt: string }>)['32825100'];
+    const afterCheck = new Date(Date.parse(check.checkedAt) + 60 * 60 * 1000);
+    expect(price(afterCheck)).toBe(check.price * 100);
     expect(price(new Date('2027-01-15T00:00:00Z'))).toBeNull();
   });
 
