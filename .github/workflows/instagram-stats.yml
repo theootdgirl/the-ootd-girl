@@ -1,0 +1,38 @@
+# Pulls Instagram profile, post and insight numbers for growth analysis
+# (ADR 0015). Manual only (plus pushes to claude/ branches that change the
+# script). The repo is public, so the result is kept as a 1-day artifact and
+# never committed.
+name: Instagram stats
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - scripts/instagram/stats.mjs
+      - .github/workflows/instagram-stats.yml
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: Fetch stats
+        run: node scripts/instagram/stats.mjs
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+          OUT: exports/instagram-stats.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instagram-stats
+          path: exports/instagram-stats.json
+          retention-days: 1
