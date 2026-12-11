@@ -1,0 +1,36 @@
+# Archives all Instagram posts (full captions + images) so the posting style
+# can be studied (Instagram style skill). Manual, or on push to claude/
+# branches that change the script. Kept only as a 1-day artifact.
+name: Instagram posts archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - scripts/instagram/posts.mjs
+      - .github/workflows/instagram-posts.yml
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+      - name: Archive posts
+        run: node scripts/instagram/posts.mjs
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instagram-posts
+          path: exports/igposts/
+          retention-days: 1
