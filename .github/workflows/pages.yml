@@ -22,6 +22,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      instagram: ${{ steps.instagram.outputs.summary }}
+      recent: ${{ steps.instagram.outputs.recent }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +36,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:unit
       - name: Fetch latest Instagram posts
-        run: node scripts/instagram/fetch.mjs
+        id: instagram
+        run: |
+          node scripts/instagram/fetch.mjs | tee instagram-fetch.log
+          line=$({ grep -o 'Instagram feed: .*' instagram-fetch.log | tail -1; } || echo 'Instagram feed: no output')
+          recent=$(node -e "try{const p=require('./src/data/instagram.generated.json');console.log(p.filter(x=>Date.now()-Date.parse(x.timestamp)<12*3600e3).length)}catch{console.log(0)}")
+          echo "summary=$line" >> "$GITHUB_OUTPUT"
+          echo "recent=$recent" >> "$GITHUB_OUTPUT"
         env:
           BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
@@ -60,3 +69,45 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # WhatsApp message to the owner after each scheduled sync, through Meta's WhatsApp Cloud API
+  # on the "OOTD Site" app (ADR 0015). Skips quietly until the secrets and variable are set.
+  notify:
+    needs: [build, deploy]
+    if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send WhatsApp update
+        env:
+          TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          TO: ${{ secrets.WHATSAPP_TO }}
+          PHONE_NUMBER_ID: ${{ vars.WHATSAPP_PHONE_NUMBER_ID }}
+          TEMPLATE: ${{ vars.WHATSAPP_TEMPLATE || 'ootd_sync_status' }}
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          IG: ${{ needs.build.outputs.instagram }}
+          RECENT: ${{ needs.build.outputs.recent }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$TO" ] || [ -z "$PHONE_NUMBER_ID" ]; then echo "WhatsApp not configured, skipping."; exit 0; fi
+          when=$(TZ=Asia/Kolkata date '+%d %b, %I:%M %p IST')
+          if [ "$BUILD" = success ] && [ "$DEPLOY" = success ]; then
+            case "$IG" in
+              *saved*) status="✅ worked";;
+              *) status="⚠️ site updated, Instagram pull had a problem";;
+            esac
+            details="${IG:-no Instagram output}. New posts in the last 12 hours: ${RECENT:-0}"
+          else
+            status="❌ failed"
+            details="build $BUILD, publish $DEPLOY. GitHub run $RUN_ID"
+          fi
+          body=$(jq -n --arg to "$TO" --arg tpl "$TEMPLATE" --arg a "$when" --arg b "$status" --arg c "$details" '{
+            messaging_product: "whatsapp", to: $to, type: "template",
+            template: { name: $tpl, language: { code: "en" },
+              components: [{ type: "body", parameters: [
+                { type: "text", text: $a }, { type: "text", text: $b }, { type: "text", text: $c } ] }] } }')
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST \
+            "https://graph.facebook.com/v27.0/$PHONE_NUMBER_ID/messages" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "$body")
+          echo "WhatsApp API answered HTTP $code"
+          if [ "$code" != 200 ]; then jq -c '.error | {code, message}' resp.json || true; echo "::warning::WhatsApp update not sent (HTTP $code)"; fi
