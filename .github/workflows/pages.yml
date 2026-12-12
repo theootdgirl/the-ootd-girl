@@ -89,8 +89,8 @@ jobs:
           RECENT: ${{ needs.build.outputs.recent }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          # Secrets pasted from a Windows clipboard can carry a trailing CR/LF, which breaks the header.
-          TOKEN=$(printf %s "$TOKEN" | tr -d '[:space:]'); TO=$(printf %s "$TO" | tr -cd '0-9')
+          # Secrets pasted from a Windows clipboard can carry CR/LF or a byte-order mark; Meta tokens are alphanumeric.
+          TOKEN=$(printf %s "$TOKEN" | LC_ALL=C tr -cd 'A-Za-z0-9'); TO=$(printf %s "$TO" | tr -cd '0-9')
           PHONE_NUMBER_ID=$(printf %s "$PHONE_NUMBER_ID" | tr -cd '0-9')
           if [ -z "$TOKEN" ] || [ -z "$TO" ] || [ -z "$PHONE_NUMBER_ID" ]; then echo "WhatsApp not configured, skipping."; exit 0; fi
           when=$(TZ=Asia/Kolkata date '+%d %b, %I:%M %p IST')
