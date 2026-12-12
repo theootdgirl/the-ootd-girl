@@ -72,7 +72,7 @@ async function readPage(url) {
     .filter((s) => {
       try {
         const u = new URL(s);
-        return u.protocol === 'https:' && PHOTO_HOSTS.includes(u.hostname) && /\.(jpe?g|png|webp)$/i.test(u.pathname);
+        return u.protocol === 'https:' && PHOTO_HOSTS.includes(u.hostname) && /\.(jpe?g|png|webp|avif)$/i.test(u.pathname);
       } catch {
         return false;
       }

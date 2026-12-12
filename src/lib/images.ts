@@ -29,7 +29,7 @@ const OTHER_CDNS: { prefix: string; sized: (base: string, w: number) => string }
   { prefix: 'https://assets.ajio.com/', sized: (b) => b },
   { prefix: 'https://images.meesho.com/', sized: (b) => b },
 ];
-const OTHER_PATH = /^[A-Za-z0-9/_.:-]+\.(jpe?g|png|webp)$/i;
+const OTHER_PATH = /^[A-Za-z0-9/_.:-]+\.(jpe?g|png|webp|avif)$/i;
 
 /** A sized product photo (3:4): a Myntra path, or a full URL on an allowed retailer CDN. */
 export function productSrc(path: string, width = 540): string {

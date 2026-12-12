@@ -66,6 +66,8 @@ interface PriceCheck {
   droppedAt: string | null;
   /** Product photos read from the shop page (Myntra CDN paths or full URLs on an allowed CDN). */
   photos?: string[];
+  /** Read by hand from a shop that blocks the nightly check (AJIO, Meesho); trusted for 14 days. */
+  manual?: boolean;
   /** Name and brand from the shop page, used when the caption link has none. */
   name?: string;
   brand?: string;
@@ -74,6 +76,7 @@ const CHECKS = PRICES as Record<string, PriceCheck>;
 /** A daily check is trusted for 3 days; a "price dropped" tag lasts 7. */
 const CHECK_TTL_MS = 3 * 86400000;
 const DROP_TTL_MS = 7 * 86400000;
+const MANUAL_TTL_MS = 14 * 86400000;
 
 /** prices.json keys: the bare ID for Myntra, `<merchant>:<id>` for other retailers. */
 export function priceKey(merchant: string, externalId: string): string {
@@ -84,12 +87,13 @@ function latestCheck(item: { merchant: string; externalId: string }, now: Date) 
   const c = CHECKS[priceKey(item.merchant, item.externalId)];
   if (!c || c.price === null) return undefined;
   const checked = Date.parse(c.checkedAt);
-  if (Number.isNaN(checked) || now.getTime() - checked > CHECK_TTL_MS) return undefined;
+  const ttl = c.manual ? MANUAL_TTL_MS : CHECK_TTL_MS;
+  if (Number.isNaN(checked) || now.getTime() - checked > ttl) return undefined;
   const offer: Offer = {
     pricePaise: c.price * 100,
     displayAllowed: true,
     observedAt: c.checkedAt,
-    expiresAt: new Date(checked + CHECK_TTL_MS).toISOString(),
+    expiresAt: new Date(checked + ttl).toISOString(),
   };
   const dropped =
     c.droppedFrom !== null && c.droppedAt !== null && c.droppedFrom > c.price! && now.getTime() - Date.parse(c.droppedAt) < DROP_TTL_MS;
