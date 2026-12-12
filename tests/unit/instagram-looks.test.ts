@@ -72,7 +72,7 @@ describe('shop lines from real captions', () => {
 describe('captionStory', () => {
   it('keeps paragraphs and lines, without emoji or the shop list', async () => {
     const { captionStory } = await import('@/lib/instagram-looks');
-    const story = captionStory('✨ Hello! ♡\n\nWhat to expect?\n\n👗 Outfits\n🎨 Colours\n\n#ootd\n\n🛍️ Shop the Look');
-    expect(story).toEqual([['Hello!'], ['What to expect?'], ['Outfits', 'Colours']]);
+    const story = captionStory('✨ Hello! ♡\n\nWhat to expect?\n\n👗 Outfits\n🛍️ Finds\n\n#ootd\n\n🛍️ Shop the Look');
+    expect(story).toEqual([['Hello!'], ['What to expect?'], ['Outfits', 'Finds']]);
   });
 });
