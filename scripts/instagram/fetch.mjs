@@ -22,6 +22,7 @@ const PAGE = 50;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const OUT_JSON = 'src/data/instagram.generated.json';
 const OUT_DIR = 'public/instagram';
+const OUT_COUNT = 'src/data/instagram-count.generated.json';
 
 const warn = (msg) => console.log(`::warning::Instagram feed: ${msg}`);
 
@@ -143,6 +144,18 @@ async function main() {
   }
   await writeFile(OUT_JSON, JSON.stringify(posts, null, 2));
   console.log(`Instagram feed: saved ${posts.length} posts.`);
+  // Compare with the number of posts Instagram says the account has.
+  if (token?.startsWith('EAA')) {
+    try {
+      const me = await getJson(`https://graph.facebook.com/v27.0/${process.env.INSTAGRAM_USER_ID?.trim()}?fields=media_count`, token);
+      const mediaCount = Number(me.media_count);
+      await writeFile(OUT_COUNT, JSON.stringify({ mediaCount, saved: posts.length }));
+      if (posts.length < mediaCount) warn(`Instagram has ${mediaCount} posts but only ${posts.length} were saved.`);
+      else console.log(`Instagram feed: all ${mediaCount} posts on Instagram were saved.`);
+    } catch (e) {
+      warn(`could not read the account's post count (${e.message}).`);
+    }
+  }
 }
 
 main().catch((e) => {

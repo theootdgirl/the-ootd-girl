@@ -19,4 +19,5 @@ dist-pages/
 
 # Instagram feed, fetched at build time (ADR 0007)
 src/data/instagram.generated.json
+src/data/instagram-count.generated.json
 public/instagram/
