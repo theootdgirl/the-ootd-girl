@@ -22,6 +22,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      instagram: ${{ steps.instagram.outputs.summary }}
+      recent: ${{ steps.instagram.outputs.recent }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,7 +36,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:unit
       - name: Fetch latest Instagram posts
-        run: node scripts/instagram/fetch.mjs
+        id: instagram
+        run: |
+          node scripts/instagram/fetch.mjs | tee instagram-fetch.log
+          line=$({ grep -o 'Instagram feed: .*' instagram-fetch.log | tail -1; } || echo 'Instagram feed: no output')
+          recent=$(node -e "try{const p=require('./src/data/instagram.generated.json');console.log(p.filter(x=>Date.now()-Date.parse(x.timestamp)<12*3600e3).length)}catch{console.log(0)}")
+          echo "summary=$line" >> "$GITHUB_OUTPUT"
+          echo "recent=$recent" >> "$GITHUB_OUTPUT"
         env:
           BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
@@ -60,3 +69,36 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # WhatsApp message to the owner after each scheduled sync (CallMeBot, ADR 0015).
+  # Skips quietly until the WHATSAPP_PHONE and WHATSAPP_APIKEY secrets are set.
+  notify:
+    needs: [build, deploy]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send WhatsApp update
+        env:
+          PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+          IG: ${{ needs.build.outputs.instagram }}
+          RECENT: ${{ needs.build.outputs.recent }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$PHONE" ] || [ -z "$APIKEY" ]; then echo "WhatsApp secrets not set, skipping."; exit 0; fi
+          when=$(TZ=Asia/Kolkata date '+%d %b, %I:%M %p IST')
+          if [ "$BUILD" = success ] && [ "$DEPLOY" = success ]; then
+            case "$IG" in
+              *saved*) head="✅ OOTD sync worked ($when)";;
+              *) head="⚠️ OOTD site updated, but the Instagram pull had a problem ($when)";;
+            esac
+            text=$(printf '%s\n%s\nNew posts in the last 12 hours: %s\nSite: https://theootdgirl.github.io/the-ootd-girl/' \
+              "$head" "${IG:-Instagram feed: no output}" "${RECENT:-0}")
+          else
+            text=$(printf '❌ OOTD sync failed (%s)\nBuild: %s, publish: %s\nDetails: %s' "$when" "$BUILD" "$DEPLOY" "$RUN_URL")
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -G https://api.callmebot.com/whatsapp.php \
+            --data-urlencode "phone=$PHONE" --data-urlencode "apikey=$APIKEY" --data-urlencode "text=$text")
+          echo "CallMeBot answered HTTP $code"
