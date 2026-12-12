@@ -76,3 +76,45 @@ describe('captionStory', () => {
     expect(story).toEqual([['Hello!'], ['What to expect?'], ['Outfits', 'Finds']]);
   });
 });
+
+describe('block-format shop lists', () => {
+  it('reads a label line, a name line and a 🔗 link line', () => {
+    const c = `💙 Navy never goes out of style! ✨
+
+🛍️ SHOP THE LOOK 🔗👇 @myntra
+
+Find the outfit links in my bio!
+
+Top 
+
+Annabelle by Pantaloons – Floral Printed Top
+
+🔗 https://www.myntra.com/mailers/tops/annabelle-by-pantaloons/annabelle-by-pantaloons-floral-printed-top/27257940/buy
+
+Product Code: 27257940
+
+SKIRT (Similar)
+
+Addyvero – Black Solid Knee-Length Pencil Skirt
+
+🔗 https://www.myntra.com/mailers/skirts/addyvero/addyvero-women-black-solid-knee-length-pencil-skirts/19503554/buy
+
+Product Code: 19503554
+
+SHOES (Similar)
+
+Pair IE Tales
+
+🔗 https://www.myntra.com/mailers/casual-shoes/pair-ie-tales/pair-ie-tales-round-toe-sneakers/39658624/buy
+
+━━━━━━━━━━━━━━
+
+#colorcombos`;
+    const pieces = parseCaptionPieces(c);
+    expect(pieces.map((p) => [p.externalId, p.kind, p.match, p.brand, p.label])).toEqual([
+      ['27257940', 'top', 'exact', 'Annabelle By Pantaloons', 'Floral Printed Top'],
+      ['19503554', 'bottom', 'similar', 'Addyvero', 'Black Solid Knee Length Pencil Skirts'],
+      ['39658624', 'shoes', 'similar', 'Pair Ie Tales', 'Round Toe Sneakers'],
+    ]);
+  });
+});
