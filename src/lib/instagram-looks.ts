@@ -3,7 +3,7 @@
  * before (or without) a hand-made entry in src/data/fixtures.ts. A hand-made
  * look for the same post always wins.
  *
- * The pieces come from the caption's "Shop the Look" lines, which look like
+ * The pieces come from the caption's "Shop the Look" lines (inline or block format, see parseCaptionPieces), such as
  *   Top (similar) ~ @brand https://www.myntra.com/mailers/shirts/roadster/<slug>/36239707/buy
  * Product photos and prices are not known here (the cloud build cannot reach
  * the shops), so these pieces show a name, brand and shop link only.
@@ -77,21 +77,51 @@ const title = (s: string) =>
     .map((w) => (w === '&' ? w : w[0]!.toUpperCase() + w.slice(1)))
     .join(' ');
 
-/** Reads the "Label ~ @brand https://…" shop lines from a caption. */
+const plain = (s: string) =>
+  s
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Reads the shop links from a caption, in either of the owner's formats:
+ *   Top (similar) ~ @brand https://…
+ * or a block of lines:
+ *   SKIRT (Similar)
+ *   Addyvero – Black Solid Knee-Length Pencil Skirt
+ *   🔗 https://…
+ */
 export function parseCaptionPieces(caption: string): CaptionPiece[] {
   const out: CaptionPiece[] = [];
+  let context: string[] = []; // lines since the last link, for the block format
   for (const line of caption.split('\n')) {
-    const m = line.match(/^\s*([^~\n]{1,60}?)\s*~\s*(?:@(\S+)\s+)?(https:\/\/\S+)/);
-    if (!m) continue;
+    const inline = line.match(/^\s*([^~\n]{1,60}?)\s*~\s*(?:@(\S+)\s+)?(https:\/\/\S+)/);
+    const bare = inline ? null : line.match(/https:\/\/\S+/);
+    if (!inline && !bare) {
+      const text = plain(line);
+      if (text && !/^product code/i.test(text) && !/^[━─-]+$/.test(text)) context.push(text);
+      continue;
+    }
+    const lines = context.filter((l) => l.length <= 80);
+    context = [];
+    let rawLabel: string;
+    let blockName = '';
+    let handle: string | undefined;
+    if (inline) {
+      rawLabel = inline[1]!.trim();
+      handle = inline[2];
+    } else {
+      rawLabel = lines.find((l) => KINDS.some(([re]) => re.test(l.replace(/\(.*?\)/g, ''))) && l.length <= 40) ?? lines[0] ?? '';
+      blockName = lines.at(-1) !== rawLabel ? (lines.at(-1) ?? '') : '';
+    }
     let url: URL;
     try {
-      url = new URL(m[3]!);
+      url = new URL((inline ? inline[3] : bare![0])!.replace(/[)\].,!]+$/, ''));
     } catch {
       continue;
     }
     const merchant = HOSTS[url.hostname.toLowerCase()];
     if (!merchant || url.protocol !== 'https:') continue;
-    const rawLabel = m[1]!.trim();
     const match: MatchKind = /similar/i.test(rawLabel) ? 'similar' : 'exact';
     const kindWord = rawLabel.replace(/\(.*?\)/g, '').trim();
     const parts = url.pathname.split('/').filter(Boolean);
@@ -109,10 +139,11 @@ export function parseCaptionPieces(caption: string): CaptionPiece[] {
     } else {
       // Short share links carry no product name, so the caption's label is the name.
       externalId = parts.at(-1) ?? '';
-      name = kindWord;
+      name = blockName.replace(/^.*?\s[–-]\s/, '') || kindWord;
     }
     if (!externalId) continue;
-    if (!brand && m[2]) brand = m[2].replace(/[_.]+/g, ' ').trim();
+    if (!brand && handle) brand = handle.replace(/[_.]+/g, ' ').trim();
+    if (!brand && /\s[–-]\s/.test(blockName)) brand = blockName.split(/\s[–-]\s/)[0]!.trim();
     const text = `${kindWord} ${name}`;
     out.push({
       label: name || kindWord,
