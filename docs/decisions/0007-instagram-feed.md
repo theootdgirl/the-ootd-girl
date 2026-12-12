@@ -6,7 +6,7 @@
 
 - Use Meta's official **Instagram API with Instagram Login** (the old Basic Display API is gone). It needs the account to be Professional (Creator or Business) and a long-lived Instagram User token from a Meta app.
 - The token is a **GitHub Actions secret** (`INSTAGRAM_TOKEN`). It is only used in CI by `scripts/instagram/fetch.mjs`; it never reaches the browser, the repo or the logs.
-- The script runs before each Pages build and **once a day** (cron `30 2 * * *`, 08:00 IST). It refreshes the token (each refresh extends it by 60 days), fetches the latest 9 posts, and **downloads the images** into the build, so the site serves its own copies and Instagram's expiring CDN links are never shown. No third-party widget or script.
+- The script runs before each Pages build and **once a day** (cron `30 2 * * *`, 08:00 IST). It refreshes the token (each refresh extends it by 60 days), fetches all posts (paged, newest first; changed from the latest 9 on 2026-12-12 so the site matches Instagram), and **downloads the images** into the build, so the site serves its own copies and Instagram's expiring CDN links are never shown. No third-party widget or script.
 - Image URLs must come from `*.cdninstagram.com` or `*.fbcdn.net`, permalinks from `https://www.instagram.com/`; captions are cut to 400 characters and rendered as text.
 - A caption that mentions a look code (`OOTD-0001`) links the post to that look ("Shop OOTD-0001").
 - Without a token, or on any API error, the build continues and the feed is simply hidden (a GitHub warning is logged).

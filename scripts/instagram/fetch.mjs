@@ -16,7 +16,9 @@
 // Tokens are never printed or written to disk.
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 
-const LIMIT = 9;
+// Every post, newest first (pages of 50). The cap only guards the build size.
+const LIMIT = 200;
+const PAGE = 50;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const OUT_JSON = 'src/data/instagram.generated.json';
 const OUT_DIR = 'public/instagram';
@@ -66,7 +68,7 @@ async function fromInstagram(token) {
     warn(`token refresh failed (${e.message}). It may be under 24 hours old, or expired.`);
   }
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const data = await getJson(`${API}/me/media?fields=${fields}&limit=${LIMIT}&access_token=${encodeURIComponent(token)}`);
+  const data = await getJson(`${API}/me/media?fields=${fields}&limit=${PAGE}&access_token=${encodeURIComponent(token)}`);
   return (data.data ?? []).map((m) => ({
     id: String(m.id),
     caption: m.caption ?? '',
@@ -82,8 +84,15 @@ async function fromInstagram(token) {
 async function fromGraph(token, userId) {
   if (!/^\d+$/.test(userId ?? '')) throw new Error('INSTAGRAM_USER_ID is missing or not numeric');
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const data = await getJson(`https://graph.facebook.com/v27.0/${userId}/media?fields=${fields}&limit=${LIMIT}`, token);
-  return (data.data ?? []).map((m) => ({
+  const items = [];
+  let next = `https://graph.facebook.com/v27.0/${userId}/media?fields=${fields}&limit=${PAGE}`;
+  while (next && items.length < LIMIT) {
+    const page = await getJson(next, token);
+    items.push(...(page.data ?? []));
+    next = page.paging?.next;
+    if (next && !hostOk(next, ['graph.facebook.com'])) next = undefined;
+  }
+  return items.slice(0, LIMIT).map((m) => ({
     id: String(m.id),
     caption: m.caption ?? '',
     type: m.media_type,
