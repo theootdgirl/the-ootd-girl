@@ -220,18 +220,25 @@ const highlights = [
                 loading="lazy"
                 class="absolute inset-0 size-full object-cover"
               />
-              {today.items.map((item, i) => (
-                <a
-                  href={`#today-${item.id}`}
-                  class="group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
-                  style={`left:${item.hotspot.x * 100}%;top:${item.hotspot.y * 100}%`}
-                  aria-label={`Piece ${item.number}: ${item.label}`}
-                >
-                  <span class="stamp stamp--round press tabular group-hover:!bg-gulabi" style={`--tilt:0deg;--d:${i}`} aria-hidden="true">
-                    {item.number}
-                  </span>
-                </a>
-              ))}
+              {today.items.map(
+                (item, i) =>
+                  item.hotspot && (
+                    <a
+                      href={`#today-${item.id}`}
+                      class="group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                      style={`left:${item.hotspot.x * 100}%;top:${item.hotspot.y * 100}%`}
+                      aria-label={`Piece ${item.number}: ${item.label}`}
+                    >
+                      <span
+                        class="stamp stamp--round press tabular group-hover:!bg-gulabi"
+                        style={`--tilt:0deg;--d:${i}`}
+                        aria-hidden="true"
+                      >
+                        {item.number}
+                      </span>
+                    </a>
+                  ),
+              )}
             </div>
             <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-0.5 text-[0.85rem] text-stone">
               <span>{today.aiGenerated ? 'AI-assisted image' : 'Outfit post'}</span>

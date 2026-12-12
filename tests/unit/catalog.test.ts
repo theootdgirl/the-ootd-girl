@@ -47,11 +47,12 @@ describe('public catalog projection', () => {
   });
 
   it('keeps hotspots inside the image', () => {
-    for (const item of listLooks(now).flatMap((l) => l.items)) {
-      expect(item.hotspot.x).toBeGreaterThanOrEqual(0);
-      expect(item.hotspot.x).toBeLessThanOrEqual(1);
-      expect(item.hotspot.y).toBeGreaterThanOrEqual(0);
-      expect(item.hotspot.y).toBeLessThanOrEqual(1);
+    for (const { hotspot } of listLooks(now).flatMap((l) => l.items)) {
+      if (!hotspot) continue; // synced looks have no dots
+      expect(hotspot.x).toBeGreaterThanOrEqual(0);
+      expect(hotspot.x).toBeLessThanOrEqual(1);
+      expect(hotspot.y).toBeGreaterThanOrEqual(0);
+      expect(hotspot.y).toBeLessThanOrEqual(1);
     }
   });
 

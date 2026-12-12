@@ -10,6 +10,9 @@ import { displayablePrice, type Offer } from '@/lib/money';
 import PRICES from '@/data/prices.json';
 import { lookSrc, lookSrcSet, productSrc, productSrcSet } from '@/lib/images';
 import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
+import { listInstagramPosts } from '@/lib/instagram';
+import { captionLookText, parseCaptionPieces, postIso, shortcodeOf } from '@/lib/instagram-looks';
+import { u } from '@/lib/paths';
 
 export const DATA_MODE: DataMode = 'live';
 
@@ -29,7 +32,8 @@ export interface PublicItem {
   wasPaise: number | null;
   /** From the daily check; null when unknown or stale. */
   inStock: boolean | null;
-  hotspot: { x: number; y: number };
+  /** Numbered dot on the look photo; null when the position is not known (synced looks). */
+  hotspot: { x: number; y: number } | null;
   /** Product photos from the retailer, first one is the card image. */
   images: { src: string; srcset: string }[];
 }
@@ -70,7 +74,7 @@ export function priceKey(merchant: string, externalId: string): string {
   return merchant === 'myntra' ? externalId : `${merchant}:${externalId}`;
 }
 
-function latestCheck(item: FixtureLook['items'][number], now: Date) {
+function latestCheck(item: { merchant: string; externalId: string }, now: Date) {
   const c = CHECKS[priceKey(item.merchant, item.externalId)];
   if (!c) return undefined;
   const checked = Date.parse(c.checkedAt);
@@ -135,15 +139,102 @@ function project(look: FixtureLook, now: Date): PublicLook {
   };
 }
 
-const published = () => LOOKS.filter((l) => l.state === 'published').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+const published = () => LOOKS.filter((l) => l.state === 'published');
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .split('-')
+    .slice(0, 6)
+    .join('-');
+
+/**
+ * Every synced Instagram post that has no hand-made look becomes a look of its
+ * own, numbered after the hand-made ones in posting order, with the pieces
+ * listed in its caption (see src/lib/instagram-looks.ts).
+ */
+/** Product photos already known from hand-made looks, by shop and product ID. */
+const knownPhotos = () => {
+  const map = new Map<string, string[]>();
+  for (const look of LOOKS)
+    for (const item of look.items) if (item.images.length) map.set(priceKey(item.merchant, item.externalId), item.images);
+  return map;
+};
+
+function syncedLooks(now: Date): PublicLook[] {
+  const photos = knownPhotos();
+  const taken = new Set(LOOKS.map((l) => shortcodeOf(l.photo.permalink)).filter(Boolean));
+  let n = Math.max(0, ...LOOKS.map((l) => Number(l.code.replace(/\D/g, '')) || 0));
+  return listInstagramPosts()
+    .filter((p) => {
+      const code = shortcodeOf(p.permalink);
+      return code !== undefined && !taken.has(code);
+    })
+    .sort((a, b) => postIso(a).localeCompare(postIso(b)))
+    .map((post): PublicLook => {
+      n += 1;
+      const code = `OOTD-${String(n).padStart(4, '0')}`;
+      const text = captionLookText(post.caption);
+      const items = parseCaptionPieces(post.caption).map((piece, i): PublicItem => {
+        const validated = validateMerchantUrl(piece.url, piece.merchant, DATA_MODE);
+        const href = validated.ok ? validated.url : null;
+        const check = href ? latestCheck(piece, now) : undefined;
+        const pricePaise = check ? displayablePrice(check.offer, now) : null;
+        return {
+          id: `ig-${post.id}-${i + 1}`,
+          number: i + 1,
+          label: piece.label,
+          brand: piece.brand,
+          kind: piece.kind,
+          colour: piece.colour,
+          match: piece.match,
+          merchant: { slug: piece.merchant, name: MERCHANTS[piece.merchant].name },
+          href,
+          pricePaise,
+          wasPaise: pricePaise !== null ? (check?.wasPaise ?? null) : null,
+          inStock: href ? (check?.inStock ?? null) : null,
+          hotspot: null,
+          images: (photos.get(priceKey(piece.merchant, piece.externalId)) ?? []).map((p) => ({
+            src: productSrc(p),
+            srcset: productSrcSet(p),
+          })),
+        };
+      });
+      const src = u(post.image);
+      return {
+        code,
+        slug: `${slugify(text.title) || 'look'}-${code.slice(5)}`,
+        title: text.title,
+        dek: text.dek,
+        description: text.description,
+        collections: text.collections
+          .map((slug) => COLLECTIONS.find((c) => c.slug === slug))
+          .filter((c): c is NonNullable<typeof c> => Boolean(c))
+          .map(({ slug, title }) => ({ slug, title })),
+        aiGenerated: true,
+        publishedAt: postIso(post),
+        image: {
+          src,
+          srcset: `${src} 1080w`,
+          width: IMAGE_WIDTH,
+          height: IMAGE_HEIGHT,
+          alt: `${text.title}: ${text.dek} Outfit post from Instagram @the.ootd.girl.`,
+        },
+        instagram: post.permalink,
+        items,
+      };
+    });
+}
 
 export function listLooks(now = new Date()): PublicLook[] {
-  return published().map((l) => project(l, now));
+  return [...published().map((l) => project(l, now)), ...syncedLooks(now)].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
 export function getLook(slug: string, now = new Date()): PublicLook | undefined {
-  const look = published().find((l) => l.slug === slug);
-  return look ? project(look, now) : undefined;
+  return listLooks(now).find((l) => l.slug === slug);
 }
 
 export function listCollections() {
