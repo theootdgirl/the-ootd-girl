@@ -110,4 +110,4 @@ jobs:
             "https://graph.facebook.com/v27.0/$PHONE_NUMBER_ID/messages" \
             -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "$body") || code="curl error $?"
           echo "WhatsApp API answered HTTP $code"
-          if [ "$code" != 200 ]; then jq -c '.error | {code, message}' resp.json 2>/dev/null || true; echo "::warning::WhatsApp update not sent (HTTP $code)"; fi
+          if [ "$code" != 200 ]; then { jq -c '.error | {code, error_subcode, message, details: .error_data.details}' resp.json 2>/dev/null || head -c 400 resp.json; echo; }; echo "::warning::WhatsApp update not sent (HTTP $code)"; fi
