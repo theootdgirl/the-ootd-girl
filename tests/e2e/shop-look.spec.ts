@@ -10,7 +10,7 @@ async function hydrated(page: import('@playwright/test').Page) {
 test.beforeEach(async ({ context, page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await context.route(
-    /^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com|www\.instagram\.com|hits\.sh)\//,
+    /^https:\/\/(fixture\.example|www\.amazon\.in|www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com|www\.ajio\.com|ajioapps\.onelink\.me|www\.meesho\.com|www\.instagram\.com|hits\.sh)\//,
     (route) => route.abort(),
   );
 });

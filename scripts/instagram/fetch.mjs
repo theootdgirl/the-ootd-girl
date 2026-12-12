@@ -130,12 +130,16 @@ async function main() {
     await writeFile(`${OUT_DIR}/${p.id}.${ext}`, bytes);
     posts.push({
       id: p.id,
-      caption: String(p.caption).slice(0, 400),
+      caption: String(p.caption ?? '').slice(0, 2200), // Instagram's own limit; shop links sit at the end
       type: String(p.type ?? ''),
       permalink: p.permalink,
       timestamp: String(p.timestamp ?? ''),
       image: `/instagram/${p.id}.${ext}`,
     });
+  }
+  for (const p of posts) {
+    const links = p.caption.split('\n').filter((l) => l.includes('~') && l.includes('https://')).length;
+    console.log(`Instagram feed: ${p.permalink} has ${links} shop link${links === 1 ? '' : 's'} in its caption.`);
   }
   await writeFile(OUT_JSON, JSON.stringify(posts, null, 2));
   console.log(`Instagram feed: saved ${posts.length} posts.`);
