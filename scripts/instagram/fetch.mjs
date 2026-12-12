@@ -39,7 +39,18 @@ const okPermalink = (url) => typeof url === 'string' && url.startsWith('https://
 async function getJson(url, token) {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}${new URL(url).pathname.split('/').slice(0, 2).join('/')}`);
+  if (!res.ok) {
+    // Meta's error text says why (rate limit, expired token...). It never contains the token.
+    const why = await res
+      .json()
+      .then((j) =>
+        j?.error
+          ? ` (${j.error.code ?? ''}${j.error.error_subcode ? `/${j.error.error_subcode}` : ''}: ${String(j.error.message ?? '').slice(0, 200)})`
+          : '',
+      )
+      .catch(() => '');
+    throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}${new URL(url).pathname.split('/').slice(0, 2).join('/')}${why}`);
+  }
   return res.json();
 }
 
@@ -158,7 +169,37 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  warn(`skipped (${e.message}).`);
+/**
+ * When Instagram can't be read (rate limit, outage), keep the posts the live
+ * site already has instead of dropping them: copy its instagram-posts.json and
+ * images. The site check then flags the run.
+ */
+async function keepLivePosts(reason) {
+  const base = process.env.LIVE_SITE_URL ?? 'https://theootdgirl.github.io/the-ootd-girl';
+  try {
+    const res = await fetch(`${base}/instagram-posts.json`, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const posts = await res.json();
+    if (!Array.isArray(posts) || posts.length === 0) throw new Error('no posts');
+    await rm(OUT_DIR, { recursive: true, force: true });
+    await mkdir(OUT_DIR, { recursive: true });
+    const kept = [];
+    for (const p of posts) {
+      if (!/^[\w-]+$/.test(p.id) || !/^\/instagram\/[\w-]+\.(jpg|webp|png)$/.test(p.image) || !okPermalink(p.permalink)) continue;
+      const img = await fetch(`${base}${p.image}`, { signal: AbortSignal.timeout(20000) });
+      if (!img.ok) continue;
+      await writeFile(`public${p.image}`, Buffer.from(await img.arrayBuffer()));
+      kept.push(p);
+    }
+    await writeFile(OUT_JSON, JSON.stringify(kept, null, 2));
+    await writeFile(OUT_COUNT, JSON.stringify({ mediaCount: null, saved: kept.length, fallback: reason }));
+    warn(`could not read Instagram (${reason}); kept the ${kept.length} posts already on the live site.`);
+  } catch (e) {
+    warn(`could not read Instagram (${reason}) or the live site's posts (${e.message}). The feed is hidden this run.`);
+  }
+}
+
+main().catch(async (e) => {
+  await keepLivePosts(e.message);
   process.exitCode = 0;
 });
