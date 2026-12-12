@@ -48,6 +48,7 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
             />
             {showDots &&
               look.items.map((item, i) => {
+                if (!item.hotspot) return null;
                 const on = active === item.id;
                 return (
                   <button
@@ -79,14 +80,16 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
               </a>
               {look.aiGenerated && ' · AI-assisted image'}
             </span>
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center font-semibold text-neel underline-offset-2 hover:underline"
-              aria-pressed={!showDots}
-              onClick={() => setShowDots((v) => !v)}
-            >
-              {showDots ? 'Hide numbers' : 'Show numbers'}
-            </button>
+            {look.items.some((item) => item.hotspot) && (
+              <button
+                type="button"
+                className="inline-flex min-h-11 items-center font-semibold text-neel underline-offset-2 hover:underline"
+                aria-pressed={!showDots}
+                onClick={() => setShowDots((v) => !v)}
+              >
+                {showDots ? 'Hide numbers' : 'Show numbers'}
+              </button>
+            )}
           </figcaption>
         </div>
       </figure>
@@ -100,7 +103,9 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
             </h2>
             <span className="text-sm text-stone">{look.items.length} pieces</span>
           </div>
-          <p className="mt-1 text-[0.95rem] text-ink-soft">Tap a number on the photo to jump to that piece.</p>
+          {look.items.some((item) => item.hotspot) && (
+            <p className="mt-1 text-[0.95rem] text-ink-soft">Tap a number on the photo to jump to that piece.</p>
+          )}
           <ol className="mt-5 space-y-3">
             {look.items.map((item) => {
               const on = active === item.id;

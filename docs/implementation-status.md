@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated 2026-12-11. Site redesigned to the block-print edition (ADR 0012, `DESIGN.md`); the previous design is kept at tag `design-v1-2026-12-11`.
+Last updated 2026-12-12. Every synced Instagram post now appears in Looks automatically, with shop links read from its caption (ADR 0015). Site redesigned to the block-print edition (ADR 0012, `DESIGN.md`); the previous design is kept at tag `design-v1-2026-12-11`.
 
 | Phase                  | Status          | Evidence / notes                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
