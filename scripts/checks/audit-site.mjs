@@ -1,6 +1,6 @@
 // After the build: report, loudly, anything a visitor would see as missing.
 //   - fewer posts saved than Instagram says the account has
-//   - a synced post that is not in Looks
+//   - a synced post with shop links that is not in Looks
 //   - a shop link without a product photo or a price
 // Writes a table to the run summary and exits 1 when something is missing.
 // The workflow runs it with continue-on-error, so the site still deploys.
