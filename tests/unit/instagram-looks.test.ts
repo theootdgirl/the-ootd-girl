@@ -49,3 +49,22 @@ describe('synced Instagram looks', () => {
     );
   });
 });
+
+describe('shop lines from real captions', () => {
+  it('reads AJIO and Meesho share links, double spaces and links without a brand handle', () => {
+    const pieces = parseCaptionPieces(
+      [
+        "Co'ord Blazer ~ https://www.meesho.com/s/p/75dwig?utm_source=share_1 ",
+        'Heels (similar) ~  https://www.myntra.com/mailers/heels/dressberry/dressberry-women-pointed-toe-stiletto-heels/21929640/buy',
+        'Top ~ https://www.myntra.com/mailers/tops/mast-&-harbour/mast-&-harbour-women-white-solid-ruffle-top/1459263/buy',
+        'Trousers ~ https://ajioapps.onelink.me/ybtf/d8dyz2k1 ',
+      ].join('\n'),
+    );
+    expect(pieces.map((p) => [p.merchant, p.label, p.brand, p.kind])).toEqual([
+      ['meesho', "Co'ord Blazer", 'Meesho', 'outer'],
+      ['myntra', 'Pointed Toe Stiletto Heels', 'Dressberry', 'shoes'],
+      ['myntra', 'White Solid Ruffle Top', 'Mast & Harbour', 'top'],
+      ['ajio', 'Trousers', 'AJIO', 'bottom'],
+    ]);
+  });
+});

@@ -32,6 +32,20 @@ const HOSTS: Record<string, MerchantSlug> = {
   'www.littleboxindia.com': 'littlebox',
   'www.amazon.in': 'amazon-in',
   'amazon.in': 'amazon-in',
+  'www.ajio.com': 'ajio',
+  'ajio.com': 'ajio',
+  'ajioapps.onelink.me': 'ajio',
+  'www.meesho.com': 'meesho',
+  'meesho.com': 'meesho',
+};
+
+const BRANDLESS: Record<MerchantSlug, string> = {
+  myntra: 'Myntra',
+  'amazon-in': 'Amazon',
+  'nykaa-fashion': 'Nykaa Fashion',
+  littlebox: 'Littlebox',
+  ajio: 'AJIO',
+  meesho: 'Meesho',
 };
 
 const KINDS: [RegExp, GarmentKind][] = [
@@ -91,17 +105,18 @@ export function parseCaptionPieces(caption: string): CaptionPiece[] {
       const slug = idAt >= 1 ? parts[idAt - 1]! : '';
       const brandSlug = idAt >= 2 ? parts[idAt - 2]! : '';
       brand = brandSlug ? title(brandSlug) : '';
-      name = title(slug.replace(new RegExp(`^${brandSlug}-`), '').replace(/^women-/, ''));
+      name = title(slug.replace(new RegExp(`^${brandSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-`), '').replace(/^women-/, ''));
     } else {
+      // Short share links carry no product name, so the caption's label is the name.
       externalId = parts.at(-1) ?? '';
-      name = title((parts.at(-1) ?? '').replace(/\.\w+$/, ''));
+      name = kindWord;
     }
     if (!externalId) continue;
     if (!brand && m[2]) brand = m[2].replace(/[_.]+/g, ' ').trim();
     const text = `${kindWord} ${name}`;
     out.push({
       label: name || kindWord,
-      brand: brand || 'See shop',
+      brand: brand || BRANDLESS[merchant],
       kind: KINDS.find(([re]) => re.test(text))?.[1] ?? 'accessory',
       colour: COLOURS.find(([re]) => re.test(name))?.[1] ?? 'multi',
       match,

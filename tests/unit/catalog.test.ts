@@ -23,7 +23,10 @@ describe('public catalog projection', () => {
     for (const item of items) {
       const src = sourceById.get(item.id)!;
       if (src.linkState !== 'approved') expect(item.href).toBeNull();
-      if (item.href) expect(item.href).toMatch(/^https:\/\/(www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com)\//);
+      if (item.href)
+        expect(item.href).toMatch(
+          /^https:\/\/(www\.myntra\.com|www\.nykaafashion\.com|littleboxindia\.com|www\.ajio\.com|ajioapps\.onelink\.me|www\.meesho\.com)\//,
+        );
     }
   });
 
