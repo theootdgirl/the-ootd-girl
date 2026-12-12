@@ -70,35 +70,44 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-  # WhatsApp message to the owner after each scheduled sync (CallMeBot, ADR 0015).
-  # Skips quietly until the WHATSAPP_PHONE and WHATSAPP_APIKEY secrets are set.
+  # WhatsApp message to the owner after each scheduled sync, through Meta's WhatsApp Cloud API
+  # on the "OOTD Site" app (ADR 0015). Skips quietly until the secrets and variable are set.
   notify:
     needs: [build, deploy]
-    if: always() && github.event_name == 'schedule'
+    if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
       - name: Send WhatsApp update
         env:
-          PHONE: ${{ secrets.WHATSAPP_PHONE }}
-          APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+          TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          TO: ${{ secrets.WHATSAPP_TO }}
+          PHONE_NUMBER_ID: ${{ vars.WHATSAPP_PHONE_NUMBER_ID }}
+          TEMPLATE: ${{ vars.WHATSAPP_TEMPLATE || 'ootd_sync_status' }}
           BUILD: ${{ needs.build.result }}
           DEPLOY: ${{ needs.deploy.result }}
           IG: ${{ needs.build.outputs.instagram }}
           RECENT: ${{ needs.build.outputs.recent }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
         run: |
-          if [ -z "$PHONE" ] || [ -z "$APIKEY" ]; then echo "WhatsApp secrets not set, skipping."; exit 0; fi
+          if [ -z "$TOKEN" ] || [ -z "$TO" ] || [ -z "$PHONE_NUMBER_ID" ]; then echo "WhatsApp not configured, skipping."; exit 0; fi
           when=$(TZ=Asia/Kolkata date '+%d %b, %I:%M %p IST')
           if [ "$BUILD" = success ] && [ "$DEPLOY" = success ]; then
             case "$IG" in
-              *saved*) head="✅ OOTD sync worked ($when)";;
-              *) head="⚠️ OOTD site updated, but the Instagram pull had a problem ($when)";;
+              *saved*) status="✅ worked";;
+              *) status="⚠️ site updated, Instagram pull had a problem";;
             esac
-            text=$(printf '%s\n%s\nNew posts in the last 12 hours: %s\nSite: https://theootdgirl.github.io/the-ootd-girl/' \
-              "$head" "${IG:-Instagram feed: no output}" "${RECENT:-0}")
+            details="${IG:-no Instagram output}. New posts in the last 12 hours: ${RECENT:-0}"
           else
-            text=$(printf '❌ OOTD sync failed (%s)\nBuild: %s, publish: %s\nDetails: %s' "$when" "$BUILD" "$DEPLOY" "$RUN_URL")
+            status="❌ failed"
+            details="build $BUILD, publish $DEPLOY. GitHub run $RUN_ID"
           fi
-          code=$(curl -sS -o /dev/null -w '%{http_code}' -G https://api.callmebot.com/whatsapp.php \
-            --data-urlencode "phone=$PHONE" --data-urlencode "apikey=$APIKEY" --data-urlencode "text=$text")
-          echo "CallMeBot answered HTTP $code"
+          body=$(jq -n --arg to "$TO" --arg tpl "$TEMPLATE" --arg a "$when" --arg b "$status" --arg c "$details" '{
+            messaging_product: "whatsapp", to: $to, type: "template",
+            template: { name: $tpl, language: { code: "en" },
+              components: [{ type: "body", parameters: [
+                { type: "text", text: $a }, { type: "text", text: $b }, { type: "text", text: $c } ] }] } }')
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X POST \
+            "https://graph.facebook.com/v27.0/$PHONE_NUMBER_ID/messages" \
+            -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d "$body")
+          echo "WhatsApp API answered HTTP $code"
+          if [ "$code" != 200 ]; then jq -c '.error | {code, message}' resp.json || true; echo "::warning::WhatsApp update not sent (HTTP $code)"; fi
