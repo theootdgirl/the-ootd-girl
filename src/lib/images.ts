@@ -24,6 +24,10 @@ export const MYNTRA_CDN = 'https://assets.myntassets.com';
 const OTHER_CDNS: { prefix: string; sized: (base: string, w: number) => string }[] = [
   { prefix: 'https://adn-static1.nykaa.com/', sized: (b, w) => `${b}?tr=w-${w}` },
   { prefix: 'https://cdn.shopify.com/s/files/', sized: (b, w) => `${b}?width=${w}` },
+  // AJIO and Meesho photos are used at the size their product page gives.
+  { prefix: 'https://assets-jiocdn.ajio.com/', sized: (b) => b },
+  { prefix: 'https://assets.ajio.com/', sized: (b) => b },
+  { prefix: 'https://images.meesho.com/', sized: (b) => b },
 ];
 const OTHER_PATH = /^[A-Za-z0-9/_.:-]+\.(jpe?g|png|webp)$/i;
 
