@@ -14,8 +14,12 @@ const lines = ['## Site check', ''];
 const audit = await read(`${dist}/audit.json`);
 const count = await read('src/data/instagram-count.generated.json').catch(() => null);
 
-lines.push(`- Instagram posts: ${count ? count.mediaCount : 'unknown'} · saved: ${audit.posts} · looks: ${audit.looks}`);
-if (count && audit.posts < count.mediaCount) problems.push(`Instagram has ${count.mediaCount} posts but the site saved ${audit.posts}.`);
+lines.push(`- Instagram posts: ${count?.mediaCount ?? 'unknown'} · saved: ${audit.posts} · looks: ${audit.looks}`);
+if (!count) problems.push('Instagram could not be read this run and no posts were kept.');
+else if (count.fallback)
+  problems.push(`Instagram could not be read this run (${count.fallback}); the posts already on the site were kept.`);
+if (count?.mediaCount && audit.posts < count.mediaCount)
+  problems.push(`Instagram has ${count.mediaCount} posts but the site saved ${audit.posts}.`);
 for (const p of audit.missingPosts) problems.push(`Post not in Looks: ${p}`);
 for (const p of audit.pieces) problems.push(`${p.look}: ${p.piece} (${p.shop}) has no ${p.missing.join(' or ')}`);
 
