@@ -14,7 +14,7 @@
 // Both are git-ignored. With no source, or on any error, it writes nothing
 // and exits 0, so the site still builds and simply hides the feed.
 // Tokens are never printed or written to disk.
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 
 // Every post, newest first (pages of 50). The cap only guards the build size.
 const LIMIT = 200;
@@ -23,6 +23,7 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const OUT_JSON = 'src/data/instagram.generated.json';
 const OUT_DIR = 'public/instagram';
 const OUT_COUNT = 'src/data/instagram-count.generated.json';
+const SNAPSHOT = 'snapshot/instagram';
 
 const warn = (msg) => console.log(`::warning::Instagram feed: ${msg}`);
 
@@ -195,7 +196,30 @@ async function keepLivePosts(reason) {
     await writeFile(OUT_COUNT, JSON.stringify({ mediaCount: null, saved: kept.length, fallback: reason }));
     warn(`could not read Instagram (${reason}); kept the ${kept.length} posts already on the live site.`);
   } catch (e) {
-    warn(`could not read Instagram (${reason}) or the live site's posts (${e.message}). The feed is hidden this run.`);
+    await keepSnapshot(reason, e.message);
+  }
+}
+
+/**
+ * Last resort: the snapshot committed in the repo (snapshot/instagram/), so a
+ * blocked API can never empty the Looks section. It is refreshed by hand
+ * (posts.json plus one image per post); normal runs use the live site first.
+ */
+async function keepSnapshot(reason, liveError) {
+  try {
+    const posts = JSON.parse(await readFile(`${SNAPSHOT}/posts.json`, 'utf8'));
+    await rm(OUT_DIR, { recursive: true, force: true });
+    await mkdir(OUT_DIR, { recursive: true });
+    for (const p of posts) await copyFile(`${SNAPSHOT}${p.image.replace(/^\/instagram/, '')}`, `public${p.image}`);
+    await writeFile(OUT_JSON, JSON.stringify(posts, null, 2));
+    await writeFile(OUT_COUNT, JSON.stringify({ mediaCount: null, saved: posts.length, fallback: `${reason}; snapshot used` }));
+    warn(
+      `could not read Instagram (${reason}) or the live site's posts (${liveError}); used the ${posts.length} posts in the repo snapshot.`,
+    );
+  } catch (e) {
+    warn(
+      `could not read Instagram (${reason}), the live site's posts (${liveError}) or the snapshot (${e.message}). The feed is hidden this run.`,
+    );
   }
 }
 
