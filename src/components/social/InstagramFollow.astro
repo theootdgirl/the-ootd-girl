@@ -11,7 +11,7 @@ import { listInstagramPosts, lookForCaption } from '@/lib/instagram';
 import InstagramIcon from './InstagramIcon.astro';
 
 const looks = listLooks();
-const posts = listInstagramPosts().slice(0, 6);
+const posts = listInstagramPosts();
 const alt = (caption: string) => {
   const first = caption.split('\n')[0]?.trim() ?? '';
   return first ? `Instagram post: ${first.slice(0, 120)}` : 'Instagram post';
