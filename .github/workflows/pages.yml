@@ -6,11 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild for new Instagram posts twice a day (08:00 and 20:00 IST). Prices are checked from
+  # Rebuild for new Instagram posts every 4 hours from 08:00 IST (08, 12, 16, 20, 00, 04 IST).
+  # Prices are checked from
   # the owner's PC at 02:30 IST (scripts/prices/nightly.ps1), which pushes and deploys.
   schedule:
-    - cron: '30 2 * * *'
-    - cron: '30 14 * * *'
+    - cron: '30 2,6,10,14,18,22 * * *'
 
 permissions:
   contents: read
@@ -43,6 +43,12 @@ jobs:
         env:
           DEPLOY_TARGET: github-pages
           ASTRO_TELEMETRY_DISABLED: '1'
+      # Loud but non-blocking: a red step (no failed run, no email) when a post is missing
+      # from Looks or a shop link has no photo or price. New posts get photos and prices
+      # from the nightly check on the owner's PC, so this must not stop them deploying.
+      - name: Check every post and shop link
+        continue-on-error: true
+        run: node scripts/checks/audit-site.mjs dist-pages
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
