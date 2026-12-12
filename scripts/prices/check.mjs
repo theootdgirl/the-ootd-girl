@@ -1,5 +1,9 @@
 // Daily price and stock check for every piece (ADR 0011): Myntra, plus
 // Littlebox (Shopify product JSON) and Nykaa Fashion (the page's schema.org data).
+// Since ADR 0016 it also covers every shop link in the synced Instagram
+// captions (read from the live site's shop-links.json, since the captions
+// only exist at build time), including AJIO and Meesho share links, and it
+// saves each product's photos, name and brand next to its price.
 //
 // Runs in GitHub Actions before each build, so the owner's PC can be off.
 // For every Myntra product ID in src/data/fixtures.ts it reads the public
@@ -18,7 +22,93 @@ const OUT = 'src/data/prices.json';
 const PAUSE_MS = 2500;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
+const SHOP_LINKS_URL = process.env.SHOP_LINKS_URL ?? 'https://theootdgirl.github.io/the-ootd-girl/shop-links.json';
+const PHOTO_HOSTS = ['assets-jiocdn.ajio.com', 'assets.ajio.com', 'images.meesho.com'];
+const MAX_PHOTOS = 4;
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Myntra CDN paths after assets/images/, in page order, without duplicates. */
+function myntraPhotos(media) {
+  const paths = [...JSON.stringify(media ?? {}).matchAll(/assets\/images\/([A-Za-z0-9/_.-]+\.jpg)/g)].map((m) => m[1]);
+  return [...new Set(paths)].filter((p) => !p.includes('..')).slice(0, MAX_PHOTOS);
+}
+
+/** AJIO or Meesho: follow the share link, then read the page's schema.org Product or Open Graph data. */
+async function readPage(url) {
+  const res = await fetch(url, {
+    redirect: 'follow',
+    headers: { 'user-agent': UA, accept: 'text/html', 'accept-language': 'en-IN,en;q=0.9' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const html = await res.text();
+  const meta = (prop) =>
+    html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']+)["']`, 'i'))?.[1] ??
+    html.match(new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${prop}["']`, 'i'))?.[1];
+  let name = meta('og:title');
+  let brand;
+  let price = Math.round(Number(meta('product:price:amount') ?? NaN));
+  let inStock = true;
+  let images = [meta('og:image')].filter(Boolean);
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>(.*?)<\/script>/gs)) {
+    let d;
+    try {
+      d = JSON.parse(m[1]);
+    } catch {
+      continue;
+    }
+    const product = [d, ...(Array.isArray(d['@graph']) ? d['@graph'] : [])].find((x) => x && x['@type'] === 'Product');
+    if (!product) continue;
+    name = product.name ?? name;
+    brand = typeof product.brand === 'string' ? product.brand : product.brand?.name;
+    const offer = Array.isArray(product.offers) ? product.offers[0] : product.offers;
+    if (offer?.price) price = Math.round(Number(offer.price));
+    if (offer?.availability) inStock = /InStock/.test(String(offer.availability));
+    images = [...(Array.isArray(product.image) ? product.image : [product.image]), ...images].filter(Boolean);
+    break;
+  }
+  const photos = [...new Set(images.map((s) => String(s).replace(/^\/\//, 'https://')))]
+    .filter((s) => {
+      try {
+        const u = new URL(s);
+        return u.protocol === 'https:' && PHOTO_HOSTS.includes(u.hostname) && /\.(jpe?g|png|webp)$/i.test(u.pathname);
+      } catch {
+        return false;
+      }
+    })
+    .map((s) => s.split('?')[0])
+    .slice(0, MAX_PHOTOS);
+  const clean = (s) =>
+    s
+      ? String(s)
+          .replace(/\s+/g, ' ')
+          .replace(/\s*[|:-]\s*(Buy|Shop).*$/i, '')
+          .trim()
+          .slice(0, 120)
+      : undefined;
+  if (!photos.length && !(price > 0)) throw new Error('no product data on page');
+  return {
+    price: Number.isSafeInteger(price) && price > 0 ? price : null,
+    mrp: Number.isSafeInteger(price) && price > 0 ? price : null,
+    inStock,
+    photos,
+    name: clean(name),
+    brand: clean(brand),
+  };
+}
+
+async function readShopLinks() {
+  try {
+    const res = await fetch(SHOP_LINKS_URL, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const links = await res.json();
+    return Array.isArray(links) ? links : [];
+  } catch (e) {
+    console.log(`::warning::Price check: could not read the caption shop links (${e.message}).`);
+    return [];
+  }
+}
 
 async function readProduct(id) {
   const res = await fetch(`https://www.myntra.com/${id}`, {
@@ -36,7 +126,14 @@ async function readProduct(id) {
   if (!Number.isSafeInteger(price) || price <= 0) throw new Error('no price');
   const sizes = Array.isArray(p.sizes) ? p.sizes : [];
   const inStock = !p.flags?.outOfStock && (sizes.length === 0 || sizes.some((s) => s.available));
-  return { price, mrp: Number.isSafeInteger(mrp) ? mrp : price, inStock };
+  return {
+    price,
+    mrp: Number.isSafeInteger(mrp) ? mrp : price,
+    inStock,
+    photos: myntraPhotos(p.media),
+    name: typeof p.name === 'string' ? p.name.slice(0, 120) : undefined,
+    brand: typeof p.brand?.name === 'string' ? p.brand.name.slice(0, 60) : undefined,
+  };
 }
 
 async function readLittlebox(handle) {
@@ -82,6 +179,12 @@ async function main() {
     jobs.set(`littlebox:${m[1]}`, () => readLittlebox(m[1]));
   for (const m of src.matchAll(/merchant: 'nykaa-fashion',\s*externalId: '(\d+)',\s*url: '(https:\/\/www\.nykaafashion\.com\/[^']+)'/g))
     jobs.set(`nykaa-fashion:${m[1]}`, () => readNykaa(m[2]));
+  for (const link of await readShopLinks()) {
+    if (typeof link?.key !== 'string' || jobs.has(link.key)) continue;
+    if (link.merchant === 'myntra' && /^\d+$/.test(link.externalId)) jobs.set(link.key, () => readProduct(link.externalId));
+    else if ((link.merchant === 'ajio' || link.merchant === 'meesho') && /^https:\/\//.test(link.url))
+      jobs.set(link.key, () => readPage(link.url));
+  }
   const ids = [...jobs.keys()];
   const data = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
   const now = new Date().toISOString();
@@ -91,10 +194,15 @@ async function main() {
   for (const [n, id] of ids.entries()) {
     if (n > 0) await sleep(PAUSE_MS);
     try {
-      const { price, mrp, inStock } = await jobs.get(id)();
+      const { price, mrp, inStock, photos, name, brand } = await jobs.get(id)();
       const prev = data[id];
       const entry = { price, mrp, inStock, checkedAt: now, droppedFrom: prev?.droppedFrom ?? null, droppedAt: prev?.droppedAt ?? null };
-      if (prev && price < prev.price) {
+      if (photos?.length || prev?.photos) entry.photos = photos?.length ? photos : prev.photos;
+      if (name || prev?.name) entry.name = name ?? prev.name;
+      if (brand || prev?.brand) entry.brand = brand ?? prev.brand;
+      if (price === null || prev?.price == null) {
+        // no comparison possible
+      } else if (prev && price < prev.price) {
         entry.droppedFrom = prev.price;
         entry.droppedAt = now;
       } else if (prev && price > prev.price) {

@@ -57,12 +57,18 @@ export const IMAGE_WIDTH = 1080;
 export const IMAGE_HEIGHT = 1440;
 
 interface PriceCheck {
-  price: number;
+  /** null when the page gave photos but no price. */
+  price: number | null;
   mrp: number;
   inStock: boolean;
   checkedAt: string;
   droppedFrom: number | null;
   droppedAt: string | null;
+  /** Product photos read from the shop page (Myntra CDN paths or full URLs on an allowed CDN). */
+  photos?: string[];
+  /** Name and brand from the shop page, used when the caption link has none. */
+  name?: string;
+  brand?: string;
 }
 const CHECKS = PRICES as Record<string, PriceCheck>;
 /** A daily check is trusted for 3 days; a "price dropped" tag lasts 7. */
@@ -76,7 +82,7 @@ export function priceKey(merchant: string, externalId: string): string {
 
 function latestCheck(item: { merchant: string; externalId: string }, now: Date) {
   const c = CHECKS[priceKey(item.merchant, item.externalId)];
-  if (!c) return undefined;
+  if (!c || c.price === null) return undefined;
   const checked = Date.parse(c.checkedAt);
   if (Number.isNaN(checked) || now.getTime() - checked > CHECK_TTL_MS) return undefined;
   const offer: Offer = {
@@ -86,7 +92,7 @@ function latestCheck(item: { merchant: string; externalId: string }, now: Date) 
     expiresAt: new Date(checked + CHECK_TTL_MS).toISOString(),
   };
   const dropped =
-    c.droppedFrom !== null && c.droppedAt !== null && c.droppedFrom > c.price && now.getTime() - Date.parse(c.droppedAt) < DROP_TTL_MS;
+    c.droppedFrom !== null && c.droppedAt !== null && c.droppedFrom > c.price! && now.getTime() - Date.parse(c.droppedAt) < DROP_TTL_MS;
   return { offer, inStock: c.inStock, wasPaise: dropped ? c.droppedFrom! * 100 : null };
 }
 
@@ -156,9 +162,10 @@ const slugify = (s: string) =>
  * own, numbered after the hand-made ones in posting order, with the pieces
  * listed in its caption (see src/lib/instagram-looks.ts).
  */
-/** Product photos already known from hand-made looks, by shop and product ID. */
+/** Product photos by shop and product ID: from the nightly check, then from hand-made looks. */
 const knownPhotos = () => {
   const map = new Map<string, string[]>();
+  for (const [key, c] of Object.entries(CHECKS)) if (c.photos?.length) map.set(key, c.photos);
   for (const look of LOOKS)
     for (const item of look.items) if (item.images.length) map.set(priceKey(item.merchant, item.externalId), item.images);
   return map;
@@ -179,6 +186,7 @@ function syncedLooks(now: Date): PublicLook[] {
       const code = `OOTD-${String(n).padStart(4, '0')}`;
       const text = captionLookText(post.caption);
       const items = parseCaptionPieces(post.caption).map((piece, i): PublicItem => {
+        const key = priceKey(piece.merchant, piece.externalId);
         const validated = validateMerchantUrl(piece.url, piece.merchant, DATA_MODE);
         const href = validated.ok ? validated.url : null;
         const check = href ? latestCheck(piece, now) : undefined;
@@ -186,8 +194,9 @@ function syncedLooks(now: Date): PublicLook[] {
         return {
           id: `ig-${post.id}-${i + 1}`,
           number: i + 1,
-          label: piece.label,
-          brand: piece.brand,
+          // Short share links (AJIO, Meesho) carry no name: use the one read from the shop page.
+          label: piece.merchant === 'myntra' ? piece.label : (CHECKS[key]?.name ?? piece.label),
+          brand: piece.merchant === 'myntra' ? piece.brand : (CHECKS[key]?.brand ?? piece.brand),
           kind: piece.kind,
           colour: piece.colour,
           match: piece.match,
@@ -197,10 +206,13 @@ function syncedLooks(now: Date): PublicLook[] {
           wasPaise: pricePaise !== null ? (check?.wasPaise ?? null) : null,
           inStock: href ? (check?.inStock ?? null) : null,
           hotspot: null,
-          images: (photos.get(priceKey(piece.merchant, piece.externalId)) ?? []).map((p) => ({
-            src: productSrc(p),
-            srcset: productSrcSet(p),
-          })),
+          images: (photos.get(key) ?? []).flatMap((p) => {
+            try {
+              return [{ src: productSrc(p), srcset: productSrcSet(p) }];
+            } catch {
+              return []; // a photo on a CDN the site does not allow
+            }
+          }),
         };
       });
       const src = u(post.image);
@@ -289,6 +301,18 @@ export function findItems(ids: readonly string[], now = new Date()) {
         look: { slug: look.slug, title: look.title, code: look.code },
       })),
   );
+}
+
+/** Shop links from synced captions, for the nightly price and photo check on the owner's PC. */
+export function listCaptionShopLinks() {
+  const seen = new Map<string, { key: string; merchant: MerchantSlug; externalId: string; url: string }>();
+  for (const post of listInstagramPosts())
+    for (const piece of parseCaptionPieces(post.caption)) {
+      const key = priceKey(piece.merchant, piece.externalId);
+      if (!seen.has(key) && validateMerchantUrl(piece.url, piece.merchant, DATA_MODE).ok)
+        seen.set(key, { key, merchant: piece.merchant, externalId: piece.externalId, url: piece.url });
+    }
+  return [...seen.values()];
 }
 
 /** Every published piece with its look, newest look first: the shop catalogue. */
