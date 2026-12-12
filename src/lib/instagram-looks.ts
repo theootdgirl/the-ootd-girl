@@ -159,7 +159,8 @@ const clean = (s: string) =>
  * a post shown as text rather than as a look, such as the welcome post.
  */
 export function captionStory(caption: string): string[][] {
-  const cut = caption.search(/🛍|#\w|Shop the Look|Follow @/i);
+  // A 🛍 bullet in the text ("🛍️ Fashion finds") is not the shop list: cut only at "Shop the Look".
+  const cut = caption.search(/#\w|Shop the Look|Follow @/i);
   return (cut >= 0 ? caption.slice(0, cut) : caption)
     .split(/\n\s*\n/)
     .map((p) => p.split('\n').map(clean).filter(Boolean))
