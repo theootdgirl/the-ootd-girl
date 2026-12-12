@@ -154,6 +154,18 @@ const clean = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/**
+ * The caption's story as paragraphs, each a list of lines (emoji removed), for
+ * a post shown as text rather than as a look, such as the welcome post.
+ */
+export function captionStory(caption: string): string[][] {
+  const cut = caption.search(/🛍|#\w|Shop the Look|Follow @/i);
+  return (cut >= 0 ? caption.slice(0, cut) : caption)
+    .split(/\n\s*\n/)
+    .map((p) => p.split('\n').map(clean).filter(Boolean))
+    .filter((lines) => lines.length > 0);
+}
+
 export interface CaptionLookText {
   title: string;
   dek: string;

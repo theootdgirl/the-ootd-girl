@@ -11,7 +11,7 @@ import PRICES from '@/data/prices.json';
 import { lookSrc, lookSrcSet, productSrc, productSrcSet } from '@/lib/images';
 import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/lib/search';
 import { listInstagramPosts } from '@/lib/instagram';
-import { captionLookText, parseCaptionPieces, postIso, shortcodeOf } from '@/lib/instagram-looks';
+import { captionLookText, captionStory, parseCaptionPieces, postIso, shortcodeOf } from '@/lib/instagram-looks';
 import { u } from '@/lib/paths';
 
 export const DATA_MODE: DataMode = 'live';
@@ -161,11 +161,6 @@ const slugify = (s: string) =>
     .slice(0, 6)
     .join('-');
 
-/**
- * Every synced Instagram post that has no hand-made look becomes a look of its
- * own, numbered after the hand-made ones in posting order, with the pieces
- * listed in its caption (see src/lib/instagram-looks.ts).
- */
 /** Product photos by shop and product ID: from the nightly check, then from hand-made looks. */
 const knownPhotos = () => {
   const map = new Map<string, string[]>();
@@ -175,16 +170,31 @@ const knownPhotos = () => {
   return map;
 };
 
-function syncedLooks(now: Date): PublicLook[] {
-  const photos = knownPhotos();
+/** Synced posts that have no hand-made look, oldest first. */
+function unmatchedPosts() {
   const taken = new Set(LOOKS.map((l) => shortcodeOf(l.photo.permalink)).filter(Boolean));
-  let n = Math.max(0, ...LOOKS.map((l) => Number(l.code.replace(/\D/g, '')) || 0));
   return listInstagramPosts()
     .filter((p) => {
       const code = shortcodeOf(p.permalink);
       return code !== undefined && !taken.has(code);
     })
-    .sort((a, b) => postIso(a).localeCompare(postIso(b)))
+    .sort((a, b) => postIso(a).localeCompare(postIso(b)));
+}
+
+/** True when a synced post's caption lists at least one shop link. */
+export const hasShopLinks = (caption: string) => parseCaptionPieces(caption).length > 0;
+
+/**
+ * Every synced Instagram post with shop links in its caption, and no hand-made
+ * look, becomes a look of its own, numbered after the hand-made ones in posting
+ * order (ADR 0017). Posts with no shop links, such as the welcome post, are not
+ * looks; see introPost().
+ */
+function syncedLooks(now: Date): PublicLook[] {
+  const photos = knownPhotos();
+  let n = Math.max(0, ...LOOKS.map((l) => Number(l.code.replace(/\D/g, '')) || 0));
+  return unmatchedPosts()
+    .filter((p) => hasShopLinks(p.caption))
     .map((post): PublicLook => {
       n += 1;
       const code = `OOTD-${String(n).padStart(4, '0')}`;
@@ -243,6 +253,22 @@ function syncedLooks(now: Date): PublicLook[] {
         items,
       };
     });
+}
+
+/**
+ * The first post without shop links (the welcome post), shown on the homepage
+ * as the "about this page" note.
+ */
+export function introPost() {
+  const post = unmatchedPosts().find((p) => !hasShopLinks(p.caption));
+  if (!post) return undefined;
+  const [title, ...paragraphs] = captionStory(post.caption);
+  return {
+    title: (title ?? []).join(' ').replace(/[!.,]+$/, ''),
+    paragraphs,
+    image: u(post.image),
+    instagram: post.permalink,
+  };
 }
 
 export function listLooks(now = new Date()): PublicLook[] {
