@@ -1,6 +1,6 @@
-# Temporary demo preview on GitHub Pages (ADR 0003). Production is planned for
-# Cloudflare Workers with owner approval; this workflow publishes fixture data only.
-name: Demo preview (GitHub Pages)
+# Live site on GitHub Pages (ADR 0003): https://theootdgirl.github.io/the-ootd-girl/
+# Cloudflare Workers is still planned for later, with owner approval.
+name: Publish site (GitHub Pages)
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
           BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
-      - name: Build static demo
+      - name: Build site
         run: npx astro build --outDir dist-pages
         env:
           DEPLOY_TARGET: github-pages
