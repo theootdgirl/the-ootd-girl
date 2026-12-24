@@ -21,4 +21,4 @@ Fonts: Fraunces, Archivo and Great Vibes, SIL Open Font License 1.1, self-hosted
 
 ## Real looks (2026-12-10, ADR 0008)
 
-Look photos in `public/looks/` are the owner's own Instagram posts from @the.ootd.girl (labelled AI content on Instagram). Product photos are hot-linked from Myntra's CDN for the linked product only and are not stored in the repo. The Unsplash demo photos are no longer used.
+Look photos in `public/looks/` are the owner's own Instagram posts from @theootdgirl_ (first posted on the previous account, the.ootd.girl) (labelled AI content on Instagram). Product photos are hot-linked from Myntra's CDN for the linked product only and are not stored in the repo. The Unsplash demo photos are no longer used.

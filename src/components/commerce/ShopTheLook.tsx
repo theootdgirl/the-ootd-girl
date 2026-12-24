@@ -76,7 +76,7 @@ export default function ShopTheLook({ look, children }: { look: PublicLook; chil
           <figcaption className="mt-2 flex items-center justify-between gap-4 px-0.5 text-[0.85rem] text-stone">
             <span>
               <a href={look.instagram} className="link" rel="noopener" target="_blank">
-                See this post on Instagram
+                Find this post on Instagram
               </a>
               {look.aiGenerated && ' · AI-assisted image'}
             </span>

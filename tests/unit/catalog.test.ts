@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LOOKS } from '@/data/fixtures';
 import prices from '@/data/prices.json';
 import { findItems, getLook, listLooks, normalizeQuery, searchLooks } from '@/lib/catalog';
+import { INSTAGRAM } from '@/lib/social';
 
 const now = new Date('2026-12-11T00:00:00Z');
 
@@ -42,10 +43,10 @@ describe('public catalog projection', () => {
     expect(price(new Date('2027-01-15T00:00:00Z'))).toBeNull();
   });
 
-  it('serves look photos from the site and links each to its Instagram post', () => {
+  it('serves look photos from the site and links each to the current Instagram account', () => {
     for (const look of listLooks(now)) {
       expect(look.image.src).toMatch(/\/looks\/[a-z0-9-]+-1080\.webp$/);
-      expect(look.instagram.startsWith('https://www.instagram.com/p/')).toBe(true);
+      expect(look.instagram).toBe(INSTAGRAM.url);
     }
   });
 
