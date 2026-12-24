@@ -6,11 +6,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild for new Instagram posts every 4 hours from 08:00 IST (08, 12, 16, 20, 00, 04 IST).
-  # Prices are checked from
-  # the owner's PC at 02:30 IST (scripts/prices/nightly.ps1), which pushes and deploys.
-  schedule:
-    - cron: '30 2,6,10,14,18,22 * * *'
+  # No schedule and no Instagram access: posts come from snapshot/instagram/ (ADR 0018).
 
 permissions:
   contents: read
@@ -32,12 +28,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run test:unit
-      - name: Fetch latest Instagram posts
-        run: node scripts/instagram/fetch.mjs
-        env:
-          BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
-          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
-          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+      - name: Use the saved Instagram posts
+        run: node scripts/instagram/use-snapshot.mjs
       - name: Build site
         run: npx astro build --outDir dist-pages
         env:

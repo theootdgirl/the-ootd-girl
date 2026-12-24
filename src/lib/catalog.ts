@@ -13,6 +13,7 @@ import { matches, normalizeQuery, type SearchDoc, type SearchFilters } from '@/l
 import { listInstagramPosts } from '@/lib/instagram';
 import { captionLookText, captionStory, parseCaptionPieces, postIso, shortcodeOf } from '@/lib/instagram-looks';
 import { u } from '@/lib/paths';
+import { INSTAGRAM, postUrl } from '@/lib/social';
 
 export const DATA_MODE: DataMode = 'live';
 
@@ -48,7 +49,7 @@ export interface PublicLook {
   aiGenerated: boolean;
   publishedAt: string;
   image: { src: string; srcset: string; width: number; height: number; alt: string };
-  /** The Instagram post this look comes from. */
+  /** This look's Instagram post, or the profile when the post's address is not known. */
   instagram: string;
   items: PublicItem[];
 }
@@ -142,9 +143,9 @@ function project(look: FixtureLook, now: Date): PublicLook {
       srcset: lookSrcSet(look.photo.name),
       width: IMAGE_WIDTH,
       height: IMAGE_HEIGHT,
-      alt: `${look.title}: ${look.dek} Outfit post from Instagram @the.ootd.girl.`,
+      alt: `${look.title}: ${look.dek} Outfit post from Instagram @${INSTAGRAM.handle}.`,
     },
-    instagram: look.photo.permalink,
+    instagram: postUrl(shortcodeOf(look.photo.permalink)),
     items,
   };
 }
@@ -247,9 +248,9 @@ function syncedLooks(now: Date): PublicLook[] {
           srcset: `${src} 1080w`,
           width: IMAGE_WIDTH,
           height: IMAGE_HEIGHT,
-          alt: `${text.title}: ${text.dek} Outfit post from Instagram @the.ootd.girl.`,
+          alt: `${text.title}: ${text.dek} Outfit post from Instagram @${INSTAGRAM.handle}.`,
         },
-        instagram: post.permalink,
+        instagram: postUrl(shortcodeOf(post.permalink)),
         items,
       };
     });
@@ -267,7 +268,7 @@ export function introPost() {
     title: (title ?? []).join(' ').replace(/[!.,]+$/, ''),
     paragraphs,
     image: u(post.image),
-    instagram: post.permalink,
+    instagram: postUrl(shortcodeOf(post.permalink)),
   };
 }
 

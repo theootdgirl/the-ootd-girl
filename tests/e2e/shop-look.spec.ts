@@ -21,9 +21,9 @@ test('Instagram landing → look → hotspot → retailer link', async ({ page }
   await expect(page).toHaveURL(/\/looks\/navy-power-neutral-0001$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Navy, the New Power Neutral' })).toBeVisible();
   await expect(page.getByText('Affiliate disclosure:')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'See this post on Instagram' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Find this post on Instagram' })).toHaveAttribute(
     'href',
-    'https://www.instagram.com/p/Dgrb5o6ol9b/',
+    'https://www.instagram.com/theootdgirl_/',
   );
   await hydrated(page);
 
@@ -39,9 +39,9 @@ test('Instagram landing → look → hotspot → retailer link', async ({ page }
 test('links to the Instagram profile', async ({ page }) => {
   await page.goto('/');
   const ig = page.getByRole('link', { name: /The OOTD Girl on Instagram/ });
-  await expect(ig).toHaveAttribute('href', 'https://www.instagram.com/the.ootd.girl/');
+  await expect(ig).toHaveAttribute('href', 'https://www.instagram.com/theootdgirl_/');
   await expect(ig).toHaveAttribute('rel', /noopener/);
-  await expect(page.getByRole('link', { name: /Follow @the\.ootd\.girl/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Follow @theootdgirl_/ }).first()).toBeVisible();
 });
 test('every hotspot has a matching list entry', async ({ page }) => {
   await page.goto('/looks/teal-tie-neck-0004');

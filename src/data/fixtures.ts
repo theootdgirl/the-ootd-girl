@@ -1,5 +1,5 @@
 /**
- * CATALOG — the owner's real looks from Instagram @the.ootd.girl.
+ * CATALOG — the owner's real looks from Instagram @theootdgirl_.
  *
  * Photos: the owner's own Instagram posts (Instagram labels them "AI content"),
  * resized into public/looks/ by scripts/looks/make-look-images.cjs.

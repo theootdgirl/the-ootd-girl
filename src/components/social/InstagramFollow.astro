@@ -5,7 +5,8 @@
  * look code links to that look so it can be shopped.
  */
 import { u } from '@/lib/paths';
-import { INSTAGRAM } from '@/lib/social';
+import { INSTAGRAM, postUrl } from '@/lib/social';
+import { shortcodeOf } from '@/lib/instagram-looks';
 import { listLooks } from '@/lib/catalog';
 import { listInstagramPosts, lookForCaption } from '@/lib/instagram';
 import InstagramIcon from './InstagramIcon.astro';
@@ -60,7 +61,7 @@ const alt = (caption: string) => {
                 </a>
               ) : (
                 <a
-                  href={post.permalink}
+                  href={postUrl(shortcodeOf(post.permalink))}
                   target="_blank"
                   rel="noopener"
                   class="relative block aspect-square overflow-hidden rounded-[3px] bg-gulabi"

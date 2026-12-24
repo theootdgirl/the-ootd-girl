@@ -1,5 +1,7 @@
 # Instagram feed setup (owner steps)
 
+**Not in use since 2026-12-24 (ADR 0018).** The owner's new account, @theootdgirl_, gives no access to automation. The site publishes the posts saved in `snapshot/instagram/`. The steps below describe the previous account and are kept for reference only.
+
 **Status (2026-12-11): connected through the Meta app "OOTD Site" (Option B, ADR 0014).** To renew the token, open the app's Instagram → API setup with Unified login page, click Generate token for the.ootd.girl, copy it and ask Claude to save it as `INSTAGRAM_TOKEN`.
 
 The site shows the latest posts from @the.ootd.girl once a feed source is configured (ADR 0007). You only do this once.
