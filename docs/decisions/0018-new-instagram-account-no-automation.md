@@ -26,3 +26,7 @@ New posts reach the site only when they are added to the snapshot by hand.
 The owner asked for two new posts to be added from their public pages, viewed
 without logging in. This was a one-off by hand; the publish workflow still never
 contacts Instagram. Posts from the new account link directly to their address.
+
+The owner's photos are published exactly as posted: no retouching, covering,
+upscaling or cropping. The full image comes from the post's public embed page
+(`/p/<shortcode>/embed/`); the post page itself only offers a square preview.
