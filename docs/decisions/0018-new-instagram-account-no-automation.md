@@ -20,3 +20,9 @@ used to read Instagram on every build and every 4 hours.
 ## Consequences
 
 New posts reach the site only when they are added to the snapshot by hand.
+
+## Update, 2026-12-29
+
+The owner asked for two new posts to be added from their public pages, viewed
+without logging in. This was a one-off by hand; the publish workflow still never
+contacts Instagram. Posts from the new account link directly to their address.

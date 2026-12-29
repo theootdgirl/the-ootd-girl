@@ -198,6 +198,13 @@ export function captionStory(caption: string): string[][] {
     .filter((lines) => lines.length > 0);
 }
 
+/** Text of at most `max` characters, ending at a full sentence where there is one. */
+function wholeSentences(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return cut.match(/^.*[.!?](?=\s)/s)?.[0] ?? `${cut.replace(/\s+\S*$/, '')}…`;
+}
+
 export interface CaptionLookText {
   title: string;
   dek: string;
@@ -211,9 +218,9 @@ export function captionLookText(caption: string): CaptionLookText {
   const titleText = first.length > 70 ? `${first.slice(0, 67).replace(/\s+\S*$/, '')}…` : first;
   const rest = paras.slice(1).filter((p) => !/breakdown:?$/i.test(p));
   const dek = rest[0] ?? first;
-  const description = (rest.length > 1 ? rest.slice(1) : rest).join(' ').replace(/^- /, '').replace(/ - /g, ' · ').slice(0, 600) || first;
+  const description = (rest.length > 1 ? rest.slice(1) : rest).join(' ').replace(/^- /, '').replace(/ - /g, ' · ') || first;
   const collections = COLLECTION_WORDS.filter(([re]) => re.test(caption)).map(([, slug]) => slug);
-  return { title: titleText.replace(/[!.,]+$/, ''), dek, description, collections };
+  return { title: titleText.replace(/[!.,]+$/, ''), dek, description: wholeSentences(description, 600), collections };
 }
 
 export function postIso(post: InstagramPost): string {
