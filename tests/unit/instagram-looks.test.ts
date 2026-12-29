@@ -34,6 +34,13 @@ describe('synced Instagram looks', () => {
     expect(pieces[1]).toMatchObject({ brand: 'Bata', kind: 'shoes', match: 'exact', externalId: '22362692' });
   });
 
+  it('ends a long description at a full sentence', () => {
+    const long = `Title\n\nStandfirst.\n\n${'A sentence about the outfit. '.repeat(40)}`;
+    const { description } = captionLookText(long);
+    expect(description.length).toBeLessThanOrEqual(600);
+    expect(description).toMatch(/outfit\.$/);
+  });
+
   it('builds a title, standfirst and occasions from the caption', () => {
     const t = captionLookText(caption);
     expect(t.title).toBe('A little floral, a little feminine, and a whole lot of elegance');
