@@ -197,6 +197,11 @@ async function main() {
     try {
       const { price, mrp, inStock, photos, name, brand } = await jobs.get(id)();
       const prev = data[id];
+      // A price read by hand stays when the page gives this check no price (Uniqlo).
+      if (price === null && prev?.manual) {
+        failed.push(`${id} (no price on page; kept the one read by hand)`);
+        continue;
+      }
       const entry = { price, mrp, inStock, checkedAt: now, droppedFrom: prev?.droppedFrom ?? null, droppedAt: prev?.droppedAt ?? null };
       if (photos?.length || prev?.photos) entry.photos = photos?.length ? photos : prev.photos;
       if (name || prev?.name) entry.name = name ?? prev.name;
