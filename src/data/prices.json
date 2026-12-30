@@ -1,9 +1,9 @@
 {
   "1184986": {
-    "price": 902,
+    "price": 922,
     "mrp": 5999,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -19,7 +19,7 @@
     "price": 473,
     "mrp": 1099,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -32,10 +32,10 @@
     "brand": "Mast & Harbour"
   },
   "2278228": {
-    "price": 809,
+    "price": 815,
     "mrp": 3299,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -51,7 +51,7 @@
     "price": 1342,
     "mrp": 2058,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 1348,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -67,7 +67,7 @@
     "price": 11546,
     "mrp": 16495,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -83,7 +83,7 @@
     "price": 1262,
     "mrp": 2295,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -99,7 +99,7 @@
     "price": 1699,
     "mrp": 1699,
     "inStock": false,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -115,7 +115,7 @@
     "price": 1439,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -128,12 +128,12 @@
     "brand": "Blissclub"
   },
   "19740456": {
-    "price": 2499,
+    "price": 1599,
     "mrp": 2499,
-    "inStock": false,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 2499,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "19740456/2024/5/9/7dc0d3b7-9d2b-4ea4-9e17-c434918b9ed61715246866488-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-5.jpg",
       "19740456/2024/5/9/a2f4887d-7566-4135-b7b2-ac87271877171715246866528-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-1.jpg",
@@ -143,13 +143,29 @@
     "name": "Blissclub Women Brown On-The-Go Straight Pants with zippered pockets",
     "brand": "Blissclub"
   },
-  "21929640": {
-    "price": 1412,
-    "mrp": 2799,
+  "21195810": {
+    "price": 1079,
+    "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
+    "photos": [
+      "21195810/2024/5/9/3c7f49d8-1eac-418e-980b-d52c222bf8381715247381167-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-5.jpg",
+      "21195810/2024/5/9/f0f43a23-5002-4040-93ec-3a056fee6a351715247381210-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-1.jpg",
+      "21195810/2024/5/9/1c504926-d0ea-45b2-a0aa-313847749fed1715247381200-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-2.jpg",
+      "21195810/2024/5/9/04a21309-8148-45d2-b8fa-7f9d08468b721715247381191-Blissclub-Women-Smart-Straight-Fit-High-Rise-On-The-Go-Strai-3.jpg"
+    ],
+    "name": "Blissclub Women Burgundy On The Go Straight Pants with Pintuck Design",
+    "brand": "Blissclub"
+  },
+  "21929640": {
+    "price": 1378,
+    "mrp": 2799,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 1412,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2026/JULY/17/hdM84XUd_6cc458de90a34dac9dc0a6b0373bf645.jpg",
       "2026/JULY/17/kycgzHhN_67d4ab96a7764157a54d2eca36ec6639.jpg",
@@ -163,7 +179,7 @@
     "price": 1619,
     "mrp": 3999,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -175,11 +191,27 @@
     "name": "Bata Women Pointed Toe Slip-On Pumps",
     "brand": "Bata"
   },
+  "22404134": {
+    "price": 811,
+    "mrp": 1795,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": null,
+    "droppedAt": null,
+    "photos": [
+      "22404134/2023/3/17/bb467e5b-88e9-4711-8d75-d762ad2018311679070604748CasualGeorgetteBlouseforWomen1.jpg",
+      "22404134/2023/3/17/898e37b7-9db5-479e-9679-add63cf98a401679070604759CasualGeorgetteBlouseforWomen2.jpg",
+      "22404134/2023/3/17/31735949-3226-45f8-89cc-eff7c7b35e411679070604795CasualGeorgetteBlouseforWomen3.jpg",
+      "22404134/2023/3/17/96252ef0-1a30-466e-85ec-e8e63337a1831679070604786CasualGeorgetteBlouseforWomen4.jpg"
+    ],
+    "name": "Gipsy Puffed Sleeves Cinched Waist Top",
+    "brand": "Gipsy"
+  },
   "24069938": {
     "price": 606,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -195,7 +227,7 @@
     "price": 1497,
     "mrp": 2995,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 1564,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -211,7 +243,7 @@
     "price": 611,
     "mrp": 899,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 899,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -227,7 +259,7 @@
     "price": 230,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -243,7 +275,7 @@
     "price": 1374,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -255,11 +287,27 @@
     "name": "Carlton London Women Embellished Pointed Toe Block Pumps",
     "brand": "Carlton London"
   },
+  "29280984": {
+    "price": 1335,
+    "mrp": 2699,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": null,
+    "droppedAt": null,
+    "photos": [
+      "29280984/2025/1/2/9934aadc-f162-4e11-986a-31883e66897e1735819399022-Van-Heusen-Textured-Slim-Heel-Pumps-8251735819398934-17.jpg",
+      "29280984/2024/6/12/4d3c32e1-f941-47e0-bc84-f51de373adce1718183278958-Van-Heusen-Women-Heels-2591718183278665-1.jpg",
+      "29280984/2024/6/12/e469dd13-ea7b-4834-bfa3-5eb09c4f1a411718183278943-Van-Heusen-Women-Heels-2591718183278665-2.jpg",
+      "29280984/2024/6/12/1b467801-f38c-4812-a46e-e344da4cb6601718183278928-Van-Heusen-Women-Heels-2591718183278665-3.jpg"
+    ],
+    "name": "Van Heusen Textured Slim Heel Pumps",
+    "brand": "Van Heusen"
+  },
   "30136969": {
     "price": 704,
     "mrp": 1199,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -272,12 +320,12 @@
     "brand": "Annabelle by Pantaloons"
   },
   "31589790": {
-    "price": 1566,
+    "price": 1528,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 1566,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2024/NOVEMBER/11/wo37tJfu_80db137aa2b243559341644952ba780e.jpg",
       "2024/NOVEMBER/11/C2Npv3yv_53de55032efa401db56772f42b56f091.jpg",
@@ -291,7 +339,7 @@
     "price": 1765,
     "mrp": 3395,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 1770,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -307,7 +355,7 @@
     "price": 1899,
     "mrp": 1899,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -323,7 +371,7 @@
     "price": 1522,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 1527,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -336,12 +384,12 @@
     "brand": "Martini"
   },
   "33829037": {
-    "price": 355,
+    "price": 348,
     "mrp": 1299,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": 359,
-    "droppedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 355,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2026/JULY/20/8XBJRJAB_76bda2a344ec481cae215896d71ce64b.jpg",
       "2026/JULY/20/HNpSAFYK_042cfc77a1a84084b6bee2c02fe9e09d.jpg",
@@ -352,12 +400,12 @@
     "brand": "DressBerry"
   },
   "34511205": {
-    "price": 1931,
+    "price": 1066,
     "mrp": 2099,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 1931,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2025/MAY/28/O7UoaO4Z_3104a480f13f49e29793c69cefc230f0.jpg",
       "2025/MAY/28/IjlOZIy1_c50aa27d9b0b42048ada7b0ab2875358.jpg",
@@ -371,7 +419,7 @@
     "price": 1399,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -387,7 +435,7 @@
     "price": 627,
     "mrp": 2399,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -403,7 +451,7 @@
     "price": 2299,
     "mrp": 2299,
     "inStock": false,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -415,11 +463,27 @@
     "name": "Allen Solly Woman Solid Spread Collar Casual Shirt",
     "brand": "Allen Solly Woman"
   },
+  "37202653": {
+    "price": 1851,
+    "mrp": 2999,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": null,
+    "droppedAt": null,
+    "photos": [
+      "2025/OCTOBER/16/GeDlP495_817e9cfbf4584351aa8bd707f33c230c.jpg",
+      "2025/OCTOBER/16/aEWG52QW_c95546b9fa084c1b800c43415db4a2aa.jpg",
+      "2025/OCTOBER/16/qIeiUDFb_baae72baec6242ceb83472240199563a.jpg",
+      "2025/OCTOBER/16/DfBoQrtg_101341f475424745a17339411d7efbda.jpg"
+    ],
+    "name": "CAI Pointed Toe Block Heel Pumps with Buckles",
+    "brand": "CAI"
+  },
   "39525591": {
     "price": 996,
     "mrp": 1499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -435,7 +499,7 @@
     "price": 3550,
     "mrp": 3550,
     "inStock": false,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -448,12 +512,12 @@
     "brand": "Pair ie Tales"
   },
   "41228905": {
-    "price": 2340,
-    "mrp": 3999,
+    "price": 2290,
+    "mrp": 4299,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 2340,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2026/APRIL/8/uCw9H0X7_938826eac8b3476abcbf4481a3709d25.jpg",
       "2026/APRIL/8/DuNM3iKR_d4f198814b094a4b9aff9f148eede78a.jpg",
@@ -467,7 +531,7 @@
     "price": 662,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -483,7 +547,7 @@
     "price": 719,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": 799,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -499,7 +563,7 @@
     "price": 949,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -512,12 +576,12 @@
     "brand": "DressBerry"
   },
   "46859895": {
-    "price": 1589,
+    "price": 1456,
     "mrp": 4495,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": 1589,
+    "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
       "2026/SEPTEMBER/30/bf62c15715b2445e8c2209d13d4f4bb0.jpg",
       "2026/SEPTEMBER/30/113d3fe40705480a978986edaab6bc1f.jpg",
@@ -531,7 +595,7 @@
     "price": 999,
     "mrp": 3495,
     "inStock": true,
-    "checkedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-30T13:36:10.525Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -589,5 +653,17 @@
     "checkedAt": "2026-12-10T23:06:01.353Z",
     "droppedFrom": null,
     "droppedAt": null
+  },
+  "uniqlo:E482982-000": {
+    "price": null,
+    "mrp": null,
+    "inStock": true,
+    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "droppedFrom": null,
+    "droppedAt": null,
+    "photos": [
+      "https://image.uniqlo.com/UQ/ST3/in/imagesgoods/482982/item/ingoods_38_482982_3x4.jpg"
+    ],
+    "name": "Womens Ultra Stretch AIRism Dress | UNIQLO IN"
   }
 }
