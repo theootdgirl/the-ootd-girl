@@ -8,7 +8,8 @@ export type DataMode = 'fixture' | 'live';
 
 /** Exact host allowlists for real merchants. No suffix or wildcard matching. */
 const LIVE_HOSTS: Record<MerchantSlug, readonly string[]> = {
-  'amazon-in': ['www.amazon.in', 'amazon.in'],
+  // amzn.in is Amazon India's own short-link domain, used by the app's Share button.
+  'amazon-in': ['www.amazon.in', 'amazon.in', 'amzn.in'],
   myntra: ['www.myntra.com', 'myntra.com'],
   'nykaa-fashion': ['www.nykaafashion.com', 'nykaafashion.com'],
   littlebox: ['littleboxindia.com', 'www.littleboxindia.com'],

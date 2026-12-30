@@ -28,6 +28,11 @@ describe('validateMerchantUrl (live mode)', () => {
     expect(result).toEqual({ ok: true, url });
   });
 
+  it('accepts Amazon India short links, exact host only', () => {
+    expect(validateMerchantUrl('https://amzn.in/d/abc123', 'amazon-in').ok).toBe(true);
+    expect(validateMerchantUrl('https://amzn.in.evil.example/d/abc123', 'amazon-in').ok).toBe(false);
+  });
+
   it('accepts exact Myntra hosts', () => {
     expect(validateMerchantUrl('https://www.myntra.com/dresses/demo/123/buy', 'myntra').ok).toBe(true);
   });

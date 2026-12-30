@@ -32,6 +32,7 @@ const HOSTS: Record<string, MerchantSlug> = {
   'www.littleboxindia.com': 'littlebox',
   'www.amazon.in': 'amazon-in',
   'amazon.in': 'amazon-in',
+  'amzn.in': 'amazon-in',
   'www.ajio.com': 'ajio',
   'ajio.com': 'ajio',
   'ajioapps.onelink.me': 'ajio',

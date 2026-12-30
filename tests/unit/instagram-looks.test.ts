@@ -34,6 +34,12 @@ describe('synced Instagram looks', () => {
     expect(pieces[1]).toMatchObject({ brand: 'Bata', kind: 'shoes', match: 'exact', externalId: '22362692' });
   });
 
+  it('reads an Amazon short link', () => {
+    expect(parseCaptionPieces('Watch ~ https://amzn.in/d/abc123')).toMatchObject([
+      { label: 'Watch', brand: 'Amazon', merchant: 'amazon-in', externalId: 'abc123', url: 'https://amzn.in/d/abc123' },
+    ]);
+  });
+
   it('ends a long description at a full sentence', () => {
     const long = `Title\n\nStandfirst.\n\n${'A sentence about the outfit. '.repeat(40)}`;
     const { description } = captionLookText(long);
