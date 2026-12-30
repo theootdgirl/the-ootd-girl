@@ -13,6 +13,7 @@ export const INSTAGRAM = {
 const POST_URLS: Record<string, string> = {
   Dhga3g9gXwx: 'https://www.instagram.com/p/Dhga3g9gXwx/',
   DhhsVs4AgN3: 'https://www.instagram.com/p/DhhsVs4AgN3/',
+  'Dhi2GdLg-og': 'https://www.instagram.com/p/Dhi2GdLg-og/',
 };
 
 /** Where "see it on Instagram" goes for a post. */
