@@ -84,6 +84,7 @@ async function readPage(url) {
       ? String(s)
           .replace(/\s+/g, ' ')
           .replace(/\s*[|:-]\s*(Buy|Shop).*$/i, '')
+          .replace(/\s*\|\s*UNIQLO\b.*$/i, '')
           .trim()
           .slice(0, 120)
       : undefined;
