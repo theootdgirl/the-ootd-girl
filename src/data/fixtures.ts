@@ -71,6 +71,7 @@ export const MERCHANTS: Record<MerchantSlug, { name: string }> = {
   littlebox: { name: 'Littlebox' },
   ajio: { name: 'AJIO' },
   meesho: { name: 'Meesho' },
+  uniqlo: { name: 'Uniqlo' },
 };
 
 export const COLLECTIONS: FixtureCollection[] = [

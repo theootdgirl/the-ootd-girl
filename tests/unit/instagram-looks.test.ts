@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { validateMerchantUrl } from '@/lib/affiliate/validate-url';
 import { captionLookText, parseCaptionPieces, postIso, shortcodeOf } from '@/lib/instagram-looks';
 
 const caption = `A little floral, a little feminine, and a whole lot of elegance! 💜🌸
@@ -32,6 +33,15 @@ describe('synced Instagram looks', () => {
       externalId: '36239707',
     });
     expect(pieces[1]).toMatchObject({ brand: 'Bata', kind: 'shoes', match: 'exact', externalId: '22362692' });
+  });
+
+  it('reads a Uniqlo product link', () => {
+    const url = 'https://www.uniqlo.com/in/en/products/E123456-000/00?colorDisplayCode=68&utm_source=appshare';
+    expect(parseCaptionPieces(`Dress ~  ${url} `)).toMatchObject([
+      { label: 'Dress', brand: 'Uniqlo', kind: 'dress', merchant: 'uniqlo', externalId: 'E123456-000', url },
+    ]);
+    expect(validateMerchantUrl(url, 'uniqlo').ok).toBe(true);
+    expect(validateMerchantUrl('https://www.uniqlo.com.evil.example/x', 'uniqlo').ok).toBe(false);
   });
 
   it('reads an Amazon short link', () => {

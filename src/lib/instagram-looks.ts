@@ -38,6 +38,7 @@ const HOSTS: Record<string, MerchantSlug> = {
   'ajioapps.onelink.me': 'ajio',
   'www.meesho.com': 'meesho',
   'meesho.com': 'meesho',
+  'www.uniqlo.com': 'uniqlo',
 };
 
 const BRANDLESS: Record<MerchantSlug, string> = {
@@ -47,6 +48,7 @@ const BRANDLESS: Record<MerchantSlug, string> = {
   littlebox: 'Littlebox',
   ajio: 'AJIO',
   meesho: 'Meesho',
+  uniqlo: 'Uniqlo',
 };
 
 const KINDS: [RegExp, GarmentKind][] = [
@@ -139,7 +141,8 @@ export function parseCaptionPieces(caption: string): CaptionPiece[] {
       name = title(slug.replace(new RegExp(`^${brandSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-`), '').replace(/^women-/, ''));
     } else {
       // Short share links carry no product name, so the caption's label is the name.
-      externalId = parts.at(-1) ?? '';
+      // Uniqlo ends its links with a colour code: /in/en/products/<id>/00
+      externalId = (merchant === 'uniqlo' ? parts[parts.indexOf('products') + 1] : parts.at(-1)) ?? '';
       name = blockName.replace(/^.*?\s[–-]\s/, '') || kindWord;
     }
     if (!externalId) continue;
