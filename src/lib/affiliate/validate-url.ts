@@ -3,7 +3,7 @@
  * NOT proof of program approval or that attribution works.
  */
 
-export type MerchantSlug = 'amazon-in' | 'myntra' | 'nykaa-fashion' | 'littlebox' | 'ajio' | 'meesho';
+export type MerchantSlug = 'amazon-in' | 'myntra' | 'nykaa-fashion' | 'littlebox' | 'ajio' | 'meesho' | 'uniqlo';
 export type DataMode = 'fixture' | 'live';
 
 /** Exact host allowlists for real merchants. No suffix or wildcard matching. */
@@ -16,6 +16,7 @@ const LIVE_HOSTS: Record<MerchantSlug, readonly string[]> = {
   // AJIO shares app links on its AppsFlyer OneLink domain.
   ajio: ['www.ajio.com', 'ajio.com', 'ajioapps.onelink.me'],
   meesho: ['www.meesho.com', 'meesho.com'],
+  uniqlo: ['www.uniqlo.com'],
 };
 
 /** Fixture links point at a reserved example domain so they can never earn or leak. */

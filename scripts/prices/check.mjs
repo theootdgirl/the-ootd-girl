@@ -23,7 +23,7 @@ const PAUSE_MS = 2500;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
 const SHOP_LINKS_URL = process.env.SHOP_LINKS_URL ?? 'https://theootdgirl.github.io/the-ootd-girl/shop-links.json';
-const PHOTO_HOSTS = ['assets-jiocdn.ajio.com', 'assets.ajio.com', 'images.meesho.com'];
+const PHOTO_HOSTS = ['assets-jiocdn.ajio.com', 'assets.ajio.com', 'images.meesho.com', 'image.uniqlo.com'];
 const MAX_PHOTOS = 4;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -34,7 +34,7 @@ function myntraPhotos(media) {
   return [...new Set(paths)].filter((p) => !p.includes('..')).slice(0, MAX_PHOTOS);
 }
 
-/** AJIO or Meesho: follow the share link, then read the page's schema.org Product or Open Graph data. */
+/** AJIO, Meesho or Uniqlo: follow the share link, then read the page's schema.org Product or Open Graph data. */
 async function readPage(url) {
   const res = await fetch(url, {
     redirect: 'follow',
@@ -182,7 +182,7 @@ async function main() {
   for (const link of await readShopLinks()) {
     if (typeof link?.key !== 'string' || jobs.has(link.key)) continue;
     if (link.merchant === 'myntra' && /^\d+$/.test(link.externalId)) jobs.set(link.key, () => readProduct(link.externalId));
-    else if ((link.merchant === 'ajio' || link.merchant === 'meesho') && /^https:\/\//.test(link.url))
+    else if (['ajio', 'meesho', 'uniqlo'].includes(link.merchant) && /^https:\/\//.test(link.url))
       jobs.set(link.key, () => readPage(link.url));
   }
   const ids = [...jobs.keys()];
