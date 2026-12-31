@@ -1,11 +1,11 @@
 {
   "1184986": {
-    "price": 922,
+    "price": 830,
     "mrp": 5999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-31T16:54:48.501Z",
+    "droppedFrom": 922,
+    "droppedAt": "2026-12-31T16:54:48.501Z",
     "photos": [
       "1184986/2023/2/23/3fbf15d5-6274-4f53-9e13-7fee15d5135a1677145359140-DressBerry-Women-Navy-Embellished-Dial-Watch-MFBTMLDBA7-5916-1.jpg",
       "1184986/2023/2/23/c78c4485-e998-487c-bc35-f0a35b72e1471677145359123-DressBerry-Women-Navy-Embellished-Dial-Watch-MFBTMLDBA7-5916-2.jpg",
@@ -19,7 +19,7 @@
     "price": 473,
     "mrp": 1099,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -35,7 +35,7 @@
     "price": 815,
     "mrp": 3299,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -51,7 +51,7 @@
     "price": 1342,
     "mrp": 2058,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1348,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -67,7 +67,7 @@
     "price": 11546,
     "mrp": 16495,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -83,7 +83,7 @@
     "price": 1262,
     "mrp": 2295,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -99,7 +99,7 @@
     "price": 1699,
     "mrp": 1699,
     "inStock": false,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -115,7 +115,7 @@
     "price": 1439,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -131,7 +131,7 @@
     "price": 1599,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 2499,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -147,7 +147,7 @@
     "price": 1079,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -163,7 +163,7 @@
     "price": 1378,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1412,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -176,10 +176,10 @@
     "brand": "DressBerry"
   },
   "22362692": {
-    "price": 1619,
+    "price": 1799,
     "mrp": 3999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -195,7 +195,7 @@
     "price": 811,
     "mrp": 1795,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -208,10 +208,10 @@
     "brand": "Gipsy"
   },
   "24069938": {
-    "price": 606,
+    "price": 674,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -227,7 +227,7 @@
     "price": 1497,
     "mrp": 2995,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1564,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -243,7 +243,7 @@
     "price": 611,
     "mrp": 899,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 899,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -259,7 +259,7 @@
     "price": 230,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -275,7 +275,7 @@
     "price": 1374,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -288,10 +288,10 @@
     "brand": "Carlton London"
   },
   "29280984": {
-    "price": 1335,
+    "price": 1484,
     "mrp": 2699,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -307,7 +307,7 @@
     "price": 704,
     "mrp": 1199,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -323,7 +323,7 @@
     "price": 1528,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1566,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -339,7 +339,7 @@
     "price": 1765,
     "mrp": 3395,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1770,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -355,7 +355,7 @@
     "price": 1899,
     "mrp": 1899,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -371,7 +371,7 @@
     "price": 1522,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1527,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -387,7 +387,7 @@
     "price": 348,
     "mrp": 1299,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 355,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -403,7 +403,7 @@
     "price": 1066,
     "mrp": 2099,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1931,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -419,7 +419,7 @@
     "price": 1399,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -435,7 +435,7 @@
     "price": 627,
     "mrp": 2399,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -451,7 +451,7 @@
     "price": 2299,
     "mrp": 2299,
     "inStock": false,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -464,12 +464,12 @@
     "brand": "Allen Solly Woman"
   },
   "37202653": {
-    "price": 1851,
+    "price": 1739,
     "mrp": 2999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2026-12-31T16:54:48.501Z",
+    "droppedFrom": 1851,
+    "droppedAt": "2026-12-31T16:54:48.501Z",
     "photos": [
       "2025/OCTOBER/16/GeDlP495_817e9cfbf4584351aa8bd707f33c230c.jpg",
       "2025/OCTOBER/16/aEWG52QW_c95546b9fa084c1b800c43415db4a2aa.jpg",
@@ -480,10 +480,10 @@
     "brand": "CAI"
   },
   "39525591": {
-    "price": 996,
+    "price": 1049,
     "mrp": 1499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -499,7 +499,7 @@
     "price": 3550,
     "mrp": 3550,
     "inStock": false,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -515,7 +515,7 @@
     "price": 2290,
     "mrp": 4299,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 2340,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -531,7 +531,7 @@
     "price": 662,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -544,12 +544,12 @@
     "brand": "DressBerry"
   },
   "45288161": {
-    "price": 719,
+    "price": 799,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
-    "droppedFrom": 799,
-    "droppedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
+    "droppedFrom": null,
+    "droppedAt": null,
     "photos": [
       "2026/AUGUST/14/e5053c59ddac44fb8b1e60efd83002a0.jpg",
       "2026/AUGUST/14/710354a3e68f4dae9c311be5ddcbd86e.jpg",
@@ -563,7 +563,7 @@
     "price": 949,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -579,7 +579,7 @@
     "price": 1456,
     "mrp": 4495,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": 1589,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -592,10 +592,10 @@
     "brand": "DressBerry"
   },
   "47950649": {
-    "price": 999,
+    "price": 1112,
     "mrp": 3495,
     "inStock": true,
-    "checkedAt": "2026-12-30T13:36:10.525Z",
+    "checkedAt": "2026-12-31T16:54:48.501Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
