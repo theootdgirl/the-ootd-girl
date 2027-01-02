@@ -12,6 +12,11 @@ export interface InstagramPost {
   permalink: string;
   timestamp: string;
   image: string;
+  /**
+   * Fixed look number, for a post added later than its date. Without it the
+   * post would be numbered by date and every newer look's address would change.
+   */
+  code?: string;
 }
 
 const files = import.meta.glob<{ default: InstagramPost[] }>('/src/data/instagram.generated.json', { eager: true });

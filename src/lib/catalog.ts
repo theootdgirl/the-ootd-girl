@@ -177,7 +177,8 @@ function unmatchedPosts() {
   return listInstagramPosts()
     .filter((p) => {
       const code = shortcodeOf(p.permalink);
-      return code !== undefined && !taken.has(code);
+      // A post sent without its address still counts when it has a fixed number.
+      return code === undefined ? p.code !== undefined : !taken.has(code);
     })
     .sort((a, b) => postIso(a).localeCompare(postIso(b)));
 }
@@ -193,12 +194,13 @@ export const hasShopLinks = (caption: string) => parseCaptionPieces(caption).len
  */
 function syncedLooks(now: Date): PublicLook[] {
   const photos = knownPhotos();
+  const fixed = new Set(listInstagramPosts().map((p) => p.code));
+  const nextFree = (i: number): number => (fixed.has(`OOTD-${String(i).padStart(4, '0')}`) ? nextFree(i + 1) : i);
   let n = Math.max(0, ...LOOKS.map((l) => Number(l.code.replace(/\D/g, '')) || 0));
   return unmatchedPosts()
     .filter((p) => hasShopLinks(p.caption))
     .map((post): PublicLook => {
-      n += 1;
-      const code = `OOTD-${String(n).padStart(4, '0')}`;
+      const code = post.code ?? `OOTD-${String((n = nextFree(n + 1))).padStart(4, '0')}`;
       const text = captionLookText(post.caption);
       const items = parseCaptionPieces(post.caption).map((piece, i): PublicItem => {
         const key = priceKey(piece.merchant, piece.externalId);
