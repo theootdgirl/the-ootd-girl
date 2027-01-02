@@ -3,7 +3,7 @@
     "price": 833,
     "mrp": 5999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -16,12 +16,12 @@
     "brand": "DressBerry"
   },
   "1459263": {
-    "price": 412,
+    "price": 403,
     "mrp": 1099,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
-    "droppedFrom": 473,
-    "droppedAt": "2027-01-01T06:48:04.299Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
+    "droppedFrom": 412,
+    "droppedAt": "2027-01-02T09:19:18.398Z",
     "photos": [
       "2024/AUGUST/12/Lfk5ozNv_dba2eed21e874d559cef9d7ea6b06fcd.jpg",
       "2024/AUGUST/12/y1FCwTah_c65040ed58374306aaa50594d5d73bf5.jpg",
@@ -35,7 +35,7 @@
     "price": 723,
     "mrp": 3299,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 815,
     "droppedAt": "2027-01-01T06:48:04.299Z",
     "photos": [
@@ -51,7 +51,7 @@
     "price": 1405,
     "mrp": 2058,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -67,7 +67,7 @@
     "price": 11546,
     "mrp": 16495,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -80,10 +80,10 @@
     "brand": "Michael Kors"
   },
   "13455588": {
-    "price": 1262,
+    "price": 1491,
     "mrp": 2295,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -99,7 +99,7 @@
     "price": 1699,
     "mrp": 1699,
     "inStock": false,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -115,7 +115,7 @@
     "price": 1439,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -131,7 +131,7 @@
     "price": 1599,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 2499,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -147,7 +147,7 @@
     "price": 1079,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -163,7 +163,7 @@
     "price": 1378,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1412,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -179,7 +179,7 @@
     "price": 1799,
     "mrp": 3999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -195,7 +195,7 @@
     "price": 897,
     "mrp": 1795,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -211,7 +211,7 @@
     "price": 606,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 674,
     "droppedAt": "2027-01-02T03:06:15.145Z",
     "photos": [
@@ -224,12 +224,12 @@
     "brand": "Retro Walk"
   },
   "27173136": {
-    "price": 1497,
+    "price": 1946,
     "mrp": 2995,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
-    "droppedFrom": 1564,
-    "droppedAt": "2026-12-29T09:37:23.643Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
+    "droppedFrom": null,
+    "droppedAt": null,
     "photos": [
       "2026/MARCH/26/iayDS1Vy_82cd2eafef594f189237d105cb0e236f.jpg",
       "2026/MARCH/26/IkJTcvmO_4f1ab8769524445b969eacab22eccd49.jpg",
@@ -243,7 +243,7 @@
     "price": 611,
     "mrp": 899,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 899,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -259,7 +259,7 @@
     "price": 230,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -272,12 +272,12 @@
     "brand": "DressBerry"
   },
   "28890228": {
-    "price": 1374,
+    "price": 1236,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
-    "droppedFrom": null,
-    "droppedAt": null,
+    "checkedAt": "2027-01-02T09:19:18.398Z",
+    "droppedFrom": 1374,
+    "droppedAt": "2027-01-02T09:19:18.398Z",
     "photos": [
       "28890228/2024/11/22/475809b6-91aa-4a76-a8f2-67b03b6c6fb41732270848496-Carlton-London-Women-Embellished-Pointed-Toe-Block-Pumps-992-1.jpg",
       "28890228/2024/11/22/5d2ee188-be31-4bb2-a6a6-795cdd09efc91732270848466-Carlton-London-Women-Embellished-Pointed-Toe-Block-Pumps-992-2.jpg",
@@ -291,7 +291,7 @@
     "price": 1335,
     "mrp": 2699,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1484,
     "droppedAt": "2027-01-02T03:06:15.145Z",
     "photos": [
@@ -307,7 +307,7 @@
     "price": 704,
     "mrp": 1199,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -323,7 +323,7 @@
     "price": 1528,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1566,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -339,7 +339,7 @@
     "price": 1765,
     "mrp": 3395,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1770,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -355,7 +355,7 @@
     "price": 1899,
     "mrp": 1899,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -371,7 +371,7 @@
     "price": 1522,
     "mrp": 2900,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1527,
     "droppedAt": "2026-12-29T09:37:23.643Z",
     "photos": [
@@ -387,7 +387,7 @@
     "price": 348,
     "mrp": 1299,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 355,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -403,7 +403,7 @@
     "price": 1066,
     "mrp": 2099,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1931,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -419,7 +419,7 @@
     "price": 1399,
     "mrp": 2499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -432,12 +432,12 @@
     "brand": "Blissclub"
   },
   "36239707": {
-    "price": 549,
+    "price": 538,
     "mrp": 2399,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
-    "droppedFrom": 627,
-    "droppedAt": "2027-01-01T06:48:04.299Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
+    "droppedFrom": 549,
+    "droppedAt": "2027-01-02T09:19:18.398Z",
     "photos": [
       "2025/AUGUST/5/U80f6JTA_b0eb5809bac848419ad09b6429b407fa.jpg",
       "2025/AUGUST/5/VAhWpKLC_4a3cccb408cf47f1b65ce9c02152a596.jpg",
@@ -451,7 +451,7 @@
     "price": 2299,
     "mrp": 2299,
     "inStock": false,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -467,7 +467,7 @@
     "price": 1949,
     "mrp": 2999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -483,7 +483,7 @@
     "price": 1199,
     "mrp": 1499,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -499,7 +499,7 @@
     "price": 3550,
     "mrp": 3550,
     "inStock": false,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -515,7 +515,7 @@
     "price": 2290,
     "mrp": 4299,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 2340,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -547,7 +547,7 @@
     "price": 799,
     "mrp": 1999,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": null,
     "droppedAt": null,
     "photos": [
@@ -563,7 +563,7 @@
     "price": 923,
     "mrp": 2799,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 949,
     "droppedAt": "2027-01-01T06:48:04.299Z",
     "photos": [
@@ -579,7 +579,7 @@
     "price": 1456,
     "mrp": 4495,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1589,
     "droppedAt": "2026-12-30T13:36:10.525Z",
     "photos": [
@@ -595,7 +595,7 @@
     "price": 840,
     "mrp": 3495,
     "inStock": true,
-    "checkedAt": "2027-01-02T03:06:15.145Z",
+    "checkedAt": "2027-01-02T09:19:18.398Z",
     "droppedFrom": 1112,
     "droppedAt": "2027-01-01T06:48:04.299Z",
     "photos": [
